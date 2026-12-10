@@ -29,7 +29,7 @@ Before the whole-manuscript review, the key step of Part II was checked independ
 
 - Bibliographic data of all journal references were checked against Crossref. The two textbook section numbers were checked against the publishers' tables of contents.
 - The external theorems [BD], [DSC], [DSS] and [LPW] were checked against the original texts at the cited theorem and equation numbers.
-- Before release we searched arXiv, DataCite (which covers Zenodo) and the Palomar registry of AI-assisted results on 10 December 2026. We found no earlier solution or claimed solution of this question.
+- Before release we searched arXiv, DataCite (which covers Zenodo) and the Palomar registry of AI-assisted results on 10 December 2026, and again on the same day before release. We found no earlier solution or claimed solution of this question.
 
 ## What has not been done
 

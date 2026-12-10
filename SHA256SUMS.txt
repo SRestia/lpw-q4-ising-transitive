@@ -1,2 +1,2 @@
-f563c4b90a6dd3300497ad283cf8439ccfebcca82f49828b9cc09b20981bc717 *paper/lpw-q4-ising.pdf
-4be5988c91a2858ae548866d2def14f772ff6eead7077416aca5c9f0efde3784 *paper/lpw-q4-ising.tex
+221d18293e83c33e19f9230fc7bb2dce12f4c0bfb574ee69edc74a9ec3da47af *paper/lpw-q4-ising.pdf
+0a7b3b09ddf4a14cae7cf6c2d2c15f24af966c26aa32a43b0b61d737ddd61b92 *paper/lpw-q4-ising.tex

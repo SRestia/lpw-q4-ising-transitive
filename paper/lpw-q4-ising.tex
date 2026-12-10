@@ -75,11 +75,11 @@ connected vertex-transitive graphs at all temperatures; it rests on the
 log-Sobolev inequality of Bauerschmidt and Dagallier and on the fact
 that, on large connected transitive graphs, bounded susceptibility
 forces \(\beta\cdot\deg(G)\) to be bounded. For the converse we show
-that along any sequence on which \(\chi\) and \(1+\beta\deg(G)\) are
-\(n^{o(1)}\), the mixing time is eventually at least a constant multiple
-of \(\log(2\chi)\,n\log n\). Using the censoring inequality of Peres and
-Winkler, we compare the dynamics started from all plus spins with a
-simpler chain that keeps each spin independently with probability
+that along any sequence on which \(\chi\) and \(1+\beta\cdot\deg(G)\)
+are \(n^{o(1)}\), the mixing time is eventually at least a constant
+multiple of \(\log(2\chi)\,n\log n\). Using the censoring inequality of
+Peres and Winkler, we compare the dynamics started from all plus spins
+with a simpler chain that keeps each spin independently with probability
 \(1/(2\chi)\) and resamples the others from the conditional Gibbs
 measure. Its mean magnetisation is controlled by linear response at zero
 field and a second-order bound, uniform in the system size, obtained
@@ -328,23 +328,22 @@ steps, with \(k\) of order \(\log n\).
 \emph{Why the pinning density is \(1/(2\chi)\).} Flipping one pinned
 spin \(x\) from \(-1\) to \(+1\) raises the conditional mean of every
 spin \(y\) by at most \(2\Sigma_{xy}\), where
-\(\Sigma_{xy}=\langle\sigma_x\sigma_y
-angle\) is the zero-field two-point function (Lemma 10.1(a)). Since
-spins take the values \(\pm1\), the expected number of spins that change
-under the monotone coupling is at most \(\sum_y\Sigma_{xy}=\chi\). A
-flip of an unpinned spin has no effect at all, because that spin is
-resampled, and each site is pinned with probability \(p\). So one step
-of \(Q\) multiplies the Lipschitz constant of a function by at most
-\(p\chi=\frac12\) (Lemma 11.3(b)). This contraction keeps the variance
-of \(M\) along the \(Q\)-chain from all-plus below \(4n\chi\) (§11), the
-same order as under \(\mu\). On the other hand, \(p\chi\) should not be
-small: the argument of Lemma 11.4 bounds the overlap
-\(\langle M,QM\rangle_\mu\) from below by a quantity of order
-\(p\chi\cdot n\chi\) when \(p\chi\) is small, while for
-\(p\chi=\frac12\) it is a fixed fraction of \({\rm Var}_\mu(M)=n\chi\).
-The choice \(p=1/(2\chi)\) meets both requirements, and each step of
-\(Q\) then accounts for a stretch of time \(s=\log(2\chi)\) of the
-dynamics, which grows with \(\chi\).
+\(\Sigma_{xy}=\langle\sigma_x\sigma_y\rangle\) is the zero-field
+two-point function (Lemma 10.1(a)). Since spins take the values
+\(\pm1\), the expected number of spins that change under the monotone
+coupling is at most \(\sum_y\Sigma_{xy}=\chi\). A flip of an unpinned
+spin has no effect at all, because that spin is resampled, and each site
+is pinned with probability \(p\). So one step of \(Q\) multiplies the
+Lipschitz constant of a function by at most \(p\chi=\frac12\) (Lemma
+11.3(b)). This contraction keeps the variance of \(M\) along the
+\(Q\)-chain from all-plus below \(4n\chi\) (§11), the same order as
+under \(\mu\). On the other hand, \(p\chi\) should not be small: the
+argument of Lemma 11.4 bounds the overlap \(\langle M,QM\rangle_\mu\)
+from below by a quantity of order \(p\chi\cdot n\chi\) when \(p\chi\) is
+small, while for \(p\chi=\frac12\) it is a fixed fraction of
+\({\rm Var}_\mu(M)=n\chi\). The choice \(p=1/(2\chi)\) meets both
+requirements, and each step of \(Q\) then accounts for a stretch of time
+\(s=\log(2\chi)\) of the dynamics, which grows with \(\chi\).
 
 \emph{Step 2: the mean from all-plus.} We bound the mean of the
 \(Q\)-chain from all-plus by tilting the initial law by \(e^{hM}\) and
@@ -364,15 +363,16 @@ second derivative of its output expands over ``forked histories'': a
 trunk of dependencies leading back from the output to a split node, and
 two branches leading from there back to the field. The weights of these
 histories are controlled by a cavity recursion (§10) and the influence
-bounds of {[}DSS{]}; in particular, the second derivative of each
-single-site marginal is at most a constant multiple of
-\(\sum_z\Sigma_{xz}\Sigma_{zi}\Sigma_{zj}\), where
-\(\Sigma_{xy}=\langle\sigma_x\sigma_y\rangle\) is the zero-field
-two-point function (Lemma 10.2). After averaging over the masks, every
-step of a history, whether it stays within a round or goes back to the
-previous round, carries weight at most \(p\chi=\frac12\). Counting the
-possible sequences of step types then shows that the total weight of the
-histories grows only polynomially in \(k\) (Lemma 13.5). The factors of
+bounds of {[}DSS{]}; in particular, the second derivative of the
+single-site marginal at \(x\) with respect to the fields at \(i\) and
+\(j\) is at most a constant multiple of
+\(\sum_z\Sigma_{xz}\Sigma_{zi}\Sigma_{zj}\) (Lemma 10.2). After
+averaging over the masks, for each of the two step types, staying within
+a round or going back to the previous round, the weight summed over the
+next site is at most \(p\chi=\frac12\). Since a history can go back a
+round at most \(k\) times, summing over the sequences of step types
+shows that the total weight of the histories is uniform in \(n\) and
+grows only polynomially in \(k\) (Lemma 13.5). The factors of
 \(1+\beta\Delta\) enter through the bounds on the kernels (§12).
 
 \emph{Step 4: conclusion.} The mean \(n\,9^{-k}/{\rm poly}\) exceeds
@@ -2257,10 +2257,12 @@ in the field for two reasons. First, the second derivatives of the
 single-site marginals are dominated by
 \(\sum_z\Sigma_{xz}\Sigma_{zi}\Sigma_{zj}\) (Lemma 10.2), via a cavity
 recursion and the correlation inequality of Ding, Song and Sun
-{[}DSS{]}. Second, after averaging over the masks, every step of a
-forked history, within a round or back to the previous round, carries
-weight at most \(p\chi=\frac12\), so the total weight of the histories
-grows only polynomially in \(k\) (Lemma 13.5).
+{[}DSS{]}. Second, after averaging over the masks, for each of the two
+step types of a forked history, within a round or back to the previous
+round, the weight summed over the next site is at most
+\(p\chi=\frac12\). Since at most \(k\) steps can go back a round, the
+total weight of the histories is uniform in \(n\) and grows only
+polynomially in \(k\) (Lemma 13.5).
 
 \emph{Limitations.} We note four. First, Theorem 1.1 needs
 \(\beta\deg(G)\) bounded along the sequence, and Theorem 1.2 needs

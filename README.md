@@ -33,7 +33,7 @@ This result is the joint work of three AI systems, directed by a human author.
 
 **Upper bounds.** They come from the log-Sobolev inequality of Bauerschmidt and Dagallier together with hypercontractivity. On connected transitive graphs, a bounded susceptibility already forces β·deg(G) = O(1).
 
-**Lower bound.** We compare the dynamics started from all plus spins with a random-pinning chain. Each step of that chain keeps a random fraction 1/(2χ) of the spins and resamples the rest from the conditional Gibbs measure. The comparison uses the censoring inequality of Peres and Winkler. A second-order bound, uniform in the system size, controls the mean magnetisation of the chain. That bound comes from a cavity recursion and the correlation inequality of Ding, Song and Sun.
+**Lower bound.** We compare the dynamics started from all plus spins with a random-pinning chain. Each step of that chain keeps every spin independently with probability 1/(2χ) and resamples the rest from the conditional Gibbs measure. The comparison uses the censoring inequality of Peres and Winkler. A second-order bound, uniform in the system size, controls the mean magnetisation of the chain. That bound comes from a cavity recursion and the correlation inequality of Ding, Song and Sun.
 
 ## Status
 

@@ -31,6 +31,13 @@ Before the whole-manuscript review, the key step of Part II was checked independ
 - The external theorems [BD], [DSC], [DSS] and [LPW] were checked against the original texts at the cited theorem and equation numbers.
 - Before release we searched arXiv, DataCite (which covers Zenodo) and the Palomar registry of AI-assisted results on 10 December 2026, and again on the same day before release. We found no earlier solution or claimed solution of this question.
 
+### Revision v1.1 (11 December 2026)
+
+- David Levin (one of the book's authors) pointed us to the 2026 update of the open-problem list, which records a partial answer under further assumptions via spectral independence (Chen–Liu–Vigoda; Chen–Štefankovič–Vigoda). Our v1.0 did not cite this line of work.
+- The cited statements ([CLV] Thm 12, [CŠV] Def 1.2 and Thms 1.6, 1.7, 1.9, [AJKPV] Thm 1) were read in the arXiv versions (2011.02075v4, 2307.13826v5, 2307.10466v1). [CŠV] Thms 1.6 and 1.9 are stated for the hard-core model; the monograph states that analogous statements hold for all 2-spin systems.
+- A targeted search for earlier proofs of the converse direction (fast mixing at fixed ε ⇒ fast relaxation, or a lower bound of the form log χ · n log n) found none. The closest method is the censoring argument of Ding and Peres (2011), whose bound does not involve χ. This search did not cover Google Scholar citation lists.
+- The new §1.5 was refereed by Gemini 4 Neon against the sources. It found no fatal issue. We adopted its corrections on attribution (spectral independence is due to Anari, Liu and Oveis Gharan, now cited), on separating the two [CŠV] theorems, on the role of Proposition 7.1 (it removes the bound on β·deg(G), not on the degree), on the uniformity of the pinned-relaxation hypothesis, and on Proposition 3.1(1) being essentially [CŠV, Thm 1.7] for the zero-field Ising model. Two of its remarks did not match the sources and were not adopted: [CLV] numbers the theorem as Theorem 12 in arXiv v4, and the remark on ε-uniform mixing is in [CŠV, §1.3].
+
 ## What has not been done
 
 - No Lean formalization.

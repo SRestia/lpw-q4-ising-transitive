@@ -55,7 +55,7 @@
 vertex-transitive graphs}
 \author{Shuo
 Zhang\thanks{Independent researcher. ORCID 0009-0001-3612-7703.}}
-\date{10 December 2026}
+\date{10 December 2026; revised 11 December 2026 (v1.1)}
 
 \begin{document}
 \maketitle
@@ -69,7 +69,13 @@ on finite connected vertex-transitive graphs with \(n\) vertices. We
 answer the question affirmatively for every class of pairs \((G,\beta)\)
 in which \(\beta\cdot\deg(G)\) is bounded: along any sequence in such a
 class, \(t_{\rm rel}=O(n)\), \(t_{\rm mix}=O(n\log n)\) and boundedness
-of the susceptibility \(\chi\) are equivalent. The implication
+of the susceptibility \(\chi\) are equivalent. The forward half of this
+equivalence is close to known results: on graphs of bounded degree,
+spectral independence, introduced by Anari, Liu and Oveis Gharan,
+combined with the entropy factorization method of Chen, Liu and Vigoda,
+gives fast mixing under further assumptions, for instance fast
+relaxation of the dynamics under every pinning. The main new ingredient
+here is the converse direction. The implication
 ``\(t_{\rm rel}=O(n)\Rightarrow t_{\rm mix}=O(n\log n)\)'' holds on all
 connected vertex-transitive graphs at all temperatures; it rests on the
 log-Sobolev inequality of Bauerschmidt and Dagallier and on the fact
@@ -166,14 +172,16 @@ connected vertex-transitive graphs with \(n_j\to\infty\) and every
 choice of \(\beta_j\ge0\), with no restriction on \(\beta_j\deg(G_j)\).
 
 Thus Question 4 has a positive answer for every class \(\mathcal C(B)\).
-This covers bounded-degree transitive graphs at any fixed temperature,
-and also temperatures that vary with \(n\), as long as \(\beta\deg(G)\)
-stays bounded. The theorem also singles out the susceptibility as the
-relevant parameter: within \(\mathcal C(B)\), each of the two notions of
-fast convergence holds exactly when \(\chi\) stays bounded. The second
-statement, which needs no restriction on \(\beta\deg(G)\), is part of
-Theorem 1.4 below. The converse direction rests on the following
-quantitative lower bound.
+The forward implications (i)\(\iff\)(iii)\(\Rightarrow\)(ii) are close
+to known results, while the converse (ii)\(\Rightarrow\)(i) is new; see
+§1.5. This covers bounded-degree transitive graphs at any fixed
+temperature, and also temperatures that vary with \(n\), as long as
+\(\beta\deg(G)\) stays bounded. The theorem also singles out the
+susceptibility as the relevant parameter: within \(\mathcal C(B)\), each
+of the two notions of fast convergence holds exactly when \(\chi\) stays
+bounded. The second statement, which needs no restriction on
+\(\beta\deg(G)\), is part of Theorem 1.4 below. The converse direction
+rests on the following quantitative lower bound.
 
 \textbf{Theorem 1.2 (lower bound on the mixing time).} Let
 \((G_j,\beta_j)\) be finite connected vertex-transitive graphs of degree
@@ -299,7 +307,8 @@ correlation inequality of Ding, Song and Sun {[}DSS{]}, and the GKS, FKG
 and Holley inequalities. General lower bounds of order \(n\log n\) for
 the mixing time of Glauber dynamics are due to Hayes and Sinclair
 {[}HS{]} for bounded degree and to Ding and Peres {[}DP{]} for all
-graphs; they are not used below.
+graphs; they are not used below (see §1.5 for the relation of our
+argument to {[}DP{]}).
 
 We start the dynamics from the all-plus configuration \(+\) and follow
 the magnetisation \(M\). Under \(\mu\), \(M\) has mean \(0\) and
@@ -388,6 +397,79 @@ limitations.
 \emph{Conventions.} \(\log\) is the natural logarithm; \(O(\cdot)\),
 \(o(\cdot)\) refer to the index of a sequence tending to infinity;
 \(0^0=1\) and \(0\log0=0\); \(\mathbb N=\{0,1,2,\dots\}\).
+
+\subsection{1.5 Relation to earlier
+work}\label{relation-to-earlier-work}
+
+The forthcoming update of the open-problem list of {[}LPW{]} records a
+partial answer to Question 4: under further assumptions, and without
+transitivity, a positive answer for graphs of bounded degree follows
+from the work of Chen, Liu and Vigoda {[}CLV{]} on spectral
+independence; see also the monograph of Chen, Štefankovič and Vigoda
+{[}CŠV{]}. We describe here how this line of work relates to our
+results.
+
+\emph{Spectral independence.} Spectral independence was introduced by
+Anari, Liu and Oveis Gharan {[}ALO{]}. A probability measure on
+\(\{-1,+1\}^V\) is called \(\eta\)-spectrally independent if the largest
+eigenvalue of its influence matrix, and of the influence matrix of each
+of its pinnings (conditionings on the values of some of the spins), is
+at most \(1+\eta\) {[}CŠV, Def. 1.2{]}; {[}CLV{]} puts zeros on the
+diagonal of the influence matrix and writes the bound as \(\eta\). On
+graphs of maximum degree \(\Delta\ge3\), for totally connected measures
+(automatic for the Ising model, which has full support),
+\(\eta\)-spectral independence together with \(b\)-marginal boundedness,
+that is, a lower bound \(b\) on the conditional probabilities of single
+spins under all pinnings, implies a modified log-Sobolev inequality with
+constant of order \(1/n\). Hence \(t_{\rm rel}=O(n)\) and
+\(t_{\rm mix}=O(n\log n)\), with constants depending on \(\eta\),
+\(\Delta\) and \(b\) {[}CLV, Thm. 12{]}. In {[}CŠV{]} the two
+conclusions appear separately, for the hard-core model and with
+analogous statements for all 2-spin systems: spectral independence alone
+gives \(t_{\rm rel}=O(n)\) {[}CŠV, Thm. 1.6{]}, and adding marginal
+boundedness gives \(t_{\rm mix}=O(n\log n)\) {[}CŠV, Thm. 1.9{]}. In the
+other direction, if the Glauber dynamics of the measure and of each of
+its pinnings has relaxation time at most \(C\) times the number of free
+spins, then the measure is \((C-1)\)-spectrally independent {[}AJKPV{]},
+{[}CŠV, Thm. 1.7{]}. For the zero-field Ising model, marginal
+boundedness holds with \(b=(1+e^{2\beta\Delta})^{-1}\). Combining these
+results gives, on graphs of bounded degree and at bounded
+\(\beta\Delta\), the implication from fast relaxation to fast mixing,
+provided fast relaxation is assumed, with a uniform constant, for every
+pinned dynamics and not only for the dynamics itself. The first part of
+{[}CŠV, Thm. 1.7{]}, without pinnings, says that relaxation time at most
+\(Cn\) bounds the largest eigenvalue of the influence matrix by \(C\).
+For the zero-field Ising model the influence matrix (with unit diagonal)
+is the two-point matrix \(\Sigma\), so Proposition 3.1(1),
+\(t^{\rm c}_{\rm rel}\ge\lambda_{\max}(\Sigma)\), is essentially this
+statement; we include its short proof for completeness.
+
+\emph{The forward direction.} The implication (i)\(\Rightarrow\)(ii) of
+Theorem 1.1 assumes fast relaxation of the unpinned dynamics only, and
+on transitive graphs it needs no bound on the degree (Theorem 1.4). It
+is obtained from known tools, the log-Sobolev inequality of {[}BD{]},
+which is stated in terms of the susceptibility, and hypercontractivity
+{[}DSC{]}. The additional ingredient is Proposition 7.1, which removes
+the assumption that \(\beta\deg(G)\) is bounded. We regard this
+direction as close to known results.
+
+\emph{The converse direction.} As noted in {[}CŠV, §1.3 and Rem.
+9.30{]}, a mixing bound of the form
+\(t_{\rm mix}(\varepsilon)=O(n\log(n/\varepsilon))\), uniform in
+\(\varepsilon\), implies \(t_{\rm rel}=O(n)\), by the general inequality
+\(t_{\rm mix}(\varepsilon)\ge(t_{\rm rel}-1)\log(1/(2\varepsilon))\)
+{[}LPW, Ch. 12{]} and letting \(\varepsilon\to0\). Question 4 concerns
+\(t_{\rm mix}=t_{\rm mix}(1/4)\), where no such argument is available: a
+priori, \(t_{\rm mix}(1/4)=O(n\log n)\) gives only
+\(t_{\rm rel}=O(n\log n)\). The implication (ii)\(\Rightarrow\)(i) at
+fixed \(\varepsilon\) is what the lower bound of Theorem 1.2 provides,
+and it is the main new contribution of this paper. We are not aware of
+an earlier proof of it, for transitive graphs or under assumptions of
+the kind above. The use of the censoring inequality to compare the
+dynamics with a chain that resamples many spins at once also appears in
+the proof of the uniform lower bound
+\(t_{\rm mix}\ge(\frac14+o(1))\,n\log n\) of Ding and Peres {[}DP{]};
+their bound does not involve the susceptibility.
 
 \section{2. Setting, notation and basic
 facts}\label{setting-notation-and-basic-facts}
@@ -2232,7 +2314,8 @@ bounds from continuous to discrete time. The additional ingredient on
 this side is Proposition 7.1: on connected transitive graphs, a bound on
 \(\chi\) forces \(\beta\deg(G)=O(1)\) as \(n\to\infty\). Hence no degree
 assumption is needed for the implication
-\(t_{\rm rel}=O(n)\Rightarrow t_{\rm mix}=O(n\log n)\).
+\(t_{\rm rel}=O(n)\Rightarrow t_{\rm mix}=O(n\log n)\). Related results
+in the spectral independence framework are discussed in §1.5.
 
 The lower bound rests on three ideas. The first is \emph{random
 pinning}. Over a time interval of length \(\log(2\chi)\) a site is
@@ -2300,6 +2383,11 @@ finite speed of propagation suffice. That argument gives only
 \(t^{\rm c}_{\rm mix}/\log n\to\infty\) and is superseded by Theorem
 1.2, so we do not include it.
 
+\section{Acknowledgements}\label{acknowledgements}
+
+We thank David Levin for pointing us to the spectral independence
+literature discussed in §1.5.
+
 \section{Author contributions and use of AI
 tools}\label{author-contributions-and-use-of-ai-tools}
 
@@ -2324,11 +2412,33 @@ reviewed, and no Lean formalization has been carried out.
 \begin{itemize}
 \tightlist
 \item
+  \textbf{{[}AJKPV{]}} N. Anari, V. Jain, F. Koehler, H. T. Pham, T.-D.
+  Vuong, \emph{Universality of spectral independence with applications
+  to fast mixing in spin glasses}, in: Proceedings of the 2024 Annual
+  ACM-SIAM Symposium on Discrete Algorithms (SODA), 2024, 5029--5056;
+  doi:10.1137/1.9781611977912.181; arXiv:2307.10466.
+\item
+  \textbf{{[}ALO{]}} N. Anari, K. Liu, S. Oveis Gharan, \emph{Spectral
+  independence in high-dimensional expanders and applications to the
+  hardcore model}, SIAM J. Comput. 53 (2024), no. 6,
+  FOCS20-1--FOCS20-37; doi:10.1137/20M1367696; extended abstract in FOCS
+  2020.
+\item
   \textbf{{[}BD{]}} R. Bauerschmidt, B. Dagallier, \emph{Log-Sobolev
   inequality for near critical Ising models}, Comm. Pure Appl. Math. 77
   (2024), no. 4, 2568--2576; doi:10.1002/cpa.22172; arXiv:2202.02301
   (theorem, remark and equation numbers cited in the text refer to
   arXiv:2202.02301v2).
+\item
+  \textbf{{[}CLV{]}} Z. Chen, K. Liu, E. Vigoda, \emph{Optimal mixing of
+  Glauber dynamics: entropy factorization via high-dimensional
+  expansion}, SIAM J. Comput. 55 (2026), no. 4, STOC21-104--STOC21-153;
+  doi:10.1137/21M1443340; arXiv:2011.02075.
+\item
+  \textbf{{[}CŠV{]}} Z. Chen, D. Štefankovič, E. Vigoda, \emph{Spectral
+  independence and local-to-global techniques for optimal mixing of
+  Markov chains}, to appear in Found. Trends Theor. Comput. Sci.;
+  arXiv:2307.13826v5 (2026).
 \item
   \textbf{{[}DP{]}} J. Ding, Y. Peres, \emph{Mixing time for the Ising
   model: a uniform lower bound for all graphs}, Ann. Inst. Henri

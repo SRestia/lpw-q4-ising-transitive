@@ -18,6 +18,10 @@ For the converse we prove a quantitative lower bound. If χ and 1 + βΔ are n^{
 
 t^c_mix ≥ (½ − o(1)) · log(2χ) / log 9 · log n.
 
+## Relation to earlier work
+
+On graphs of bounded degree, the spectral independence method of Chen, Liu and Vigoda (with the monograph of Chen, Štefankovič and Vigoda, and Anari, Jain, Koehler, Pham and Vuong) gives the implication from fast relaxation to fast mixing under further assumptions, for instance fast relaxation of every pinned dynamics. The forward direction here is close to these known results. The main new contribution is the converse: at fixed ε = 1/4, t_mix = O(n log n) implies t_rel = O(n), via the lower bound above. See §1.5 of the paper.
+
 ## Contributors
 
 This result is the joint work of three AI systems, directed by a human author.
@@ -45,3 +49,8 @@ This is a working paper.
 - No Lean formalization has been carried out.
 
 Every proof step was checked by a system from a vendor other than its author. The record of those checks is in [verification/review.md](verification/review.md).
+
+## Versions
+
+- **v1.1 (11 December 2026).** New §1.5 on the relation to the spectral independence literature, with three added references; revised abstract; acknowledgement. No change to the mathematics. We thank David Levin for pointing us to this literature.
+- **v1.0 (10 December 2026).** First release.

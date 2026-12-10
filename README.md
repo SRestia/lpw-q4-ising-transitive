@@ -52,6 +52,6 @@ Every proof step was checked by a system from a vendor other than its author. Th
 
 ## Versions
 
-- **v1.2 (11 December 2026).** The main theorem now holds for all connected vertex-transitive graphs, without the earlier restriction that β·deg(G) be bounded. A short new argument (Proposition 15.1) shows that fast mixing already forces 1 + β·deg(G) = O((log n)²), which brings every such sequence within the range of the lower bound. Abstract, §1.2, §15 and the limitations in §16 were updated accordingly.
+- **v1.2 (11 December 2026, [DOI 10.5281/zenodo.25063356](https://doi.org/10.5281/zenodo.25063356)).** The main theorem now holds for all connected vertex-transitive graphs, without the earlier restriction that β·deg(G) be bounded. A short new argument (Proposition 15.1) shows that fast mixing already forces 1 + β·deg(G) = O((log n)²), which brings every such sequence within the range of the lower bound. Abstract, §1.2, §15 and the limitations in §16 were updated accordingly.
 - **v1.1 (11 December 2026, [DOI 10.5281/zenodo.25062195](https://doi.org/10.5281/zenodo.25062195)).** New §1.5 on the relation to the spectral independence literature, with four added references; revised abstract; acknowledgement. No change to the mathematics. We thank David Levin for pointing us to this literature.
 - **v1.0 (10 December 2026, [DOI 10.5281/zenodo.25030289](https://doi.org/10.5281/zenodo.25030289)).** First release.

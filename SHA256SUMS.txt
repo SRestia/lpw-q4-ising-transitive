@@ -1,0 +1,2 @@
+bbc28b535317532720e5b7a153816a57cd0dc7a630612edf634f4d102e9613a2 *paper/lpw-q4-ising.pdf
+c5a6f2a9ec3d3fefb881731b9dfc9dcc1f69f226ced41525992861bd9b2d593b *paper/lpw-q4-ising.tex

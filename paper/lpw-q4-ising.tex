@@ -1,0 +1,2359 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{amsmath,amssymb}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Relaxation time and mixing time of Ising Glauber dynamics on vertex-transitive graphs},
+  pdfauthor={Shuo Zhang},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Relaxation time and mixing time of Ising Glauber dynamics on
+vertex-transitive graphs}
+\author{Shuo
+Zhang\thanks{Independent researcher. ORCID 0009-0001-3612-7703.}}
+\date{10 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Question 4 in §26.1 of Levin, Peres and Wilmer, \emph{Markov Chains and
+Mixing Times} (2nd ed.), asks whether, for the Ising model on transitive
+graphs, the relaxation time of Glauber dynamics is of order \(n\) if and
+only if its mixing time is of order \(n\log n\). We consider single-site
+heat-bath Glauber dynamics for the zero-field ferromagnetic Ising model
+on finite connected vertex-transitive graphs with \(n\) vertices. We
+answer the question affirmatively for every class of pairs \((G,\beta)\)
+in which \(\beta\cdot\deg(G)\) is bounded: along any sequence in such a
+class, \(t_{\rm rel}=O(n)\), \(t_{\rm mix}=O(n\log n)\) and boundedness
+of the susceptibility \(\chi\) are equivalent. The implication
+``\(t_{\rm rel}=O(n)\Rightarrow t_{\rm mix}=O(n\log n)\)'' holds on all
+connected vertex-transitive graphs at all temperatures; it rests on the
+log-Sobolev inequality of Bauerschmidt and Dagallier. For the converse
+we show that if \(\chi\) and \(1+\beta\Delta\) are \(n^{o(1)}\), the
+mixing time is at least a constant multiple of \(\log(2\chi)\,n\log n\).
+Using the censoring inequality of Peres and Winkler, we compare the
+dynamics started from all plus spins with a simpler chain that keeps a
+random fraction \(1/(2\chi)\) of the spins and resamples the others. Its
+mean magnetisation is controlled by linear response at zero field and a
+second-order bound, uniform in the system size, obtained from a cavity
+recursion and the correlation inequality of Ding, Song and Sun.
+\end{abstract}
+
+\section{1. Introduction}\label{introduction}
+
+\subsection{1.1 Relaxation, mixing and the
+question}\label{relaxation-mixing-and-the-question}
+
+Let \(G=(V,E)\) be a finite graph with \(n=|V|\ge2\) vertices, let
+\(\beta\ge0\), and let \(\mu=\mu_{G,\beta}\) be the zero-field
+ferromagnetic Ising measure on \(\Omega=\{-1,+1\}^V\),
+\[\mu(\sigma)=\frac1Z\exp\Big(\beta\sum_{\{x,y\}\in E}\sigma_x\sigma_y\Big),\]
+each unordered edge being counted once. The (heat-bath) Glauber dynamics
+of {[}LPW, Ch. 15{]} picks a uniformly random vertex and resamples its
+spin from the conditional law given all other spins. Write
+\(t_{\rm rel}\) and \(t_{\rm mix}=t_{\rm mix}(1/4)\) for its relaxation
+time and mixing time (precise definitions in §2.3).
+
+The two times measure the speed of the dynamics in different ways. The
+relaxation time is the inverse of the spectral gap; it governs the
+exponential rate of convergence to equilibrium in \(L^2(\mu)\). The
+mixing time is the first time at which the law of the chain, started
+from the worst configuration, is within total variation distance \(1/4\)
+of \(\mu\). Mixing is never faster than relaxation, up to a constant
+factor (Proposition 5.1 below). The reverse comparison is the delicate
+one, and to make it at the right scale we use a log-Sobolev inequality
+rather than the spectral gap alone (§4).
+
+For single-site dynamics, \(n\) and \(n\log n\) are the natural
+benchmarks of fast convergence. They are lower bounds in general:
+\(t_{\rm rel}\ge n\) for every graph and temperature (Proposition 3.1
+below), and \(t_{\rm mix}\ge c\,n\log n\) by the results of Hayes and
+Sinclair {[}HS{]} and of Ding and Peres {[}DP{]}. They are also attained
+at infinite temperature. At \(\beta=0\) the dynamics is a product chain
+on the hypercube; Theorem 1.3 below then gives \(t_{\rm rel}=n\), and
+the remark after Proposition 4.9 notes that our upper bound on the
+mixing time has the correct leading term in this case.
+
+Question 4 of {[}LPW, §26.1, p.~360{]}, titled ``Ising on transitive
+graphs'', asks whether for the Ising model on transitive graphs the
+relaxation time is of order \(n\) if and only if the mixing time is of
+order \(n\log n\) (``as the temperature varies''). Put differently: on
+transitive graphs, is fast relaxation equivalent to fast mixing? The
+book notes that the answer is known to be positive for the
+two-dimensional torus, and it refers to Martinelli {[}Ma{]} for what is
+known on lattices. Since the matching lower bounds hold in general, we
+read ``of order \(n\)'' and ``of order \(n\log n\)'' as \(O(n)\) and
+\(O(n\log n)\) along a sequence of graphs with \(n\to\infty\).
+
+The \emph{susceptibility} is
+\[\chi=\chi(G,\beta):=\max_{x\in V}\sum_{y\in V}\langle\sigma_x\sigma_y\rangle\in[1,n],\]
+where \(\langle\cdot\rangle\) denotes expectation under \(\mu\). On a
+vertex-transitive graph all row sums
+\(\sum_y\langle\sigma_x\sigma_y\rangle\) are equal to \(\chi\), and
+\(\chi={\rm Var}_\mu(M)/n\) with \(M=\sum_x\sigma_x\). The
+susceptibility measures the total correlation of one spin with the whole
+system. It is the parameter that governs the question: by Proposition
+3.1 below, \(t_{\rm rel}\ge n\chi\) on every vertex-transitive graph, so
+fast relaxation forces \(\chi\) to stay bounded, and all our results are
+phrased in terms of \(\chi\).
+
+\subsection{1.2 Main results}\label{main-results}
+
+For \(B\ge0\) let \(\mathcal C(B)\) be the class of pairs \((G,\beta)\)
+where \(G\) is a finite connected vertex-transitive graph with \(n\ge2\)
+vertices, \(\beta\ge0\), and \(\beta\deg(G)\le B\). For example, fixed
+\(\beta\) and all finite connected transitive graphs with \(n\ge2\)
+vertices and degree at most \(\Delta\) form a subclass of
+\(\mathcal C(\beta\Delta)\). The Curie--Weiss model, \(G=K_n\) with
+\(\beta=\beta_0/n\) and \(\beta_0\ge0\), lies in
+\(\mathcal C(\beta_0)\).
+
+\textbf{Theorem 1.1 (main theorem).} Fix \(B\ge0\) and let
+\((G_j,\beta_j)\in\mathcal C(B)\) with \(n_j\to\infty\). The following
+are equivalent: (i) \(t_{\rm rel}(G_j,\beta_j)=O(n_j)\); (ii)
+\(t_{\rm mix}(G_j,\beta_j)=O(n_j\log n_j)\); (iii)
+\(\sup_j\chi(G_j,\beta_j)<\infty\). Moreover,
+(i)\(\iff\)(iii)\(\Rightarrow\)(ii) holds for every sequence of finite
+connected vertex-transitive graphs with \(n_j\to\infty\) and every
+choice of \(\beta_j\ge0\), with no restriction on \(\beta_j\deg(G_j)\).
+
+Thus Question 4 has a positive answer for every class \(\mathcal C(B)\).
+This covers bounded-degree transitive graphs at any fixed temperature,
+and also temperatures that vary with \(n\), as long as \(\beta\deg(G)\)
+stays bounded. The theorem also singles out the susceptibility as the
+relevant parameter: within \(\mathcal C(B)\), each of the two notions of
+fast convergence holds exactly when \(\chi\) stays bounded. The second
+statement, which needs no restriction on \(\beta\deg(G)\), is part of
+Theorem 1.4 below. The converse direction rests on the following
+quantitative lower bound.
+
+\textbf{Theorem 1.2 (lower bound on the mixing time).} Let
+\((G_j,\beta_j)\) be finite connected vertex-transitive graphs of degree
+\(\Delta_j\), with \(n_j\to\infty\),
+\(\chi_j=\chi(G_j,\beta_j)=n_j^{o(1)}\) and
+\(1+\beta_j\Delta_j\le n_j^{o(1)}\). Then, for the continuous-time and
+the discrete-time dynamics respectively,
+\[t^{\rm c}_{\rm mix}(G_j,\beta_j)\ \ge\ \Big(\frac12-o(1)\Big)\frac{\log(2\chi_j)}{\log9}\,\log n_j,\qquad t_{\rm mix}(G_j,\beta_j)\ \ge\ \Big(\frac14-o(1)\Big)\frac{\log(2\chi_j)}{\log9}\,n_j\log n_j .\]
+
+Since \(\log(2\chi_j)\to\infty\) when \(\chi_j\to\infty\), Theorem 1.2
+shows that, under its hypotheses, a diverging susceptibility pushes the
+mixing time above the order \(n\log n\), by a factor at least
+proportional to \(\log(2\chi_j)\). When \(\chi\) grows faster than
+\(\log n\), this already follows from the relaxation time (§1.3). The
+content of Theorem 1.2 therefore lies in the regime of slowly growing
+susceptibility. A single-graph version with explicit constants is
+Theorem 14.2.
+
+The upper bounds come with explicit constants as well. Theorem 1.3
+collects them for a single graph, together with lower bounds in terms of
+\(\chi\); it is the quantitative form of the implication from bounded
+susceptibility to fast relaxation and fast mixing.
+
+\textbf{Theorem 1.3 (explicit bounds for a single graph).} Let \(G\) be
+a finite connected vertex-transitive graph of degree \(\Delta\) on
+\(n\ge2\) vertices, \(\beta\ge0\), \(\chi=\chi(G,\beta)\), and put
+\[\Gamma:=\tfrac12+2\beta\Delta\,e^{4\beta\Delta\chi},\qquad C_{\rm LS}:=4\cosh^2(\beta\Delta)\,\Gamma .\]
+Then 1.
+\(n\chi\le t_{\rm rel}=n\,t^{\rm c}_{\rm rel}\le\tfrac12C_{\rm LS}\,n\);
+2.
+\(t^{\rm c}_{\rm mix}\le T:=\tfrac14C_{\rm LS}\big[\log n+\log(\log2+\beta\Delta)+2+2\log2\big]\)
+and \(t_{\rm mix}\le\lceil nT\rceil\); 3.
+\(t^{\rm c}_{\rm mix}\ge\chi\log2\) and
+\(t_{\rm mix}\ge(n\chi-1)\log2\).
+
+The upper bounds in items 1 and 2 hold for every finite graph of maximal
+degree at most \(\Delta\), transitive or not (Proposition 4.9). They are
+exponential in \(\chi\), whereas the lower bounds in items 1 and 3 are
+linear in \(\chi\).
+
+Theorem 1.4 states what these bounds give along sequences, with no
+restriction on the degree or the temperature. The key point is that on
+connected transitive graphs a bounded susceptibility forces
+\(\beta_jd_j\) to stay bounded (Proposition 7.1), so the bounds of
+Theorem 1.3 apply with uniform constants.
+
+\textbf{Theorem 1.4 (sequences; degree and temperature may vary).} Let
+\((G_j,\beta_j)_{j\ge1}\) be finite connected vertex-transitive graphs
+with \(n_j\ge2\) vertices, \(n_j\to\infty\), of arbitrary degrees
+\(d_j\), and \(\beta_j\ge0\). Write \(\chi_j=\chi(G_j,\beta_j)\). Then:
+1. \(t_{\rm rel}(G_j,\beta_j)=O(n_j)\iff\sup_j\chi_j<\infty\); 2. if
+\(\sup_j\chi_j<\infty\), then \(\sup_j\beta_jd_j<\infty\) and
+\(t_{\rm mix}(G_j,\beta_j)=O(n_j\log n_j)\); 3. if
+\(t_{\rm mix}(G_j,\beta_j)=O(n_j\log n_j)\), then
+\(\chi_j=O(\log n_j)\).
+
+In particular, ``\(t_{\rm rel}\) of order \(n\) \(\Rightarrow\)
+\(t_{\rm mix}\) of order \(n\log n\)'' holds for every sequence of
+finite connected vertex-transitive graphs with \(n_j\to\infty\) and
+every choice of temperatures \(\beta_j\ge0\). Connectivity cannot be
+dropped from items 1--2: for \(G_j\) the disjoint union of \(j\) copies
+of \(K_2\) and \(\beta_j=j\), \(\chi_j<2\) while \(\beta_jd_j=j\) and
+\(t_{\rm rel}/n_j\to\infty\). Item 3 is the easy half of the converse:
+fast mixing forces the susceptibility to be at most logarithmic in
+\(n_j\). Closing the gap between \(O(\log n_j)\) and \(O(1)\) is the
+task of Part II.
+
+\subsection{1.3 Why the converse direction is
+hard}\label{why-the-converse-direction-is-hard}
+
+By Theorem 1.4, what remains of Question 4 is to show that
+\(t_{\rm mix}\gg n\log n\) whenever \(\chi\to\infty\). The spectral gap
+handles part of this. Proposition 5.1 gives
+\(t^{\rm c}_{\rm mix}\ge t^{\rm c}_{\rm rel}\log2\ge\chi\log2\), which
+settles the case \(\chi\gg\log n\). The whole difficulty is the window
+\(1\ll\chi\lesssim\log n\). In this window the relaxation bound
+\(t_{\rm rel}\ge n\chi\) is too weak to slow down mixing at the scale
+\(n\log n\), and the upper bound of Theorem 1.3, being exponential in
+\(\chi\), does not decide the matter either.
+
+Linear test functions cannot close this window either. On a transitive
+graph, no linear function of the spins has Rayleigh quotient smaller
+than \(\kappa/\chi\) (see the end of §3), so, when \(\beta\Delta\) is
+bounded, such functions can certify a continuous-time relaxation time of
+order at most \(\chi\). A different mechanism is needed: we must show
+directly that the dynamics started from all plus spins keeps a visible
+magnetisation for a time much longer than \(\log n\).
+
+Proposition 8.1 makes the reduction precise. On \(\mathcal C(B)\),
+Question 4 is equivalent to the statement that
+\(t^{\rm c}_{\rm mix}/\log n\to\infty\) along every sequence with
+\(\chi\to\infty\). We refer to this missing lower bound as \emph{Lemma
+L}. Proposition 8.1 lists four equivalent forms of it. The label (Q)
+stands for the remaining implication of the question itself.
+(L\(_{\rm d}\)) and (L\(_{\rm c}\)) are the discrete-time and
+continuous-time forms of Lemma L, and (F) expresses it through a
+function \(F\) of the susceptibility that tends to infinity. Part II
+proves (L\(_{\rm c}\)).
+
+\subsection{1.4 Idea of the proof and
+organisation}\label{idea-of-the-proof-and-organisation}
+
+\emph{Upper bounds (Part I).} Testing the Dirichlet form on the
+magnetisation gives \({\rm gap}\le1/\chi\) (§3). In the other direction,
+the log-Sobolev inequality of Bauerschmidt and Dagallier {[}BD{]}, valid
+up to criticality in terms of the susceptibility, gives a log-Sobolev
+constant depending only on \(\beta\Delta\) and \(\chi\).
+Hypercontractivity for reversible chains {[}DSC{]} then gives
+\(t^{\rm c}_{\rm mix}=O(\log n)\) (§4). The general inequality
+\(t^{\rm c}_{\rm mix}\ge t^{\rm c}_{\rm rel}\log2\) is proved in §5, and
+§6 compares the discrete and continuous clocks. On connected transitive
+graphs, bounded \(\chi\) forces \(\beta\deg(G)=O(1)\) as \(n\to\infty\)
+(§7). This removes any degree assumption from the implication
+\(t_{\rm rel}=O(n)\Rightarrow t_{\rm mix}=O(n\log n)\). Theorems 1.3,
+1.4 and the reduction to Lemma L are proved in §8.
+
+\emph{Lower bound (Part II).} Here we use the censoring inequality of
+Peres and Winkler {[}PW{]} (only the half we need, which we prove), the
+correlation inequality of Ding, Song and Sun {[}DSS{]}, and the GKS, FKG
+and Holley inequalities. General lower bounds of order \(n\log n\) for
+the mixing time of Glauber dynamics are due to Hayes and Sinclair
+{[}HS{]} for bounded degree and to Ding and Peres {[}DP{]} for all
+graphs; they are not used below.
+
+We start the dynamics from the all-plus configuration \(+\) and follow
+the magnetisation \(M\). Under \(\mu\), \(M\) has mean \(0\) and
+variance \(n\chi\). It is therefore enough to show that at a time much
+larger than \(\log n\) the mean of \(M\) still exceeds \(\sqrt{n\chi}\)
+by a large factor, while its variance stays of order \(n\chi\).
+Chebyshev's inequality then separates the law of the dynamics from
+\(\mu\). The argument has four steps.
+
+\emph{Step 1: a random-pinning chain.} The dynamics itself is hard to
+analyse, so we compare it with a simpler chain. Put \(p=1/(2\chi)\) and
+\(s=\log(2\chi)\). During a time interval of length \(s\) each site is
+untouched by the dynamics with probability \(p\). Inserting additional
+updates, so that every touched site is resampled from the conditional
+measure given the untouched ones, can only make the law started from
+all-plus stochastically smaller (censoring, §11). This yields a
+\emph{random-pinning chain} \(Q\): keep a Bernoulli-\(p\) random set
+\(S\) of spins and resample all others from \(\mu(\cdot\mid\sigma_S)\).
+After \(k\) rounds, \(H_{ks}(+,\cdot)\) stochastically dominates
+\(Q^k(+,\cdot)\). It therefore suffices to show that the \(Q\)-chain
+started from \(+\) still carries a large magnetisation after \(k\)
+steps, with \(k\) of order \(\log n\).
+
+\emph{Why the pinning density is \(1/(2\chi)\).} Flipping one pinned
+spin changes the conditional mean of every other spin \(y\) by at most
+twice the correlation of \(y\) with the flipped spin (Lemma 10.1(a)).
+Summed over all spins, the change is at most \(2\chi\). In one step of
+\(Q\) each site is pinned only with probability \(p\), so the Lipschitz
+constant of a function shrinks at least by the factor \(p\chi=\frac12\)
+(Lemma 11.3(b)). This contraction keeps the variance of \(M\) along the
+\(Q\)-chain below \(4n\chi\) (§11), the same order as under \(\mu\). On
+the other hand, \(p\chi\) should not be small: the argument of Lemma
+11.4 bounds the overlap \(\langle M,QM\rangle_\mu\) from below by a
+quantity of order \(p\chi\cdot n\chi\) when \(p\chi\) is small, while
+for \(p\chi=\frac12\) it is a fixed fraction of
+\({\rm Var}_\mu(M)=n\chi\). The choice \(p=1/(2\chi)\) meets both
+requirements, and each step of \(Q\) then accounts for a stretch of time
+\(s=\log(2\chi)\) of the dynamics, which grows with \(\chi\).
+
+\emph{Step 2: the mean from all-plus.} We bound the mean of the
+\(Q\)-chain from all-plus by tilting the initial law by \(e^{hM}\) and
+expanding in \(h\). The first derivative in \(h\) at \(h=0\) is
+\(\langle M,Q^kM\rangle\ge n\chi3^{-k}\), by linear response and
+spectral Jensen. The second derivative is bounded by
+\(n\cdot{\rm poly}(k,\chi,1+\beta\Delta)\) uniformly in \(h\) and in
+\(n\) (§§12--13). Since \(Q^kM\) is increasing, its value at \(+\) is at
+least its mean under any tilted measure, and choosing \(h\) optimally
+gives \((Q^kM)(+)\ge n\,9^{-k}/{\rm poly}\).
+
+\emph{Step 3: the curvature bound.} This is the technical heart of the
+paper. We write \(Q^k\) as a layered sequential sampler, in which the
+pinned spins of successive rounds are drawn one at a time, each from a
+conditional Ising probability given the bits already drawn (§12). The
+second derivative of its output expands over ``forked histories'': a
+trunk of dependencies leading back from the output to a split node, and
+two branches leading from there back to the field. The weights of these
+histories are controlled by a cavity recursion (§10) and the influence
+bounds of {[}DSS{]}; in particular, the second derivative of each
+single-site kernel is dominated by a multiple of
+\(\sum_z\Sigma_{xz}\Sigma_{zi}\Sigma_{zj}\). A history visits each node
+at most once, so every node it uses pays the pinning probability \(p\).
+Because \(p\chi=\frac12\), the resulting sums over paths are geometric
+(Lemma 13.5).
+
+\emph{Step 4: conclusion.} The mean \(n\,9^{-k}/{\rm poly}\) exceeds
+\(\sqrt{n\chi}\) by a large factor as long as
+\(81^k\le n^{1-\varepsilon}\), and Chebyshev's inequality then separates
+\(H_{ks}(+,\cdot)\) from \(\mu\) (§14). Taking \(k\) as large as this
+allows, and recalling that each step of \(Q\) corresponds to time
+\(s=\log(2\chi)\), gives the bound
+\(t^{\rm c}_{\rm mix}\gtrsim\log(2\chi)\log n\) of Theorem 1.2. Theorems
+1.1 and 1.2 are assembled in §15, and §16 discusses the method and its
+limitations.
+
+\emph{Conventions.} \(\log\) is the natural logarithm; \(O(\cdot)\),
+\(o(\cdot)\) refer to the index of a sequence tending to infinity;
+\(0^0=1\) and \(0\log0=0\); \(\mathbb N=\{0,1,2,\dots\}\).
+
+\section{2. Setting, notation and basic
+facts}\label{setting-notation-and-basic-facts}
+
+This section fixes notation, recalls the correlation inequalities we
+use, and defines the discrete-time and continuous-time dynamics together
+with their relaxation and mixing times. Nothing here is new. We are
+careful with normalisations, because later sections pass between the two
+clocks and quote sources that use different conventions.
+
+\subsection{2.1 The model}\label{the-model}
+
+\(G=(V,E)\) is a finite simple graph, \(n=|V|\ge2\),
+\(\Delta=\Delta(G)\) its maximal degree, \(\mathrm{Adj}\) its adjacency
+matrix, and \(x\sim y\) means \(\{x,y\}\in E\). For \(\sigma\in\Omega\)
+and \(x\in V\) let \(\sigma^x\) be \(\sigma\) with the spin at \(x\)
+flipped, and \(S_x(\sigma):=\sum_{y\sim x}\sigma_y\), so
+\(|S_x|\le\Delta\). Since
+\((\sigma,\mathrm{Adj}\,\sigma)=2\sum_{\{x,y\}\in E}\sigma_x\sigma_y\),
+\[\mu(\sigma)\propto\exp\big(\tfrac\beta2(\sigma,\mathrm{Adj}\,\sigma)\big).\tag{2.1}\]
+\(\mu\) is invariant under \(\sigma\mapsto-\sigma\), hence
+\(\langle\sigma_x\rangle=0\) for all \(x\). The \emph{two-point matrix}
+is
+\(\Sigma=\Sigma_{G,\beta}:=(\langle\sigma_x\sigma_y\rangle)_{x,y\in V}\);
+it is the covariance matrix of \((\sigma_x)_x\), hence symmetric
+positive semidefinite with unit diagonal, and \(\chi(G,\beta)\) is its
+largest row sum. For \(\varphi\in\mathbb R^V\) put
+\(M_\varphi:=\sum_x\varphi(x)\sigma_x\) and \(M:=M_{\mathbf 1}\) (the
+magnetisation); \((\cdot,\cdot)\) and \(|\cdot|\) denote the Euclidean
+inner product and norm on \(\mathbb R^V\).
+
+If \(G\) is vertex-transitive, every automorphism \(g\) of \(G\)
+preserves \(\mu\), so
+\(\langle\sigma_{gx}\sigma_{gy}\rangle=\langle\sigma_x\sigma_y\rangle\)
+and all row sums of \(\Sigma\) are equal:
+\(\sum_y\langle\sigma_x\sigma_y\rangle=\chi\) for every \(x\). A
+vertex-transitive graph is regular; we then write \(\Delta\) for its
+degree.
+
+\subsection{2.2 Correlation
+inequalities}\label{correlation-inequalities}
+
+We state the GKS inequalities for general non-negative edge couplings,
+since we shall vary the couplings edge by edge. For
+\(J=(J_e)_{e\in E}\in[0,\infty)^E\) let
+\(\mu_J(\sigma)\propto\exp(\sum_{e=\{u,v\}\in E}J_e\sigma_u\sigma_v)\)
+and \(\sigma_A:=\prod_{x\in A}\sigma_x\) for \(A\subset V\).
+
+\textbf{(GKS)} {[}FV, Theorem 3.49, (3.54)--(3.55){]}. For all
+\(A,B\subset V\): \(\langle\sigma_A\rangle_J\ge0\) and
+\(\langle\sigma_A\sigma_B\rangle_J\ge\langle\sigma_A\rangle_J\langle\sigma_B\rangle_J\).
+
+({[}FV{]} state this for finite subsets of \(\mathbb Z^d\), but the
+statement and its proof use only that the index set is finite; see also
+{[}KS{]}.) We use three consequences.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{(G1)} \(\langle\sigma_x\sigma_y\rangle\ge0\); thus \(\Sigma\)
+  has non-negative entries.
+\item
+  \textbf{(G2)} \(J\mapsto\langle\sigma_x\sigma_y\rangle_J\) is
+  non-decreasing in each coordinate on \([0,\infty)^E\). For \(x=y\)
+  this is trivial (\(\sigma_x^2=1\)). For \(x\ne y\) and \(e=\{u,v\}\),
+  \(\partial_{J_e}\langle\sigma_x\sigma_y\rangle_J=\langle\sigma_x\sigma_y\sigma_u\sigma_v\rangle_J-\langle\sigma_x\sigma_y\rangle_J\langle\sigma_u\sigma_v\rangle_J\ge0\)
+  by (GKS) with \(A=\{x,y\}\), \(B=\{u,v\}\). Consequently (a)
+  \(\beta\mapsto\langle\sigma_x\sigma_y\rangle_{G,\beta}\) and hence
+  \(\beta\mapsto\chi(G,\beta)\) are non-decreasing; (b) if
+  \(E'\subset E\) and \(G'=(V,E')\), then
+  \(\langle\sigma_x\sigma_y\rangle_{G',\beta}\le\langle\sigma_x\sigma_y\rangle_{G,\beta}\)
+  (put \(J_e=\beta\mathbf 1_{e\in E'}\) and increase \(J\) to \(\beta\)
+  on \(E\setminus E'\)).
+\item
+  \textbf{(G3) (trees)} If \(G'=(V,E')\) is a forest and \(x,y\) lie in
+  the same tree of \(G'\) at graph distance \(k\) in \(G'\), then
+  \(\langle\sigma_x\sigma_y\rangle_{G',\beta}=(\tanh\beta)^k\).
+  \emph{Proof.} \(\mu_{G',\beta}\) is a product over the components, so
+  we may assume \(G'\) is a tree \(T\). Fix a root \(r\). The map
+  \(\sigma\mapsto(\sigma_r,(\eta_e)_{e\in E(T)})\),
+  \(\eta_{\{u,v\}}:=\sigma_u\sigma_v\), is a bijection from \(\Omega\)
+  onto \(\{\pm1\}\times\{\pm1\}^{E(T)}\) (recover
+  \(\sigma_v=\sigma_r\prod_{e\in{\rm path}(r,v)}\eta_e\)), and
+  \(\mu_{T,\beta}(\sigma)\propto\prod_e e^{\beta\eta_e}\). Hence under
+  \(\mu_{T,\beta}\) the \(\eta_e\) are i.i.d. with mean \(\tanh\beta\),
+  and \(\sigma_x\sigma_y=\prod_{e\in{\rm path}(x,y)}\eta_e\) has mean
+  \((\tanh\beta)^k\). \(\square\)
+\end{itemize}
+
+\subsection{2.3 The dynamics}\label{the-dynamics}
+
+For \(x\in V\) let \(\Pi_x\) be the conditional expectation given the
+spins off \(x\):
+\[\Pi_xf(\sigma):=\mu\big(f\mid\sigma_y,\,y\ne x\big)=p_x(\sigma)f(\sigma)+(1-p_x(\sigma))f(\sigma^x),\qquad p_x(\sigma):=\frac{\mu(\sigma)}{\mu(\sigma)+\mu(\sigma^x)}=\frac{1}{1+e^{-2\beta\sigma_xS_x(\sigma)}} .\]
+The \textbf{heat-bath Glauber dynamics} is
+
+\begin{itemize}
+\tightlist
+\item
+  in discrete time, the chain with transition matrix
+  \(P:=\frac1n\sum_{x\in V}\Pi_x\) (the chain of {[}LPW, §15.1,
+  (15.1){]});
+\item
+  in continuous time, the Markov semigroup \(H_t:=e^{tL}\) with
+  generator \(L:=\sum_{x\in V}(\Pi_x-I)=n(P-I)\) (each site is refreshed
+  at rate \(1\)).
+\end{itemize}
+
+\textbf{Lemma 2.1 (basic facts).}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Each \(\Pi_x\) is an orthogonal projection in \(L^2(\mu)\). Hence
+  \(P\) is self-adjoint in \(L^2(\mu)\) (reversibility) and
+  \(0\le P\le I\) as quadratic forms: all eigenvalues of \(P\) lie in
+  \([0,1]\).
+\item
+  \(P\) is irreducible and aperiodic; its eigenvalues are
+  \(1=\lambda_1>\lambda_2\ge\dots\ge\lambda_{2^n}\ge0\).
+\item
+  The Dirichlet form
+  \(\mathcal E(f,f):=\langle f,-Lf\rangle_{L^2(\mu)}\) equals
+  \[\mathcal E(f,f)=\sum_{x\in V}\mu\big[{\rm Var}_\mu(f\mid\sigma_y,y\ne x)\big]=\sum_{x\in V}\mu\Big[\frac{(f(\sigma)-f(\sigma^x))^2}{4\cosh^2(\beta S_x(\sigma))}\Big].\tag{2.2}\]
+\item
+  \(P\) has diagonal entries
+  \(P(\sigma,\sigma)=\frac1n\sum_xp_x(\sigma)\ge p_0:=\dfrac1{1+e^{2\beta\Delta}}\).
+\end{enumerate}
+
+\emph{Proof.} (1) A conditional expectation is the orthogonal projection
+onto the functions measurable with respect to the conditioning
+\(\sigma\)-field; an average of orthogonal projections is self-adjoint
+with spectrum in \([0,1]\). (2) \(0<p_x<1\), so every single-spin flip
+has positive probability (irreducibility) and \(P(\sigma,\sigma)>0\)
+(aperiodicity); the eigenvalue \(1\) is simple by irreducibility, and
+\(\lambda_{2^n}\ge0\) by (1). (3)
+\(\langle f,(I-\Pi_x)f\rangle=\|f-\Pi_xf\|_2^2=\mu[{\rm Var}(f\mid\sigma_y,y\ne x)]\).
+Given the spins off \(x\), \(f\) takes the two values
+\(f(\sigma),f(\sigma^x)\) with probabilities
+\(p_x(\sigma),1-p_x(\sigma)\), so the conditional variance is
+\(p_x(1-p_x)(f(\sigma)-f(\sigma^x))^2\), and with
+\(a=2\beta\sigma_xS_x\),
+\(p_x(1-p_x)=\frac1{(1+e^{-a})(1+e^{a})}=\frac1{2+2\cosh a}=\frac1{4\cosh^2(a/2)}\).
+(4) \(p_x(\sigma)\ge(1+e^{2\beta\Delta})^{-1}\) since
+\(|S_x|\le\Delta\). \(\square\)
+
+\textbf{Spectral gap and relaxation times.}
+\({\rm gap}:={\rm gap}(L)=\min\{\mathcal E(f,f)/{\rm Var}_\mu(f):{\rm Var}_\mu f\ne0\}=n(1-\lambda_2)\)
+is the smallest non-zero eigenvalue of \(-L\), and
+\[t^{\rm c}_{\rm rel}:=\frac1{\rm gap},\qquad t_{\rm rel}:=\frac1{\gamma_\star}=\frac1{1-\lambda_2}=n\,t^{\rm c}_{\rm rel}.\tag{2.3}\]
+Here
+\(\gamma_\star=1-\max\{|\lambda|:\lambda\ne1\text{ eigenvalue of }P\}\)
+is the \emph{absolute} spectral gap used to define \(t_{\rm rel}\) in
+{[}LPW, §12.2{]}; it equals \(1-\lambda_2\) because \(P\ge0\). So the
+relation \(t_{\rm rel}=n\,t^{\rm c}_{\rm rel}\) is exact.
+
+\textbf{Distances and mixing times.}
+\(d(m):=\max_\sigma\|P^m(\sigma,\cdot)-\mu\|_{\rm TV}\)
+(\(m\in\mathbb N\)) and
+\(d^{\rm c}(t):=\max_\sigma\|H_t(\sigma,\cdot)-\mu\|_{\rm TV}\)
+(\(t\ge0\)); both are non-increasing, and \(d^{\rm c}\) is continuous
+with \(d^{\rm c}(t)\to0\), so for every \(\varepsilon>0\) the infimum
+defining \(t^{\rm c}_{\rm mix}(\varepsilon)\) below is attained.
+\(t_{\rm mix}(\varepsilon):=\min\{m:d(m)\le\varepsilon\}\),
+\(t^{\rm c}_{\rm mix}(\varepsilon):=\inf\{t:d^{\rm c}(t)\le\varepsilon\}\),
+\(t_{\rm mix}:=t_{\rm mix}(1/4)\) and
+\(t^{\rm c}_{\rm mix}:=t^{\rm c}_{\rm mix}(1/4)\). For both chains
+\(d(\ell\,t_{\rm mix}(\varepsilon))\le(2\varepsilon)^\ell\) for integers
+\(\ell\ge1\) {[}LPW, Lemmas 4.10--4.11 and (4.32){]}; the proof there is
+written for discrete time and applies verbatim to a continuous-time
+semigroup. Densities: \(k^m_\sigma:=P^m(\sigma,\cdot)/\mu\) and
+\(h^\sigma_t:=H_t(\sigma,\cdot)/\mu\); then
+\[\|P^m(\sigma,\cdot)-\mu\|_{\rm TV}=\tfrac12\|k^m_\sigma-1\|_{L^1(\mu)}\le\tfrac12\|k^m_\sigma-1\|_{L^2(\mu)},\tag{2.4}\]
+and likewise for \(h^\sigma_t\).
+
+\textbf{Entropy and log-Sobolev constants.}
+\({\rm Ent}_\mu(g):=\mu(g\log g)-\mu(g)\log\mu(g)\) for \(g\ge0\). For a
+reversible generator \(Q\) on a finite set with stationary law \(\pi\)
+and Dirichlet form \(\mathcal E_Q(f,f)=\langle f,-Qf\rangle_\pi\), the
+\emph{log-Sobolev constant} \(\alpha(Q)\) is the largest \(\alpha\) with
+\[\alpha\,{\rm Ent}_\pi(f^2)\le\mathcal E_Q(f,f)\quad\text{for all }f.\tag{2.5}\]
+This is the normalisation of {[}DSC, (1.6)--(1.7){]} (there \(Q=K-I\)
+for a Markov kernel \(K\) and \(\mathcal L(f)={\rm Ent}_\pi(f^2)\)). For
+\(q>0\): \(\alpha(qQ)=q\,\alpha(Q)\) and
+\({\rm gap}(qQ)=q\,{\rm gap}(Q)\).
+
+\bigskip\begin{center}\large\bfseries Part I. Susceptibility, relaxation and mixing\end{center}
+
+Part I compares the susceptibility, the relaxation time and the mixing
+time by spectral arguments and a log-Sobolev inequality. It proves
+Theorems 1.3 and 1.4 and reduces the remaining half of Question 4 to
+Lemma L (§8).
+
+\section{3. The susceptibility bounds the spectral
+gap}\label{the-susceptibility-bounds-the-spectral-gap}
+
+We begin with the simplest comparison. On any finite graph the
+continuous-time relaxation time is at least the largest eigenvalue of
+the two-point matrix, and on a transitive graph this eigenvalue is the
+susceptibility. The proof tests the Dirichlet form on linear functions
+of the spins. For \(x\in V\) let
+\[\kappa_x:=\mu\big[{\rm Var}_\mu(\sigma_x\mid\sigma_y,y\ne x)\big]=\mu\big[1-\tanh^2(\beta S_x)\big]=\mu\big[\cosh^{-2}(\beta S_x)\big]\in\big[\cosh^{-2}(\beta\Delta),\,1\big].\]
+
+\textbf{Proposition 3.1.} Let \(G\) be any finite graph and
+\(\beta\ge0\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For every \(\varphi\in\mathbb R^V\setminus\{0\}\),
+  \[{\rm gap}(L)\le\frac{\mathcal E(M_\varphi,M_\varphi)}{{\rm Var}_\mu(M_\varphi)}=\frac{\sum_x\varphi(x)^2\kappa_x}{(\varphi,\Sigma\varphi)}\le\frac{|\varphi|^2}{(\varphi,\Sigma\varphi)} .\]
+  Consequently \({\rm gap}(L)\le1/\lambda_{\max}(\Sigma)\) and, taking
+  \(\varphi=\delta_x\), \({\rm gap}(L)\le1\);
+  i.e.~\(t^{\rm c}_{\rm rel}\ge\lambda_{\max}(\Sigma)\ge1\) and
+  \(t_{\rm rel}\ge n\).
+\item
+  If \(G\) is vertex-transitive (not necessarily connected), then
+  \(\lambda_{\max}(\Sigma)=\chi\), \({\rm Var}_\mu(M)=n\chi\),
+  \(\kappa_x\equiv\kappa\) and
+  \[{\rm gap}(L)\le\frac{\kappa}{\chi}\le\frac1\chi,\qquad t^{\rm c}_{\rm rel}\ge\chi,\qquad t_{\rm rel}=n\,t^{\rm c}_{\rm rel}\ge n\chi .\]
+\end{enumerate}
+
+\emph{Proof.} (1) \(\mu(M_\varphi)=0\) because
+\(\langle\sigma_x\rangle=0\), so
+\({\rm Var}_\mu(M_\varphi)=\sum_{x,y}\varphi(x)\varphi(y)\langle\sigma_x\sigma_y\rangle=(\varphi,\Sigma\varphi)\);
+this is strictly positive for \(\varphi\ne0\), since \(\mu\) has full
+support and
+\(M_\varphi(\sigma)-M_\varphi(\sigma^x)=2\varphi(x)\sigma_x\), so
+\(M_\varphi\) is not constant. Since \(\Pi_x\sigma_y=\sigma_y\) for
+\(y\ne x\), we have
+\(M_\varphi-\Pi_xM_\varphi=\varphi(x)(\sigma_x-\Pi_x\sigma_x)\), and
+\(\Pi_x\sigma_x=\tanh(\beta S_x)\). By (2.2),
+\[\mathcal E(M_\varphi,M_\varphi)=\sum_x\|M_\varphi-\Pi_xM_\varphi\|_2^2=\sum_x\varphi(x)^2\,\mu\big[(\sigma_x-\tanh(\beta S_x))^2\big]=\sum_x\varphi(x)^2\kappa_x\le|\varphi|^2 .\]
+The variational formula for the gap gives the first display. Maximising
+\((\varphi,\Sigma\varphi)/|\varphi|^2\) over \(\varphi\) gives
+\({\rm gap}\le1/\lambda_{\max}(\Sigma)\); \(\varphi=\delta_x\) gives
+\({\rm gap}\le\kappa_x\le1\). The last assertions follow from (2.3).
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  By §2.1, \(\Sigma\mathbf 1=\chi\mathbf 1\), so \(\chi\) is an
+  eigenvalue and \({\rm Var}(M)=(\mathbf 1,\Sigma\mathbf 1)=n\chi\).
+  Every eigenvalue of the symmetric matrix \(\Sigma\) is at most its
+  largest absolute row sum, which equals \(\chi\) by (G1). Hence
+  \(\lambda_{\max}(\Sigma)=\chi\). Automorphism invariance gives
+  \(\kappa_x\equiv\kappa\), and (1) with \(\varphi=\mathbf 1\) gives
+  \({\rm gap}\le n\kappa/(n\chi)\). \(\square\)
+\end{enumerate}
+
+In particular, on a transitive graph no test vector \(\varphi\) makes
+the bound \(|\varphi|^2/(\varphi,\Sigma\varphi)\) of (1) smaller than
+\(1/\chi\), and no linear test function \(M_\varphi\) has Rayleigh
+quotient
+\(\mathcal E(M_\varphi,M_\varphi)/{\rm Var}_\mu(M_\varphi)=\kappa|\varphi|^2/(\varphi,\Sigma\varphi)\)
+smaller than \(\kappa/\chi\) (both minima are attained at
+\(\varphi=\mathbf 1\)).
+
+\section{4. Bounded susceptibility: a uniform log-Sobolev inequality and
+upper
+bounds}\label{bounded-susceptibility-a-uniform-log-sobolev-inequality-and-upper-bounds}
+
+This section proves a converse to §3, with constants that depend on
+\(\beta\Delta\): if \(\chi\) is bounded, then \(t_{\rm rel}=O(n)\) and
+\(t_{\rm mix}=O(n\log n)\). The main input is the log-Sobolev inequality
+of Bauerschmidt and Dagallier. We restate it in §4.1, transfer it to the
+heat-bath dynamics in §4.2, and turn it into mixing-time bounds by
+hypercontractivity in §4.3.
+
+\subsection{4.1 The theorem of Bauerschmidt and
+Dagallier}\label{the-theorem-of-bauerschmidt-and-dagallier}
+
+\textbf{Theorem 4.1} {[}BD, Theorem 1.1, (1.5){]}. Let \(\Lambda\) be a
+finite set and \(A=(A_{xy})_{x,y\in\Lambda}\) a symmetric matrix with
+\(A_{xy}\le0\) for \(x\ne y\), which is positive definite and has
+spectral radius \(\|A\|\le1\). For \(b\ge0\) let \(\nu_b\) be the
+probability measure on \(\{\pm1\}^\Lambda\) with
+\(\nu_b(\sigma)\propto e^{-\frac b2(\sigma,A\sigma)}\), let
+\(\chi^{A}_b:=\max_x\sum_y\nu_b(\sigma_x\sigma_y)\), and let
+\[D_\nu(F):=\frac12\sum_{x\in\Lambda}\nu\big[(F(\sigma)-F(\sigma^x))^2\big].\tag{4.1}\]
+Let \(\gamma_b\) be the largest constant such that
+\({\rm Ent}_{\nu_b}(F)\le\frac2{\gamma_b}D_{\nu_b}(\sqrt F)\) for all
+\(F\ge0\). Then
+\[\frac1{\gamma_b}\le\frac12+\int_0^b e^{2\int_0^t\chi^A_s\,ds}\,dt .\tag{4.2}\]
+
+({[}BD{]} allow an arbitrary external field; we only need the zero-field
+case. Note the sign conventions: a minus sign in the exponent and
+non-positive off-diagonal entries. {[}BD, (1.7){]} records the
+consequence \(1/\gamma_b\le\frac12+b\,e^{2b\chi^A_b}\) of (4.2).
+\(D_\nu\) is \emph{not} the heat-bath Dirichlet form (2.2).)
+
+\subsection{4.2 Lemmas}\label{lemmas}
+
+\textbf{Lemma 4.2 (log-Sobolev inequality in the standard form).} Let
+\(G\) be a finite graph of maximal degree at most \(\Delta\),
+\(\beta\ge0\), \(\chi=\chi(G,\beta)\). Then for all
+\(f:\Omega\to\mathbb R\),
+\[{\rm Ent}_\mu(f^2)\le2\,\Gamma\,D_\mu(f),\qquad\Gamma=\Gamma(\beta\Delta,\chi):=\frac12+2\beta\Delta\,e^{4\beta\Delta\chi}.\tag{4.3}\]
+
+\emph{Proof.} Fix \(c>\Delta\) and set
+\[A_c:=\frac{cI-\mathrm{Adj}}{c+\Delta},\qquad b_c:=(c+\Delta)\beta .\]
+\(A_c\) is symmetric with off-diagonal entries
+\(-\mathrm{Adj}_{xy}/(c+\Delta)\le0\). The eigenvalues \(\theta\) of
+\(\mathrm{Adj}\) satisfy \(|\theta|\le\Delta\) (the absolute row sums of
+\(\mathrm{Adj}\) are at most \(\Delta\)), so the eigenvalues
+\((c-\theta)/(c+\Delta)\) of \(A_c\) lie in
+\(\big[\frac{c-\Delta}{c+\Delta},1\big]\subset(0,1]\): \(A_c\) is
+positive definite with \(\|A_c\|\le1\). For \(s\ge0\), using
+\((\sigma,\sigma)=n\) and (2.1),
+\[-\frac s2(\sigma,A_c\sigma)=-\frac{scn}{2(c+\Delta)}+\frac{s}{c+\Delta}\sum_{\{x,y\}\in E}\sigma_x\sigma_y ,\]
+so the measure \(\nu_s\) of Theorem 4.1 for the matrix \(A_c\) is
+\(\mu_{G,s/(c+\Delta)}\). In particular \(\nu_{b_c}=\mu_{G,\beta}=\mu\),
+and for \(0\le s\le b_c\), by (G2)(a),
+\[\chi^{A_c}_s=\chi\big(G,\tfrac{s}{c+\Delta}\big)\le\chi(G,\beta)=\chi .\]
+Theorem 4.1 gives
+\[\frac1{\gamma}\le\frac12+\int_0^{b_c}e^{2t\chi}\,dt\le\frac12+b_c\,e^{2b_c\chi}=\frac12+(c+\Delta)\beta\,e^{2(c+\Delta)\beta\chi},\]
+where \(\gamma\) is the log-Sobolev constant of the pair \((\mu,D_\mu)\)
+in the sense of Theorem 4.1; it does not depend on \(c\). Letting
+\(c\downarrow\Delta\) yields \(1/\gamma\le\Gamma\). Finally, for
+\(f:\Omega\to\mathbb R\) apply the definition of \(\gamma\) to
+\(F=f^2\):
+\({\rm Ent}_\mu(f^2)\le\frac2\gamma D_\mu(|f|)\le\frac2\gamma D_\mu(f)\),
+because \(\big||a|-|b|\big|\le|a-b|\). \(\square\)
+
+\textbf{Remark 4.3.} (i) The proof gives the slightly better bound
+\(1/\gamma\le\frac12+\frac{e^{4\beta\Delta\chi}-1}{2\chi}\), and in
+\(\Gamma\) (in Lemma 4.2 and in the bound just stated) \(2\Delta\) may
+be replaced by the spectral width
+\(\theta_{\max}(\mathrm{Adj})-\theta_{\min}(\mathrm{Adj})\le2\Delta\)
+(use \(A_c=(cI-\mathrm{Adj})/(c-\theta_{\min})\) with
+\(c\downarrow\theta_{\max}\)); this does not affect the factor
+\(\cosh^2(\beta\Delta)\) of Lemma 4.4 below. (ii) At \(\beta=0\), (4.3)
+reads \({\rm Ent}_\mu(f^2)\le D_\mu(f)\), the sharp two-point inequality
+of Gross on the hypercube; this confirms the normalisation.
+
+\textbf{Lemma 4.4 (comparison of Dirichlet forms).} For every finite
+graph of maximal degree at most \(\Delta\), \(\beta\ge0\) and
+\(f:\Omega\to\mathbb R\),
+\[\frac{1}{2\cosh^2(\beta\Delta)}\,D_\mu(f)\;\le\;\mathcal E(f,f)\;\le\;\frac12\,D_\mu(f).\]
+
+\emph{Proof.} By (2.2) and (4.1),
+\(\mathcal E(f,f)=\sum_x\mu[w_x\,(f(\sigma)-f(\sigma^x))^2]\) with
+\(w_x=\frac{1}{4\cosh^2(\beta S_x)}\), while
+\(D_\mu(f)=\sum_x\mu[\frac12(f(\sigma)-f(\sigma^x))^2]\). Since
+\(|S_x|\le\Delta\), \(\frac1{4\cosh^2(\beta\Delta)}\le w_x\le\frac14\).
+\(\square\)
+
+(The lower constant is attained: for a single edge and \(f=\sigma_x\)
+one finds \(\mathcal E(f,f)=\cosh^{-2}\beta\) and \(D_\mu(f)=2\).)
+
+\textbf{Lemma 4.5 (heat-bath log-Sobolev inequality and gap).} In the
+setting of Lemma 4.2 put \(C_{\rm LS}:=4\cosh^2(\beta\Delta)\,\Gamma\).
+Then
+\[{\rm Ent}_\mu(f^2)\le C_{\rm LS}\,\mathcal E(f,f)\ \ \forall f,\qquad\text{i.e.}\quad\alpha(L)\ge\frac1{C_{\rm LS}},\qquad\text{and}\qquad{\rm gap}(L)\ge2\alpha(L)\ge\frac2{C_{\rm LS}} .\]
+
+\emph{Proof.} The first claim is Lemma 4.2 followed by Lemma 4.4. The
+inequality \({\rm gap}\ge2\alpha\) is {[}DSC, Lemma 3.1{]}; for
+completeness: apply (2.5) to \(f=1+\epsilon g\) with \(\mu(g)=0\); as
+\(\epsilon\to0\),
+\({\rm Ent}_\mu(f^2)=2\epsilon^2{\rm Var}_\mu(g)+O(\epsilon^3)\) and
+\(\mathcal E(f,f)=\epsilon^2\mathcal E(g,g)\), so
+\(2\alpha{\rm Var}(g)\le\mathcal E(g,g)\). \(\square\)
+
+\textbf{Lemma 4.6 (\(L^2\) convergence from a log-Sobolev inequality;
+after {[}DSC, Theorem 3.7{]}).} Let \(Q\) be the generator of a
+reversible irreducible Markov chain on a finite set \(\mathcal X\) with
+\(|\mathcal X|\ge2\), stationary law \(\pi\), log-Sobolev constant
+\(\alpha>0\) in the sense of (2.5) and spectral gap \(\lambda>0\). Let
+\(h^x_t:=e^{tQ}(x,\cdot)/\pi\). Then for all \(x\in\mathcal X\) and
+\(c>0\),
+\[\|h^x_t-1\|_{L^2(\pi)}\le e^{1-c}\qquad\text{for all }t\ \ge\ \frac1{4\alpha}\log_+\log\frac1{\pi(x)}+\frac c\lambda ,\]
+where \(\log_+\log\frac1{\pi(x)}:=\log\log\frac1{\pi(x)}\) (which is
+positive) if \(\pi(x)<1/e\) and \(:=0\) if \(\pi(x)\ge1/e\).
+
+\emph{Proof.} Write \(H_t=e^{tQ}\) and \(Ef:=\pi(f)\). We use
+hypercontractivity {[}DSC, Theorem 3.5(ii){]}: for a reversible chain,
+\(\|H_s\|_{2\to q}\le1\) whenever \(2\le q<\infty\) and
+\(e^{4\alpha s}\ge q-1\). ({[}DSC{]} state this for \(Q=K-I\) with \(K\)
+a Markov kernel; any generator is \(q_0(K-I)\) for some \(q_0>0\) and
+Markov kernel \(K\), and the statement is invariant under this time
+change because \(\alpha\) scales with \(q_0\).) Since \(H_s\) is
+self-adjoint, by duality \(\|H_s\|_{q'\to2}\le1\) with \(1/q+1/q'=1\).
+Let \(\delta_x:=\mathbf 1_{\{x\}}/\pi(x)\). By reversibility
+\(H_s\delta_x=h^x_s\), \(E h^x_s=1\), and \(h^x_{t+s}-1=(H_t-E)h^x_s\).
+Moreover \(\|\delta_x\|_{q'}=\pi(x)^{1/q'-1}=\pi(x)^{-1/q}\) and
+\(\|H_t-E\|_{2\to2}=e^{-\lambda t}\). Therefore, for \(s,t\ge0\) and
+\(q=q(s):=1+e^{4\alpha s}\),
+\[\|h^x_{t+s}-1\|_2\le\|H_t-E\|_{2\to2}\,\|H_s\|_{q'\to2}\,\|\delta_x\|_{q'}\le e^{-\lambda t}\,\pi(x)^{-1/q(s)} .\]
+If \(\pi(x)\le1/e\) take
+\(s=\frac1{4\alpha}\log\log\frac1{\pi(x)}\ge0\); then \(q(s)=1+\ell\)
+with \(\ell:=\log\frac1{\pi(x)}\) and
+\(\pi(x)^{-1/q(s)}=e^{\ell/(1+\ell)}<e\). If \(\pi(x)>1/e\) take
+\(s=0\), \(q=2\): \(\pi(x)^{-1/2}<e^{1/2}<e\). In both cases
+\(\|h^x_{s+t}-1\|_2\le e^{1-\lambda t}\); put \(t=c/\lambda\). Finally
+\(t\mapsto\|h^x_t-1\|_2\) is non-increasing
+(\(h^x_{t+u}-1=(H_u-E)(h^x_t-1)\) and \(\|H_u-E\|_{2\to2}\le1\)), which
+gives the claim for all larger times. \(\square\)
+
+({[}DSC, Theorem 3.7{]} is this statement under the extra assumption
+\(\pi(x)\le1/e\), which can fail here, e.g.~for \(n=2\) and large
+\(\beta\); the \(\log_+\) form removes it.)
+
+\textbf{Lemma 4.7 (smallest atom).} For every finite graph of maximal
+degree at most \(\Delta\) with \(n\ge2\), every \(\beta\ge0\) and every
+\(\sigma\): \(\ \mu(\sigma)\ge2^{-n}e^{-\beta\Delta n}\), hence
+\[\log_+\log\frac1{\mu(\sigma)}\le\log\big(n(\log2+\beta\Delta)\big).\]
+
+\emph{Proof.}
+\(|\sum_{\{x,y\}\in E}\sigma_x\sigma_y|\le|E|\le n\Delta/2\), so the
+weight of \(\sigma\) is at least \(e^{-\beta n\Delta/2}\) and
+\(Z\le2^ne^{\beta n\Delta/2}\). Thus
+\(\log\frac1{\mu(\sigma)}\le n(\log2+\beta\Delta)\), and the right-hand
+side is \(\ge2\log2>1\), so its logarithm is positive. \(\square\)
+
+\textbf{Lemma 4.8 (discrete versus continuous time in \(L^2\);
+cf.~{[}DSC, Corollary 2.2(ii){]}).} For all \(\sigma\in\Omega\) and
+\(m\in\mathbb N\):
+\(\ \|k^m_\sigma-1\|_{L^2(\mu)}\le\|h^\sigma_{m/n}-1\|_{L^2(\mu)}\).
+
+\emph{Proof.} Let \((\psi_i)_{i\ge1}\) be an \(L^2(\mu)\)-orthonormal
+eigenbasis of \(P\), \(P\psi_i=\lambda_i\psi_i\), \(\psi_1\equiv1\).
+Then \(k^m_\sigma-1=\sum_{i\ge2}\lambda_i^m\psi_i(\sigma)\psi_i\) and,
+since \(H_{m/n}=e^{-m(I-P)}\),
+\(h^\sigma_{m/n}-1=\sum_{i\ge2}e^{-m(1-\lambda_i)}\psi_i(\sigma)\psi_i\).
+As \(0\le\lambda_i\le1\) (Lemma 2.1) and \(0\le u\le e^{-(1-u)}\) on
+\([0,1]\), we get \(\lambda_i^{2m}\le e^{-2m(1-\lambda_i)}\) and
+\(\|k^m_\sigma-1\|_2^2=\sum_{i\ge2}\lambda_i^{2m}\psi_i(\sigma)^2\le\sum_{i\ge2}e^{-2m(1-\lambda_i)}\psi_i(\sigma)^2=\|h^\sigma_{m/n}-1\|_2^2\).
+\(\square\)
+
+\subsection{4.3 Upper bounds}\label{upper-bounds}
+
+\textbf{Proposition 4.9.} Let \(G\) be a finite graph with \(n\ge2\)
+vertices and maximal degree at most \(\Delta\) (not necessarily
+transitive or connected), \(\beta\ge0\), \(\chi=\chi(G,\beta)\), and
+\[\Gamma=\tfrac12+2\beta\Delta\,e^{4\beta\Delta\chi},\qquad C_{\rm LS}=4\cosh^2(\beta\Delta)\,\Gamma,\qquad T(\varepsilon):=\frac{C_{\rm LS}}4\Big[\log\big(n(\log2+\beta\Delta)\big)+2+2\log\frac1{2\varepsilon}\Big].\]
+Then:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  (log-Sobolev) \(\alpha(L)\ge1/C_{\rm LS}\).
+\item
+  (relaxation) \(t^{\rm c}_{\rm rel}\le\tfrac12C_{\rm LS}\) and
+  \(t_{\rm rel}\le\tfrac12C_{\rm LS}\,n\).
+\item
+  (mixing, continuous time) For \(\varepsilon\in(0,\frac12]\) and
+  \(t\ge T(\varepsilon)\):
+  \(\max_\sigma\|h^\sigma_t-1\|_{L^2(\mu)}\le2\varepsilon\). Hence
+  \(t^{\rm c}_{\rm mix}(\varepsilon)\le T(\varepsilon)\).
+\item
+  (mixing, discrete time)
+  \(t_{\rm mix}(\varepsilon)\le\lceil n\,T(\varepsilon)\rceil\) for
+  \(\varepsilon\in(0,\frac12]\).
+\end{enumerate}
+
+In particular, along any sequence of graphs with
+\(\sup\beta\Delta<\infty\) and \(\sup\chi<\infty\) one has a uniform
+log-Sobolev inequality, \(t_{\rm rel}=O(n)\) and
+\(t_{\rm mix}=O(n\log n)\).
+
+\emph{Proof.} (1) and (2) are Lemma 4.5 and (2.3). (3) Let
+\(c:=1+\log\frac1{2\varepsilon}\ge1\), so \(e^{1-c}=2\varepsilon\). By
+Lemma 4.5, \(\frac1{4\alpha}\le\frac{C_{\rm LS}}4\) and
+\(\frac c{\rm gap}\le\frac{cC_{\rm LS}}2\); by Lemma 4.7,
+\(\log_+\log\frac1{\mu(\sigma)}\le\log(n(\log2+\beta\Delta))\). Hence
+\[\frac1{4\alpha}\log_+\log\frac1{\mu(\sigma)}+\frac c{\rm gap}\le\frac{C_{\rm LS}}4\Big[\log\big(n(\log2+\beta\Delta)\big)+2c\Big]=T(\varepsilon),\]
+and Lemma 4.6 (with \(Q=L\), \(|\Omega|=2^n\ge4\)) gives
+\(\|h^\sigma_t-1\|_2\le2\varepsilon\) for \(t\ge T(\varepsilon)\) and
+all \(\sigma\). By (2.4), \(d^{\rm c}(t)\le\varepsilon\). (4) For
+\(m\ge nT(\varepsilon)\), Lemma 4.8, monotonicity in \(t\) and (3) give
+\(\|k^m_\sigma-1\|_2\le\|h^\sigma_{m/n}-1\|_2\le2\varepsilon\), so
+\(d(m)\le\varepsilon\) by (2.4). \(\square\)
+
+At \(\beta=0\), \(C_{\rm LS}=2\) and the leading term of \(T(1/4)\) is
+\(\frac12\log n\), the correct value for the product chain on the
+hypercube.
+
+\section{5. Mixing is at least a constant times
+relaxation}\label{mixing-is-at-least-a-constant-times-relaxation}
+
+The next proposition is the standard lower bound on the mixing time in
+terms of the relaxation time, stated for both clocks. Together with
+Proposition 3.1 it shows that the mixing time is much larger than
+\(n\log n\) as soon as \(\chi\gg\log n\).
+
+\textbf{Proposition 5.1.} Let \(G\) be any finite graph, \(\beta\ge0\),
+\(\varepsilon\in(0,\frac12)\). Then
+\[t^{\rm c}_{\rm mix}(\varepsilon)\ \ge\ t^{\rm c}_{\rm rel}\,\log\frac1{2\varepsilon},\qquad t_{\rm mix}(\varepsilon)\ \ge\ (t_{\rm rel}-1)\log\frac1{2\varepsilon}.\]
+If \(G\) is vertex-transitive (not necessarily connected), then by
+Proposition 3.1(2)
+\[t^{\rm c}_{\rm mix}\ \ge\ \chi\log2,\qquad t_{\rm mix}\ \ge\ (n\chi-1)\log2 .\]
+In particular, along a sequence of transitive graphs with
+\(\chi_j/\log n_j\to\infty\) one has
+\(t_{\rm mix}/(n_j\log n_j)\to\infty\) and
+\(t^{\rm c}_{\rm mix}/\log n_j\to\infty\).
+
+\emph{Proof.} Let \(f\ne0\) satisfy \(-Lf={\rm gap}\cdot f\),
+equivalently \(Pf=\lambda_2f\). Then \(\mu(f)=0\),
+\(H_tf=e^{-{\rm gap}\,t}f\) and \(P^mf=\lambda_2^mf\). For every
+\(\sigma\),
+\[e^{-{\rm gap}\,t}|f(\sigma)|=|H_tf(\sigma)-\mu(f)|=\Big|\sum_\tau\big(H_t(\sigma,\tau)-\mu(\tau)\big)f(\tau)\Big|\le2\,\|f\|_\infty\,d^{\rm c}(t).\]
+Choosing \(\sigma\) with \(|f(\sigma)|=\|f\|_\infty\) gives
+\(e^{-{\rm gap}\,t}\le2d^{\rm c}(t)\); in the same way
+\(\lambda_2^m\le2d(m)\). If \(d^{\rm c}(t)\le\varepsilon\) then
+\(t\ge\frac1{\rm gap}\log\frac1{2\varepsilon}\); this is the first
+inequality. If \(d(m)\le\varepsilon\) then
+\(m\log\frac1{\lambda_2}\ge\log\frac1{2\varepsilon}\), and
+\(\log\frac1{\lambda_2}\le\frac1{\lambda_2}-1=\frac{1-\lambda_2}{\lambda_2}=\frac1{t_{\rm rel}-1}\)
+(if \(\lambda_2=0\) there is nothing to prove since then
+\(t_{\rm rel}=1\)). This is the second inequality; it is {[}LPW, Theorem
+12.5, (12.14){]}, which applies because \(P\) is reversible, irreducible
+and aperiodic and \(\gamma_\star=1-\lambda_2\). \(\square\)
+
+\section{6. Discrete-time versus continuous-time
+mixing}\label{discrete-time-versus-continuous-time-mixing}
+
+The relation \(t_{\rm rel}=n\,t^{\rm c}_{\rm rel}\) is exact. For mixing
+times the two clocks agree up to constant factors; in one direction the
+factor depends on an upper bound for \(\beta\Delta\) (Corollary 6.3(2)).
+We need both directions, to pass between the discrete-time formulation
+of {[}LPW{]} and the continuous-time statements of Part II. The
+comparison theorem {[}LPW, Theorem 20.3(ii){]} does not apply directly:
+it is stated for \(\frac12\)-lazy chains, and the holding probability of
+the heat-bath chain may be smaller than \(\frac12\).
+
+\textbf{Lemma 6.1 (binomial versus shifted Poisson).} Fix \(p\in(0,1)\),
+\(q:=1-p\). For \(m\ge1\) let \(Y_m\sim{\rm Bin}(m,q)\),
+\(\Psi_m\sim{\rm Poisson}(mpq)\) and \(j_m:=\lfloor mq^2\rfloor\). Then
+\[\eta_m(p):=\big\|{\rm Law}(Y_m)-{\rm Law}(j_m+\Psi_m)\big\|_{\rm TV}\longrightarrow0\qquad(m\to\infty).\]
+
+\emph{Proof.} \(Y_m\) is a sum of \(m\) i.i.d. Bernoulli(\(q\))
+variables (mean \(q\), variance \(pq\)) and \(\Psi_m\) is a sum of \(m\)
+i.i.d. Poisson(\(pq\)) variables (mean \(pq\), variance \(pq\)); both
+summands are integer valued with span \(1\). Let \(g\) be the density of
+\(N(0,pq)\). The local central limit theorem for i.i.d. lattice
+variables (Gnedenko; see e.g.~{[}Du, §3.5{]} or {[}Pe, Ch. VII{]}) gives
+\[\sup_{k\in\mathbb Z}\Big|\sqrt m\,\mathbb P(Y_m=k)-g\Big(\frac{k-mq}{\sqrt m}\Big)\Big|\to0,\qquad\sup_{k\in\mathbb Z}\Big|\sqrt m\,\mathbb P(j_m+\Psi_m=k)-g\Big(\frac{k-j_m-mpq}{\sqrt m}\Big)\Big|\to0 .\]
+Since \(mq-mpq=mq^2\), the two centrings differ by
+\(r_m:=mq^2-j_m\in[0,1)\), and \(g\) is Lipschitz, so
+\(\delta_m:=\sup_k\sqrt m\,|\mathbb P(Y_m=k)-\mathbb P(j_m+\Psi_m=k)|\to0\).
+For \(A>0\), splitting the sum over \(k\) at \(|k-mq|\le A\sqrt m\) and
+using Chebyshev for the two tails (\({\rm Var}\,Y_m=mpq\),
+\(\mathbb E(j_m+\Psi_m-mq)^2=mpq+r_m^2\le mpq+1\)),
+\[2\eta_m(p)\le(2A\sqrt m+1)\frac{\delta_m}{\sqrt m}+\frac{pq}{A^2}+\frac{pq+1/m}{A^2}.\]
+Let \(m\to\infty\), then \(A\to\infty\). \(\square\)
+
+\textbf{Proposition 6.2.} Let \(G\) be a finite graph with maximal
+degree at most \(\Delta\), \(n\ge2\), \(\beta\ge0\), and let
+\(0<p\le p_0=(1+e^{2\beta\Delta})^{-1}\). For every integer \(m\ge1\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(d^{\rm c}(2m/n)\le d(m)+(2/e)^m\).
+\item
+  \(d(m)\le d^{\rm c}(pm/n)+\eta_m(p)\).
+\end{enumerate}
+
+\emph{Proof.} (1) \(H_t=e^{nt(P-I)}=\sum_{k\ge0}\mathbb P(N=k)P^k\) with
+\(N\sim{\rm Poisson}(nt)\). By the triangle inequality and the
+monotonicity of \(k\mapsto\|P^k(\sigma,\cdot)-\mu\|_{\rm TV}\),
+\[\|H_t(\sigma,\cdot)-\mu\|_{\rm TV}\le\sum_k\mathbb P(N=k)\|P^k(\sigma,\cdot)-\mu\|_{\rm TV}\le\mathbb P(N<m)+\|P^m(\sigma,\cdot)-\mu\|_{\rm TV}.\]
+Take \(nt=2m\). By the Chernoff bound, for \(\theta>0\),
+\(\mathbb P(N\le m)\le e^{\theta m}\mathbb E e^{-\theta N}=\exp(\theta m+2m(e^{-\theta}-1))\),
+and \(e^{-\theta}=\frac12\) gives \((2/e)^m\).
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  By Lemma 2.1(4), \(P-pI\) has non-negative entries, so
+  \(\widetilde P:=(P-pI)/q\), \(q:=1-p\), is a stochastic matrix;
+  \(\mu\widetilde P=\mu\) because \(\mu P=\mu\); and
+  \(P=pI+q\widetilde P\). Hence
+  \[P^m=\sum_{k=0}^m\mathbb P(Y_m=k)\,\widetilde P^k,\qquad H_t=e^{nt(P-I)}=e^{ntq(\widetilde P-I)}=\sum_{k\ge0}\mathbb P(\Psi=k)\,\widetilde P^k,\quad\Psi\sim{\rm Poisson}(ntq).\]
+  Choose \(t:=pm/n\), so that \(ntq=mpq\) and
+  \(\Psi\overset{d}{=}\Psi_m\), and let \(j=j_m\). Then
+  \(H_t\widetilde P^{j}=\sum_k\mathbb P(j+\Psi_m=k)\widetilde P^k\), and
+  since each \(\widetilde P^k(\sigma,\cdot)\) is a probability measure,
+  \[\|P^m(\sigma,\cdot)-H_t\widetilde P^{j}(\sigma,\cdot)\|_{\rm TV}\le\frac12\sum_k\big|\mathbb P(Y_m=k)-\mathbb P(j+\Psi_m=k)\big|=\eta_m(p).\]
+  Moreover
+  \(\|H_t\widetilde P^j(\sigma,\cdot)-\mu\|_{\rm TV}=\|(H_t(\sigma,\cdot)-\mu)\widetilde P^j\|_{\rm TV}\le\|H_t(\sigma,\cdot)-\mu\|_{\rm TV}\),
+  because \(\mu\widetilde P^j=\mu\) and a stochastic matrix does not
+  increase total variation. The triangle inequality gives (2).
+  \(\square\)
+\end{enumerate}
+
+We do not use the bound \((e/4)^m\) printed after {[}LPW, Theorem
+20.3{]} for the Poisson tail in (1). It decays faster than the Poisson
+large-deviation rate allows: for \(N\sim{\rm Poisson}(2m)\),
+\(\mathbb P(N<m)\) decays like \((2/e)^m\) up to a polynomial factor,
+and \(e/4<2/e\). The Chernoff bound \((2/e)^m\) suffices.
+
+\textbf{Corollary 6.3.} In the setting of Proposition 6.2:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(n\ge7\), then
+  \(t^{\rm c}_{\rm mix}\le\dfrac{2\,t_{\rm mix}(1/8)}{n}\le\dfrac{6\,t_{\rm mix}}{n}\).
+\item
+  For every \(B\ge0\) there is \(m_0(B)<\infty\) such that, whenever
+  \(\beta\Delta\le B\) and \(n\ge m_0(B)\),
+  \[t_{\rm mix}\le\Big\lceil(1+e^{2B})\,n\,t^{\rm c}_{\rm mix}(1/8)\Big\rceil\le\Big\lceil3(1+e^{2B})\,n\,t^{\rm c}_{\rm mix}\Big\rceil .\]
+\end{enumerate}
+
+Consequently, along any sequence with \(\sup\beta\Delta<\infty\) and
+\(n_j\to\infty\):
+\(\;t_{\rm mix}=O(n_j\log n_j)\iff t^{\rm c}_{\rm mix}=O(\log n_j)\),
+and
+\(t_{\rm mix}/(n_j\log n_j)\to\infty\iff t^{\rm c}_{\rm mix}/\log n_j\to\infty\).
+
+\emph{Proof.} (1) Let \(m:=t_{\rm mix}(1/8)\). By Propositions 5.1 and
+3.1(1), \(m\ge(t_{\rm rel}-1)\log4\ge(n-1)\log4\ge7\) for \(n\ge7\),
+hence \((2/e)^m\le(2/e)^7<\frac18\), and Proposition 6.2(1) gives
+\(d^{\rm c}(2m/n)\le\frac14\). Finally
+\(t_{\rm mix}(1/8)\le3t_{\rm mix}\) since \(d(3t_{\rm mix})\le2^{-3}\).
+(2) Let \(p:=(1+e^{2B})^{-1}\le p_0\) and choose \(m_0(B)\) with
+\(\eta_m(p)\le\frac18\) for all \(m\ge m_0(B)\) (Lemma 6.1). Put
+\(t_8:=t^{\rm c}_{\rm mix}(1/8)\) and \(m:=\lceil nt_8/p\rceil\). By
+Propositions 5.1 and 3.1(1),
+\(t_8\ge t^{\rm c}_{\rm rel}\log4\ge\log 4>1\), so \(m\ge n\ge m_0(B)\).
+Since \(pm/n\ge t_8\), Proposition 6.2(2) gives
+\(d(m)\le\frac18+\frac18\). Finally \(t_8\le3t^{\rm c}_{\rm mix}\) since
+\(d^{\rm c}(3t^{\rm c}_{\rm mix})\le2^{-3}\). The two equivalences
+follow from (1) and (2), which both apply for all large \(j\) because
+\(n_j\to\infty\). \(\square\)
+
+The threshold \(m_0(B)\) is not explicit, because Lemma 6.1 is only a
+limit statement.
+
+\section{\texorpdfstring{7. Degree-normalised couplings; bounded
+susceptibility forces
+\(\beta\deg(G)=O(1)\)}{7. Degree-normalised couplings; bounded susceptibility forces \textbackslash beta\textbackslash deg(G)=O(1)}}\label{degree-normalised-couplings-bounded-susceptibility-forces-betadeggo1}
+
+The constants in §§3--6 depend on the graph and the temperature only
+through \(\beta\Delta\) and \(\chi\). We first record this (§7.1) and
+then show that on connected transitive graphs a bound on \(\chi\)
+already bounds \(\beta\deg(G)\) once \(n\) is large (§7.2). Together,
+the two facts let us state the results of Part I with no assumption on
+the degree.
+
+\subsection{7.1 Dependence of the
+constants}\label{dependence-of-the-constants}
+
+In §§3--6 the graph and the temperature enter the constants only through
+the product \(\beta\Delta\) and through \(\chi\). Proposition 3.1,
+Lemmas 4.6, 4.8 and Proposition 5.1 involve no constant depending on
+\(\beta\) or \(\Delta\). The constant \(\Gamma\) in Lemma 4.2 involves
+\(\beta\Delta\); by Remark 4.3(i), \(2\Delta\) may there be replaced by
+the spectral width of \(\mathrm{Adj}\). Lemma 4.4 involves
+\(\cosh^2(\beta\Delta)\), Lemma 4.7 involves \(\log2+\beta\Delta\), and
+Proposition 6.2 involves \(p_0=(1+e^{2\beta\Delta})^{-1}\). Hence
+Propositions 3.1--6.2 and Corollary 6.3 hold verbatim, with the same
+constants, uniformly over all pairs \((G,\beta)\) with
+\(\beta\Delta(G)\le B\); a bound on the degree itself is never used.
+Without a bound on \(\beta\Delta\) the constants
+\(\cosh^2(\beta\Delta)\), \(e^{4\beta\Delta\chi}\), \(p_0^{-1}\) blow
+up. Proposition 7.1 below shows that on connected transitive graphs this
+cannot happen while \(\chi\) stays bounded.
+
+\emph{Curie--Weiss.} Take \(G=K_n\) and \(\beta=\beta_0/n\),
+i.e.~\(\mu(\sigma)\propto\exp(\frac{\beta_0}{2n}(\sum_x\sigma_x)^2)\).
+Then \(\beta\Delta\le\beta_0\), so Theorem 1.3 applies with
+\(\beta\Delta\) replaced by \(\beta_0\) in the upper bounds. Since
+\({\rm Adj}(K_n)\) has spectrum \(\{n-1,-1\}\), Remark 4.3(i) gives the
+better constant \(\Gamma=\frac12+\beta_0e^{2\beta_0\chi}\). Thus for
+Curie--Weiss,
+\(t_{\rm rel}=O(n)\iff\sup_n\chi_n<\infty\Rightarrow t_{\rm mix}=O(n\log n)\).
+
+\subsection{7.2 Bounded susceptibility on connected transitive
+graphs}\label{bounded-susceptibility-on-connected-transitive-graphs}
+
+The next proposition bounds \(\chi\) from below in two ways, through the
+neighbours of a vertex and through a geodesic. Combining the two bounds
+controls \(\beta d\) on large graphs.
+
+\textbf{Proposition 7.1.} Let \(G\) be a finite connected
+vertex-transitive graph with \(n\ge2\) vertices, degree \(d\) and
+diameter \(D\); let \(\beta\ge0\), \(\tau:=\tanh\beta\),
+\(\chi=\chi(G,\beta)\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\chi\ge1+d\,\tau\).
+\item
+  \(\chi\ge\sum_{k=0}^{D}\tau^k\).
+\item
+  If \(\chi\le K\) and \(n\ge(2K)^{K+1}\), then
+  \(\beta d\le B_E(K):=2(K-1)\big(\log(K+1)+1\big)\).
+\end{enumerate}
+
+\emph{Proof.} Fix \(x\in V\); by transitivity
+\(\chi=\sum_y\langle\sigma_x\sigma_y\rangle\), and all terms are
+\(\ge0\) by (G1).
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  For a neighbour \(y\) of \(x\) let \(G'=(V,\{\{x,y\}\})\). By (G2)(b)
+  and (G3),
+  \(\langle\sigma_x\sigma_y\rangle_{G,\beta}\ge\langle\sigma_x\sigma_y\rangle_{G',\beta}=\tau\).
+  Summing over the \(d\) neighbours and adding
+  \(\langle\sigma_x\sigma_x\rangle=1\) gives (1).
+\item
+  In a vertex-transitive graph all vertices have the same eccentricity,
+  so there is \(y\) with \({\rm dist}(x,y)=D\). Let
+  \(x=v_0,v_1,\dots,v_D=y\) be a geodesic; the \(v_k\) are distinct and
+  consecutive ones are adjacent. Let \(G'=(V,E')\) with \(E'\) the \(D\)
+  edges of this path. By (G2)(b) and (G3),
+  \(\langle\sigma_x\sigma_{v_k}\rangle_{G,\beta}\ge\tau^k\) for
+  \(0\le k\le D\); sum over \(k\).
+\item
+  By (1), \(K\ge1\) and \(\tau\le(K-1)/d\). \emph{Case \(d\ge2(K-1)\).}
+  Then \(\tau\le\frac12\). Since \({\rm artanh}\) is convex on \([0,1)\)
+  and vanishes at \(0\),
+  \({\rm artanh}(u)\le2u\,{\rm artanh}(\frac12)=u\log3\) for
+  \(u\in[0,\frac12]\). Hence \(\beta={\rm artanh}\,\tau\le\tau\log3\)
+  and \(\beta d\le(K-1)\log3\le B_E(K)\). \emph{Case \(d<2(K-1)\).} Put
+  \(m:=\lceil K\rceil\). If \(D\le m-1\), then \(V\) is the ball of
+  radius \(m-1\) around \(x\), so
+  \(n\le\sum_{i=0}^{m-1}d^i<\max(d,2)^m\le(2K)^{K+1}\), contrary to the
+  hypothesis. Hence \(D\ge m\), and by (2),
+  \(K\ge\chi\ge\sum_{k=0}^m\tau^k\ge(m+1)\tau^m\), so
+  \(\tau^m\le\frac K{m+1}\le\frac K{K+1}\). Then
+  \(\frac1{K+1}\le1-\tau^m\le m(1-\tau)\), so
+  \(1-\tau\ge\frac1{m(K+1)}\ge\frac1{(K+1)^2}\) and
+  \[\beta=\frac12\log\frac{1+\tau}{1-\tau}\le\frac12\log\big(2(K+1)^2\big)\le\log(K+1)+1 .\]
+  Therefore \(\beta d<2(K-1)(\log(K+1)+1)\). \(\square\)
+\end{enumerate}
+
+\emph{Remark.} The hypothesis that \(n\) is large cannot be dropped: for
+a fixed graph, \(\chi\le n\) for all \(\beta\), while \(\beta d\) is
+unbounded. Nor can connectivity (take disjoint edges with
+\(\beta\to\infty\): \(\chi<2\)). Item (1) alone gives only
+\(d\tanh\beta\le K-1\), which does not bound \(\beta d\) when \(\beta\)
+is large; the path comparison (2) is what excludes low temperature at
+bounded degree.
+
+\section{8. Proofs of Theorems 1.3 and 1.4; reduction to Lemma
+L}\label{proofs-of-theorems-1.3-and-1.4-reduction-to-lemma-l}
+
+We now assemble Part I. Theorems 1.3 and 1.4 follow by combining the
+propositions above. The rest of the section reformulates the remaining
+half of Question 4 as a lower bound on the mixing time when
+\(\chi\to\infty\); this is what Part II proves.
+
+\textbf{Proof of Theorem 1.3.} (1) is Proposition 3.1(2) and Proposition
+4.9(2) (with (2.3)). (2) is Proposition 4.9(3),(4) with
+\(\varepsilon=\frac14\):
+\(T(\frac14)=\frac14C_{\rm LS}[\log n+\log(\log2+\beta\Delta)+2+2\log2]\).
+(3) is Proposition 5.1. \(\square\)
+
+\textbf{Proof of Theorem 1.4.} (3) By Proposition 5.1,
+\(\chi_j\le(t_{\rm mix}/\log2+1)/n_j\). (1,``\(\Rightarrow\)'') By
+Proposition 3.1(2), \(\chi_j\le t_{\rm rel}/n_j\). (2) and
+(1,``\(\Leftarrow\)''): let \(\chi_j\le K\) for all \(j\). By
+Proposition 7.1(3), \(\beta_jd_j\le B_E(K)\) for every \(j\) with
+\(n_j\ge(2K)^{K+1}\), i.e.~for all but finitely many \(j\); hence
+\(B:=\sup_j\beta_jd_j<\infty\). Proposition 4.9, applied to
+\((G_j,\beta_j)\) with \(\Delta=d_j\) (recall \(n_j\ge2\)), and the
+monotonicity of \(\Gamma\), \(C_{\rm LS}\), \(T\) in \(\beta\Delta\) and
+\(\chi\), give for all \(j\)
+\[t_{\rm rel}\le2\cosh^2(B)\big(\tfrac12+2Be^{4BK}\big)\,n_j,\qquad t_{\rm mix}\le\Big\lceil n_j\cosh^2(B)\big(\tfrac12+2Be^{4BK}\big)\big[\log n_j+\log(\log2+B)+2+2\log2\big]\Big\rceil .\qquad\square\]
+
+The second half of Question 4 is equivalent to the following statement,
+which we call Lemma L in its continuous-time form (L\(_{\rm c}\)). In
+words, Lemma L says that the mixing time is much larger than \(n\log n\)
+along every sequence whose susceptibility tends to infinity. Proposition
+8.1 gives four equivalent forms: (Q) is the remaining implication of
+Question 4 itself, (L\(_{\rm d}\)) and (L\(_{\rm c}\)) are the
+discrete-time and continuous-time forms of Lemma L, and (F) is a uniform
+version in which the lower bound is a function of \(\chi\) alone.
+
+\textbf{Proposition 8.1 (reduction).} Fix \(B\ge0\), let \(\mathcal C\)
+be any subclass of \(\mathcal C(B)\) (§1.2), and write
+\(\chi=\chi(G,\beta)\), \(n=|V(G)|\). The following are equivalent.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{(Q)} For every sequence in \(\mathcal C\) with
+  \(n_j\to\infty\):
+  \(\;t_{\rm mix}=O(n_j\log n_j)\Rightarrow t_{\rm rel}=O(n_j)\).
+\item
+  \textbf{(L\(_{\rm d}\))} For every sequence in \(\mathcal C\) with
+  \(\chi_j\to\infty\) and \(\chi_j=O(\log n_j)\):
+  \(\;t_{\rm mix}/(n_j\log n_j)\to\infty\).
+\item
+  \textbf{(L\(_{\rm c}\))} For every sequence in \(\mathcal C\) with
+  \(\chi_j\to\infty\) and \(\chi_j=O(\log n_j)\):
+  \(\;t^{\rm c}_{\rm mix}/\log n_j\to\infty\).
+\item
+  \textbf{(F)} There is a function \(F:[1,\infty)\to[0,\infty]\) with
+  \(F(K)\to\infty\) as \(K\to\infty\) such that
+  \(t_{\rm mix}(G,\beta)\ge F(\chi(G,\beta))\,n\log n\) for all
+  \((G,\beta)\in\mathcal C\).
+\end{itemize}
+
+The hypothesis \(\chi_j=O(\log n_j)\) in (L\(_{\rm d}\)),
+(L\(_{\rm c}\)) may be dropped without changing these statements, by
+Proposition 5.1.
+
+\emph{Proof.} All sequences below are sequences in \(\mathcal C\);
+recall \(\beta\Delta\le B\) and \(n\ge2\) on \(\mathcal C\),
+\(\chi\le n\), and that by Propositions 3.1(2) and 4.9(2), along a
+sequence with \(n_j\to\infty\):
+\(t_{\rm rel}=O(n_j)\iff\sup_j\chi_j<\infty\).
+
+\emph{(L\(_{\rm d}\))\(\iff\)(L\(_{\rm c}\)).} Corollary 6.3 (note that
+\(\chi_j\to\infty\) forces \(n_j\to\infty\)).
+
+\emph{(Q)\(\Rightarrow\)(L\(_{\rm d}\)).} Let \(\chi_j\to\infty\) and
+suppose \(t_{\rm mix}/(n_j\log n_j)\not\to\infty\). Then along a
+subsequence \(t_{\rm mix}\le Cn_j\log n_j\). This subsequence is itself
+a sequence in \(\mathcal C\) with \(n_j\to\infty\), so by (Q)
+\(t_{\rm rel}=O(n_j)\) along it, hence \(\chi_j\) is bounded along it,
+contradicting \(\chi_j\to\infty\).
+
+\emph{(L\(_{\rm d}\))\(\Rightarrow\)(Q).} Let \(n_j\to\infty\),
+\(t_{\rm mix}\le Cn_j\log n_j\), and suppose \(t_{\rm rel}\ne O(n_j)\).
+Then \(\sup_j\chi_j=\infty\); pass to a subsequence with
+\(\chi_j\to\infty\). By Proposition 5.1, along it
+\(\chi_j\le(Cn_j\log n_j/\log2+1)/n_j=O(\log n_j)\). By (L\(_{\rm d}\)),
+\(t_{\rm mix}/(n_j\log n_j)\to\infty\) along it, a contradiction.
+
+\emph{(L\(_{\rm d}\))\(\Rightarrow\)(F).} Define
+\(F(K):=\inf\{t_{\rm mix}(G,\beta)/(n\log n):(G,\beta)\in\mathcal C,\ \chi(G,\beta)\ge K\}\),
+with \(\inf\emptyset=\infty\) (here \(n\log n>0\) since \(n\ge2\)).
+\(F\) is non-decreasing and
+\(t_{\rm mix}(G,\beta)\ge F(\chi(G,\beta))\,n\log n\) by definition. If
+\(F(K)\not\to\infty\), then \(F\le C'<\infty\), and for each integer
+\(k\ge1\) there is \((G_k,\beta_k)\in\mathcal C\) with \(\chi_k\ge k\)
+and \(t_{\rm mix}\le(C'+1)n_k\log n_k\). Then \(\chi_k\to\infty\) and,
+by Proposition 5.1, \(\chi_k=O(\log n_k)\), so (L\(_{\rm d}\)) is
+violated.
+
+\emph{(F)\(\Rightarrow\)(L\(_{\rm d}\)).} If \(\chi_j\to\infty\) then
+\(t_{\rm mix}/(n_j\log n_j)\ge F(\chi_j)\to\infty\). \(\square\)
+
+By Theorem 1.4, Question 4 restricted to \(\mathcal C\) is equivalent to
+(Q), hence to (L\(_{\rm c}\)). Part II proves (L\(_{\rm c}\)) for every
+\(\mathcal C(B)\) (Corollary 14.4).
+
+\bigskip\begin{center}\large\bfseries Part II. The lower bound: a random-pinning chain\end{center}
+
+Part II proves Lemma L, and with it the converse half of Theorem 1.1 and
+the lower bounds of Theorem 1.2. The argument follows the outline in
+§1.4. Censoring reduces the dynamics to a random-pinning chain (§11).
+The mean magnetisation of that chain is then controlled through linear
+response and a curvature bound (§§12--14), with the single-site
+estimates of §10 as input.
+
+\section{9. Conventions and external inputs for Part
+II}\label{conventions-and-external-inputs-for-part-ii}
+
+This section fixes the standing assumptions of Part II and collects the
+external inputs: the Ding--Song--Sun inequality, the FKG, Holley and
+Strassen theorems, the Efron--Stein inequality, a spectral form of
+Jensen's inequality and an elementary covariance identity.
+
+Throughout Part II, \(G=(V,E)\) is a finite connected vertex-transitive
+graph with \(n=|V|\ge2\) vertices; in particular \(G\) is
+\(\Delta\)-regular. Let \(\beta\ge0\) and \(\tau:=\tanh\beta\in[0,1)\).
+The measure \(\mu\), the two-point matrix \(\Sigma\), \(M\) and \(\chi\)
+are as in §2.1, with each unordered edge counted once, with weight
+\(\beta\). By (G1), transitivity and Proposition 3.1(2),
+\[\Sigma_{xx}=1,\qquad\Sigma_{xy}\ge0,\qquad\sum_{y\in V}\Sigma_{xy}=\chi\ \ \text{for every }x,\qquad\langle M\rangle=0,\qquad{\rm Var}_\mu(M)=n\chi .\tag{9.1}\]
+
+\emph{Dynamics.} \(\Pi_x\), \(L\), \(H_t=e^{tL}\), \(d^{\rm c}(t)\) and
+\(t^{\rm c}_{\rm mix}\) are as in §2.3. We use the \emph{graphical
+construction}: independent rate-1 Poisson clocks at the sites; at each
+ring of \(x\) the current configuration is resampled at \(x\) according
+to \(\Pi_x\). Conditionally on the clocks, the law at time \(t\) started
+from \(\sigma\) is \(\delta_\sigma\Pi_{x_1}\Pi_{x_2}\cdots\Pi_{x_m}\),
+where \(x_1,\dots,x_m\) are the sites of the rings in \((0,t]\) in
+chronological order. \(X_t\) denotes the dynamics, and \(P_+\), \(E_+\)
+refer to the start from the all-plus configuration \(+\).
+
+\emph{Order.} \(\Omega\) carries the coordinatewise partial order;
+\(f:\Omega\to\mathbb R\) is \emph{increasing} if
+\(\sigma\le\sigma'\Rightarrow f(\sigma)\le f(\sigma')\); for probability
+measures, \(\nu\preceq\nu'\) means \(\nu(f)\le\nu'(f)\) for every
+increasing \(f\).
+
+\emph{Notation.} A time-indexed \(H_t\) always denotes the semigroup; an
+unindexed \(H\) (or \(H'\)) denotes an external field.
+
+\textbf{Theorem 9.1} {[}DSS, Theorem 1.1{]}. Let \((V,E)\) be a finite
+graph, \(J:E\to[0,\infty)\), and for \(g:V\to[-\infty,\infty]\) let
+\(\langle\cdot\rangle_g\) denote the Ising measure
+\(\propto\exp\big(\sum_{\{u,v\}\in E}J_{uv}\sigma_u\sigma_v+\sum_ug_u\sigma_u\big)\),
+where \(g_u=\pm\infty\) means that \(\sigma_u\) is fixed to \(\pm1\). If
+\(g:V\to[-\infty,\infty]\) and \(h:V\to[0,\infty]\) satisfy
+\(\min\{|g_v|,h_v\}<\infty\) for every \(v\), then for every \(o\in V\)
+\[\langle\sigma_o\rangle_{g+h}-\langle\sigma_o\rangle_{g-h}\ \le\ \langle\sigma_o\rangle_{h}-\langle\sigma_o\rangle_{-h}.\]
+We use it only with \(J\equiv\beta\) on \(E\).
+
+\textbf{(H) FKG, Holley, Strassen.} For \(J\ge0\) and
+\(g\in[-\infty,\infty]^V\), regard \(\langle\cdot\rangle_g\) as a
+measure on \(\Omega\) (supported on the configurations compatible with
+the infinite entries of \(g\)). Since \(J\ge0\) these measures satisfy
+the FKG lattice condition on the sublattice
+\(\{\pm1\}^{\{v:|g_v|<\infty\}}\) of unpinned coordinates, hence: (H1)
+\emph{(Harris--FKG {[}FKG{]})}
+\(\langle\varphi\psi\rangle_g\ge\langle\varphi\rangle_g\langle\psi\rangle_g\)
+for increasing \(\varphi,\psi\) (applied on that sublattice, the pinned
+coordinates being constant); (H2) \emph{(Holley {[}Ho{]})} if
+\(g\le g'\) pointwise, then
+\(\langle\cdot\rangle_g\preceq\langle\cdot\rangle_{g'}\) (for finite
+fields by Holley's two-measure lattice condition, which holds since
+\(J\ge0\) and \(g\le g'\); with infinite entries, truncate \(\pm\infty\)
+to \(\pm R\) and let \(R\to\infty\), stochastic order being preserved
+under weak limits); (H3) \emph{(Strassen {[}Str{]})} if
+\(\nu\preceq\nu'\) are probability measures on \(\Omega\), there is a
+coupling \((X,X')\) with \(X\sim\nu\), \(X'\sim\nu'\) and \(X\le X'\)
+a.s.
+
+\textbf{(ES) Efron--Stein {[}ES{]}.} If \((\xi_x)_{x\in I}\), \(I\) a
+finite index set, are independent and \(F\) is a bounded function of
+them,
+\({\rm Var}\,F\le\sum_{x\in I}\mathbb E\big[{\rm Var}(F\mid\xi_y,\,y\ne x)\big]\).
+
+\textbf{(SJ) Spectral Jensen.} If \(T\) is a self-adjoint operator on a
+finite-dimensional real inner-product space with spectrum in \([0,1]\),
+then for \(f\ne0\) and integers \(k\ge1\):
+\(\langle f,T^kf\rangle\ge\|f\|^2\big(\langle f,Tf\rangle/\|f\|^2\big)^k\).
+\emph{Proof.} With an orthonormal eigenbasis \(Te_i=\lambda_ie_i\) and
+\(c_i=\langle f,e_i\rangle\):
+\(\langle f,T^kf\rangle=\sum_ic_i^2\lambda_i^k\); apply Jensen's
+inequality to the convex function \(\lambda\mapsto\lambda^k\) on
+\([0,1]\) and the weights \(c_i^2/\|f\|^2\). \(\square\)
+
+\textbf{A two-valued identity.} If \(X\in\{-1,+1\}\) and \(Y\) is
+bounded, then
+\[{\rm Cov}(X,Y)={\rm Var}(X)\cdot\tfrac12\big(\mathbb E[Y\mid X=1]-\mathbb E[Y\mid X=-1]\big)\tag{9.2}\]
+(both sides are \(0\) if \({\rm Var}\,X=0\)). \emph{Proof.} With
+\(r=\mathbb P(X=1)\in(0,1)\), \(a=\mathbb E[Y\mid X=1]\),
+\(b=\mathbb E[Y\mid X=-1]\):
+\({\rm Cov}(X,Y)=ra-(1-r)b-(2r-1)(ra+(1-r)b)=2r(1-r)(a-b)\) and
+\({\rm Var}\,X=4r(1-r)\). \(\square\)
+
+\section{10. Influence bounds and the cavity second-order
+bound}\label{influence-bounds-and-the-cavity-second-order-bound}
+
+This section collects the single-site estimates of Part II. All of them
+are stated in terms of the zero-field two-point matrix \(\Sigma\),
+whatever the pinning and the field. Lemma 10.1 bounds how strongly one
+spin can influence the others. Lemma 10.2 bounds the second derivatives
+of a single-spin marginal with respect to the external field; it is the
+estimate behind the curvature bound of §13.
+
+For \(A\subset V\), \(\xi\in\{\pm1\}^A\) and
+\(H\in\mathbb R^{V\setminus A}\) let \(\langle\cdot\rangle_{A,\xi,H}\)
+be the measure \(\langle\cdot\rangle_g\) of Theorem 9.1 with
+\(J\equiv\beta\), \(g_v=\xi_v\cdot\infty\) for \(v\in A\) and
+\(g_v=H_v\) for \(v\notin A\). With \(H=0\) this is
+\(\mu(\cdot\mid\sigma_A=\xi)\). For \(\emptyset\ne U\subset V\) and
+\(K\in\mathbb R^U\) let \(\nu_{U,K}\) be the Ising measure on
+\(\{\pm1\}^U\) of the induced subgraph \(G[U]\) with field \(K\):
+\[\nu_{U,K}(\sigma)\propto\exp\Big(\beta\sum_{\{u,v\}\in E,\ u,v\in U}\sigma_u\sigma_v+\sum_{u\in U}K_u\sigma_u\Big).\]
+
+\textbf{Lemma 10.1 (influence bounds).} Let \(A\subset V\),
+\(\xi\in\{\pm1\}^A\), \(H\in\mathbb R^{V\setminus A}\), and write
+\(\langle\cdot\rangle=\langle\cdot\rangle_{A,\xi,H}\).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  For \(x\in A\) let \(\xi^{x,\pm}\) be \(\xi\) with \(\xi_x\) replaced
+  by \(\pm1\). Then for all \(y\in V\):
+  \[0\le\langle\sigma_y\rangle_{A,\xi^{x,+},H}-\langle\sigma_y\rangle_{A,\xi^{x,-},H}\le2\Sigma_{xy}.\]
+\item
+  For \(u,v\notin A\):
+  \(0\le{\rm Cov}(\sigma_u,\sigma_v)\le{\rm Var}(\sigma_u)\,\Sigma_{uv}\le\Sigma_{uv}\).
+  Consequently
+  \({\rm Var}(M)\le\sum_{u,v\notin A}\Sigma_{uv}\le n\chi\), and
+  \(\sum_{v\notin A}{\rm Cov}(\sigma_u,\sigma_v)\le\chi\) for
+  \(u\notin A\).
+\item
+  For \(\emptyset\ne U\subset V\) and \(K\in\mathbb R^U\), \(\nu_{U,K}\)
+  is the restriction to \(U\) of
+  \(\langle\cdot\rangle_{V\setminus U,\,\mathbf{+},\,H'}\) with
+  \(H'_v:=K_v-\beta\,|\{a\notin U:a\sim v\}|\). Hence (a) and (b) hold
+  for \(\nu_{U,K}\) and for \(\nu_{U,K}\) conditioned on the spins of
+  any subset of \(U\), with the same majorant \(\Sigma\) (the two-point
+  function of \(G\) at zero field, not that of \(G[U]\)).
+\end{enumerate}
+
+\emph{Proof.} (a) Apply Theorem 9.1 with \(g_v=\xi_v\cdot\infty\) for
+\(v\in A\setminus\{x\}\), \(g_x=0\), \(g_v=H_v\) for \(v\notin A\), and
+\(h=\infty\cdot\mathbf 1_x\) (i.e.~\(h_x=+\infty\), \(h_v=0\) for
+\(v\ne x\)). The condition \(\min\{|g_v|,h_v\}<\infty\) holds: \(h_v=0\)
+for \(v\ne x\) and \(g_x=0\). Then
+\(\langle\cdot\rangle_{g\pm h}=\langle\cdot\rangle_{A,\xi^{x,\pm},H}\),
+while \(\langle\cdot\rangle_{\pm h}=\mu(\cdot\mid\sigma_x=\pm1)\). Under
+\(\mu\), \({\rm Var}(\sigma_x)=1\) and
+\({\rm Cov}(\sigma_x,\sigma_y)=\Sigma_{xy}\), so (9.2) gives
+\(\langle\sigma_y\rangle_h-\langle\sigma_y\rangle_{-h}=2\Sigma_{xy}\).
+The lower bound is (H2), since \(g-h\le g+h\). (b) For \(u=v\):
+\(0\le{\rm Var}(\sigma_u)\le1=\Sigma_{uu}\). For \(u\ne v\),
+conditioning \(\langle\cdot\rangle\) on \(\sigma_u=\pm1\) gives
+\(\langle\cdot\rangle_{A\cup\{u\},(\xi,\pm1),H|_{V\setminus(A\cup\{u\})}}\),
+so by (9.2) and (a) (applied with \(A\cup\{u\}\) and \(x=u\))
+\[{\rm Cov}(\sigma_u,\sigma_v)={\rm Var}(\sigma_u)\cdot\tfrac12\big(\langle\sigma_v\mid\sigma_u=1\rangle-\langle\sigma_v\mid\sigma_u=-1\rangle\big)\in\big[0,{\rm Var}(\sigma_u)\Sigma_{uv}\big].\]
+Since the pinned spins are constant,
+\({\rm Var}(M)=\sum_{u,v\notin A}{\rm Cov}(\sigma_u,\sigma_v)\le\sum_{u,v\in V}\Sigma_{uv}=n\chi\)
+by (9.1), and
+\(\sum_{v\notin A}{\rm Cov}(\sigma_u,\sigma_v)\le\sum_v\Sigma_{uv}=\chi\).
+(c) Fixing \(\sigma_a=+1\) for \(a\notin U\) turns the edges between
+\(U\) and \(V\setminus U\) into the field
+\(\beta|\{a\notin U:a\sim v\}|\) at \(v\in U\), and the edges inside
+\(V\setminus U\) into a constant. Hence the restriction to \(U\) of
+\(\langle\cdot\rangle_{V\setminus U,+,H'}\) has weights
+\(\exp(\beta\sum_{E(G[U])}\sigma_u\sigma_v+\sum_{v\in U}K_v\sigma_v)\).
+Conditioning further on spins in \(U\) enlarges the pinned set.
+\(\square\)
+
+Fix \(\emptyset\ne U\subset V\), \(x\in U\), and consider
+\(K\mapsto\nu_{U,K}\) on \(\mathbb R^U\). Put
+\[m_x:=\nu_{U,K}(\sigma_x),\qquad\Theta_x:={\rm artanh}\,m_x=\tfrac12\log\frac{\nu_{U,K}(\sigma_x=1)}{\nu_{U,K}(\sigma_x=-1)},\qquad q_x:=\tfrac12(1+m_x),\]
+and \(\partial_i:=\partial/\partial K_i\) for \(i\in U\). All three are
+real-analytic functions of \(K\). For \(x,i,j\in V\) let
+\[T_x(i,j):=\sum_{z\in V}\Sigma_{xz}\Sigma_{zi}\Sigma_{zj}.\]
+
+\textbf{Lemma 10.2 (cavity second-order bound).} For all \(i,j\in U\)
+(equal or not) and all \(K\in\mathbb R^U\): (a)
+\(0\le\partial_i\Theta_x\le\Sigma_{xi}\) and
+\(0\le\partial_iq_x\le\frac12\Sigma_{xi}\); (b)
+\(|\partial_i\partial_j\Theta_x|\le2\,T_x(i,j)\); (c)
+\(|\partial_i\partial_jq_x|\le2\,T_x(i,j)\).
+
+The same holds for a pinned measure \(\langle\cdot\rangle_{A,\xi,H}\)
+with \(x\notin A\) and derivatives in \(H_i\), \(i\notin A\): by Lemma
+10.1(c) (with arbitrary pin signs, the field compensation being
+\(-\beta\sum_{a\in A,a\sim v}\xi_a\) instead of
+\(-\beta|\{a\notin U:a\sim v\}|\)) its restriction to \(U=V\setminus A\)
+is \(\nu_{U,K}\) with \(K=H+(\text{a constant vector})\).
+
+\emph{Proof.} Part (a) is direct. For (b) we write \(\Theta_x\) through
+a cavity recursion, unroll the recursion into a computation tree and
+bound the resulting expansion term by term; (c) then follows from (a)
+and (b). (a) \(\partial_im_x={\rm Cov}(\sigma_x,\sigma_i)\) and
+\(\partial_i\Theta_x=\partial_im_x/(1-m_x^2)={\rm Cov}(\sigma_x,\sigma_i)/{\rm Var}(\sigma_x)\);
+\({\rm Var}(\sigma_x)>0\) because \(K\) is finite. By Lemma 10.1(b),(c)
+this lies in \([0,\Sigma_{xi}]\). Also
+\(\partial_iq_x=\frac12(1-m_x^2)\partial_i\Theta_x\).
+
+\emph{The function \(F\).} For \(t\in[0,1)\) put
+\(F(s):={\rm artanh}(t\tanh s)\), \(s\in\mathbb R\). With \(u=\tanh s\)
+(so \(du/ds=1-u^2\)):
+\[F'(s)=\frac{t(1-u^2)}{1-t^2u^2}\ \ge0,\qquad F''(s)=-\frac{2tu(1-t^2)(1-u^2)}{(1-t^2u^2)^2},\qquad\frac{|F''(s)|}{F'(s)}=\frac{2|u|(1-t^2)}{1-t^2u^2}\le2\tag{10.1}\]
+(if \(t>0\)), because \(1-t^2u^2-|u|(1-t^2)=(1-|u|)(1+t^2|u|)\ge0\).
+Thus \(|F''|\le2F'\) (trivially also for \(t=0\), where \(F\equiv0\)).
+Also \(F'\le t\).
+
+\emph{Cavity identity.} Let \(w_1,\dots,w_r\) (\(r\ge0\)) be the
+neighbours of \(x\) in \(U\), listed in a fixed order, and
+\(U':=U\setminus\{x\}\). If \(U'=\emptyset\), then \(r=0\) and
+\(\Theta_x=K_x\); assume \(U'\ne\emptyset\). For \(K'\in\mathbb R^{U'}\)
+let \(Z(K')\) be the partition function of \(\nu_{U',K'}\). Splitting
+according to \(\sigma_x\),
+\[\Theta_x=K_x+\tfrac12\log\frac{Z(K|_{U'}+\beta e)}{Z(K|_{U'}-\beta e)},\qquad e:=\sum_{l=1}^r\mathbf 1_{w_l}.\]
+For \(l=1,\dots,r\) put
+\(c^{(l)}:=\beta\sum_{l'<l}\mathbf 1_{w_{l'}}-\beta\sum_{l'>l}\mathbf 1_{w_{l'}}\in\mathbb R^{U'}\),
+a constant vector (independent of \(K\)). Since
+\(K|_{U'}+c^{(l)}+\beta\mathbf 1_{w_l}=K|_{U'}+c^{(l+1)}-\beta\mathbf 1_{w_{l+1}}\),
+the ratio telescopes into
+\(\prod_{l}Z(K|_{U'}+c^{(l)}+\beta\mathbf 1_{w_l})/Z(K|_{U'}+c^{(l)}-\beta\mathbf 1_{w_l})\).
+For any \(\hat K\in\mathbb R^{U'}\) and \(w\in U'\), with
+\(m=\nu_{U',\hat K}(\sigma_w)=\tanh\Theta\),
+\[\frac{Z(\hat K+\beta\mathbf 1_w)}{Z(\hat K-\beta\mathbf 1_w)}=\frac{\nu_{U',\hat K}(e^{\beta\sigma_w})}{\nu_{U',\hat K}(e^{-\beta\sigma_w})}=\frac{\cosh\beta+m\sinh\beta}{\cosh\beta-m\sinh\beta}=\frac{1+\tau\tanh\Theta}{1-\tau\tanh\Theta},\]
+whose half-logarithm is \(F(\Theta)\) with \(t=\tau\). Hence
+\[\Theta_x(K)=K_x+\sum_{l=1}^rF\Big(\Theta^{U'}_{w_l}\big(K|_{U'}+c^{(l)}\big)\Big),\tag{10.2}\]
+where \(\Theta^{U'}_w(K')\) is the log-odds of \(\sigma_w\) under
+\(\nu_{U',K'}\).
+
+\emph{Computation tree.} Iterating (10.2) gives a finite rooted tree
+\(\mathcal T\) (finite because the vertex set decreases by one at each
+level). Its nodes \(\omega\) carry a label \(z(\omega)\in U\), a vertex
+set \(W_\omega\ni z(\omega)\) and a constant shift
+\(C_\omega\in\mathbb R^{W_\omega}\); the root is \((x,U,0)\), and the
+children of \(\omega\) are the nodes
+\(\big(w_l,\,W_\omega\setminus\{z(\omega)\},\,C_\omega|_{W_\omega\setminus\{z(\omega)\}}+c^{(l)}_\omega\big)\)
+obtained from (10.2) applied to
+\(\nu_{W_\omega,K|_{W_\omega}+C_\omega}\), where \(w_l\) runs over the
+neighbours of \(z(\omega)\) in \(W_\omega\) and \(c^{(l)}_\omega\) are
+the corresponding shifts. With \(\Theta_\omega(K):=\) log-odds of
+\(\sigma_{z(\omega)}\) under \(\nu_{W_\omega,K|_{W_\omega}+C_\omega}\),
+\[\Theta_\omega=K_{z(\omega)}+C_\omega(z(\omega))+\sum_{\omega'\text{ child of }\omega}F(\Theta_{\omega'}).\]
+Differentiating once and twice and unrolling over the (finite) tree, by
+induction on the height:
+\[\partial_i\Theta_x=\sum_{\omega:\,z(\omega)=i}W(\omega),\qquad W(\omega):=\prod_{\omega'\in(\text{root},\omega]}F'(\Theta_{\omega'})\ \ge0,\tag{10.3}\]
+\[\partial_i\partial_j\Theta_x=\sum_{\omega\ne\text{root}}W(\text{parent}(\omega))\,F''(\Theta_\omega)\,\partial_i\Theta_\omega\,\partial_j\Theta_\omega ,\tag{10.4}\]
+where \((\text{root},\omega]\) is the set of non-root nodes on the path
+from the root to \(\omega\) (\(W(\text{root})=1\)). Indeed
+\(\partial_i\Theta_\omega=\mathbf 1\{z(\omega)=i\}+\sum_{\omega'}F'(\Theta_{\omega'})\partial_i\Theta_{\omega'}\)
+and
+\(\partial_i\partial_j\Theta_\omega=\sum_{\omega'}\big[F''(\Theta_{\omega'})\partial_i\Theta_{\omega'}\partial_j\Theta_{\omega'}+F'(\Theta_{\omega'})\partial_i\partial_j\Theta_{\omega'}\big]\).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Each \(\Theta_\omega\) is the log-odds in a model \(\nu_{W,K'}\) with
+  \(W\subset U\) and \(K'\) finite, and \(\partial_i\Theta_\omega\) is
+  its derivative in its own field at \(i\) (the shift is constant). By
+  (a) for that model (valid by Lemma 10.1(c)),
+  \(0\le\partial_i\Theta_\omega\le\Sigma_{z(\omega)i}\) if
+  \(i\in W_\omega\) and \(\partial_i\Theta_\omega=0\) otherwise. By
+  (10.1), \(|W(\text{parent}(\omega))F''(\Theta_\omega)|\le2W(\omega)\).
+  So (10.4) and then (10.3) and (a) give
+  \[|\partial_i\partial_j\Theta_x|\le2\sum_{z\in U}\Sigma_{zi}\Sigma_{zj}\sum_{\omega\ne\text{root}:\,z(\omega)=z}W(\omega)\le2\sum_{z\in U}\Sigma_{zi}\Sigma_{zj}\,\partial_z\Theta_x\le2\sum_{z}\Sigma_{xz}\Sigma_{zi}\Sigma_{zj}.\]
+\item
+  \(q_x=\psi(\Theta_x)\) with \(\psi(\Theta)=\frac12(1+\tanh\Theta)\),
+  \(\psi'=\frac12(1-\tanh^2\Theta)\in(0,\frac12]\),
+  \(\psi''=-\tanh\Theta(1-\tanh^2\Theta)\),
+  \(|\psi''|\le\max_{u\in[0,1]}u(1-u^2)=\frac2{3\sqrt3}<1\). Hence
+  \[|\partial_i\partial_jq_x|\le\psi'|\partial_i\partial_j\Theta_x|+|\psi''|\,\partial_i\Theta_x\,\partial_j\Theta_x\le T_x(i,j)+\Sigma_{xi}\Sigma_{xj}\le2T_x(i,j),\]
+  since \(\Sigma_{xi}\Sigma_{xj}=\Sigma_{xx}\Sigma_{xi}\Sigma_{xj}\) is
+  the \(z=x\) term of \(T_x(i,j)\). \(\square\)
+\end{enumerate}
+
+\textbf{Remark 10.3 (comparison with trees; not used below).} Items (a)
+and (b) do not use transitivity and hold for every finite connected
+graph \(G\) (under the standing assumptions of Part II the only tree is
+\(K_2\)). (a) For all \(x,i\in V\):
+\(\Sigma_{xi}\ge\tau^{{\rm dist}(x,i)}\), with equality for all \(x,i\)
+if \(G\) is a tree. (b) If \(G\) is a tree, then
+\(0\le\partial_i\Theta_x\le\tau^{{\rm dist}(x,i)}\) for every
+\(U\ni x,i\) and every \(K\in\mathbb R^U\). \emph{Proof.} (a) Let
+\(x=v_0\sim v_1\sim\dots\sim v_d=i\) be a geodesic,
+\(d={\rm dist}(x,i)\), and let \(G_P=(V,E(P))\) where \(E(P)\) consists
+of its \(d\) edges. Since \(G_P\) is obtained from \(G\) by deleting the
+edges \(E\setminus E(P)\), (G2)(b) gives
+\(\langle\sigma_x\sigma_i\rangle_{G_P,\beta}\le\langle\sigma_x\sigma_i\rangle_{G,\beta}=\Sigma_{xi}\),
+and by (G3) the left side equals \(\tau^d\). If \(G\) is a tree, (G3)
+applied to \(G\) itself gives equality. (b) Lemma 10.2(a) and (a).
+Summing (a) over the \(\Delta\) neighbours of \(x\) gives
+\(\chi\ge1+\Delta\tau\), which is Proposition 7.1(1). \(\square\)
+
+\section{\texorpdfstring{11. The pinning operator
+\(Q\)}{11. The pinning operator Q}}\label{the-pinning-operator-q}
+
+Here we define the random-pinning operator \(Q\) and show that the
+dynamics started from all-plus dominates the \(Q\)-chain (Lemma 11.2,
+via censoring). We then establish the properties of \(Q\) used later:
+monotonicity, contraction of a Lipschitz seminorm, a uniform variance
+bound, and linear response at zero field.
+
+For \(S\subset V\) let
+\(\Pi_S(\sigma,\cdot):=\mu(\cdot\mid\sigma_S)=\langle\cdot\rangle_{S,\sigma_S,0}\),
+a probability on \(\Omega\); on functions,
+\(\Pi_Sf(\sigma)=\mu[f\mid\sigma_S](\sigma)\)
+(\(\Pi_\emptyset f\equiv\mu(f)\), \(\Pi_V=I\)). Put
+\[p:=\frac1{2\chi}\in(0,\tfrac12],\qquad s:=\log(2\chi)=\log\frac1p,\qquad Q:=\sum_{S\subset V}p^{|S|}(1-p)^{n-|S|}\,\Pi_S=\mathbb E_S\,\Pi_S ,\]
+where under \(\mathbb E_S\) the random set \(S\) contains each site
+independently with probability \(p\). The \emph{\(Q\)-chain}
+\((Y_j)_{j\ge0}\) uses i.i.d. such masks \(S_1,S_2,\dots\) and
+\(Y_j\sim\Pi_{S_j}(Y_{j-1},\cdot)\) given the past; so
+\(\mathbb E[f(Y_k)\mid Y_0=\sigma]=(Q^kf)(\sigma)\) and
+\(Q^k=\mathbb E\,\Pi_{S_1}\Pi_{S_2}\cdots\Pi_{S_k}\).
+
+\textbf{Lemma 11.1 (censoring; after Peres--Winkler {[}PW{]}).} Let
+\(\nu\) be a probability on \(\Omega\) whose density \(g=\nu/\mu\) is
+increasing. (i) \(\nu\Pi_x/\mu=\Pi_xg\) is increasing, for every \(x\).
+(ii) \(\nu\Pi_x\preceq\nu\). (iii) If \(\nu_1\preceq\nu_2\) (arbitrary
+laws), then \(\nu_1\Pi_x\preceq\nu_2\Pi_x\). (iv) If
+\(u=(x_1,\dots,x_m)\) is a finite sequence of sites, \(u'\) is a
+subsequence of \(u\), and \(\nu_u:=\nu\Pi_{x_1}\cdots\Pi_{x_m}\), then
+\(\nu_u\preceq\nu_{u'}\).
+
+\emph{Proof.} Let \(f\) be increasing and write \(\sigma^{x\pm}\) for
+\(\sigma\) with \(\sigma_x\) set to \(\pm1\). Then
+\(\Pi_xf(\sigma)=(1-r_x(\sigma))f(\sigma^{x-})+r_x(\sigma)f(\sigma^{x+})\)
+with
+\(r_x(\sigma):=\mu(\sigma_x=1\mid\sigma_{-x})=\frac12(1+\tanh(\beta\sum_{y\sim x}\sigma_y))\),
+which is increasing in \(\sigma\), and
+\(f(\sigma^{x+})\ge f(\sigma^{x-})\). For \(\sigma\le\sigma'\), raising
+\(r_x(\sigma)\) to \(r_x(\sigma')\) does not decrease
+\(\Pi_xf(\sigma)\), and then replacing \(f(\sigma^{x\pm})\) by
+\(f(\sigma'^{x\pm})\) does not decrease it either (\(f\) increasing,
+convex combination); hence \(\Pi_xf\) is increasing. (i) By
+reversibility,
+\((\nu\Pi_x)(\sigma)/\mu(\sigma)=\sum_\tau g(\tau)\mu(\tau)\Pi_x(\tau,\sigma)/\mu(\sigma)=\sum_\tau\Pi_x(\sigma,\tau)g(\tau)=\Pi_xg(\sigma)\).
+(ii) For increasing \(f\), since \(\Pi_x\) is an orthogonal projection
+in \(L^2(\mu)\), \(\nu\Pi_x(f)=\mu(g\,\Pi_xf)=\mu(\Pi_xg\cdot\Pi_xf)\),
+while \(\nu(f)=\mu(\Pi_x(gf))\); the difference
+\(\mu[\Pi_x(gf)-\Pi_xg\,\Pi_xf]\) is the mean of the conditional
+covariance of \(g\) and \(f\) given \(\sigma_{-x}\), which is \(\ge0\)
+because, given \(\sigma_{-x}\), both are non-decreasing functions of the
+single two-valued variable \(\sigma_x\). (iii)
+\(\nu_1\Pi_x(f)=\nu_1(\Pi_xf)\le\nu_2(\Pi_xf)\), as \(\Pi_xf\) is
+increasing. (iv) It suffices to delete one update, say \(x_j\). Let
+\(\lambda:=\nu\Pi_{x_1}\cdots\Pi_{x_{j-1}}\); by (i) \(\lambda/\mu\) is
+increasing, so \(\lambda\Pi_{x_j}\preceq\lambda\) by (ii), and applying
+\(\Pi_{x_{j+1}},\dots,\Pi_{x_m}\) preserves \(\preceq\) by (iii).
+Iterating (the initial law \(\nu\) is unchanged), any number of
+deletions is allowed. \(\square\)
+
+\textbf{Lemma 11.2 (comparison with the \(Q\)-chain).} For every integer
+\(k\ge0\), \(\delta_+H_{ks}\succeq\delta_+Q^k\). In particular
+\(E_+[f(X_{ks})]\ge(Q^kf)(+)\) for every increasing \(f\). The same
+holds with \(\delta_+\) replaced by any \(\nu\) with \(\nu/\mu\)
+increasing.
+
+\emph{Proof.} We first fix the clocks and compare the two evolutions on
+each time interval of length \(s\); then we average over the clocks.
+Note that \(\delta_+/\mu=\mathbf 1_{\{+\}}/\mu(+)\) is increasing. Fix a
+realisation of the clocks on \((0,ks]\) (almost surely ring times are
+distinct and none is a multiple of \(s\)). For \(j=1,\dots,k\) let
+\(R_j\) be the product of the \(\Pi_x\) over the rings in
+\(((j-1)s,js]\) in chronological order, and \(S_j\) the set of sites
+with no ring in that interval. Given the clocks, \(X_{ks}\) has law
+\(\delta_+R_1\cdots R_k\). Fix an enumeration \(y_1,\dots,y_r\) of
+\(V\setminus S_j\) and let \(K_j:=\Pi_{y_1}\cdots\Pi_{y_r}\) (\(K_j=I\)
+if \(S_j=V\)). For \(N\ge1\), the \emph{augmented} sequence inserts
+\(N\) sweeps \(K_j\) after \(R_j\) for every \(j\). The original
+sequence is a subsequence of the augmented one, so by Lemma 11.1(iv)
+\[\delta_+R_1\cdots R_k\ \succeq\ \delta_+R_1K_1^N R_2K_2^N\cdots R_kK_k^N .\tag{11.1}\]
+\emph{Limit \(N\to\infty\).} \(K_j\) does not change \(\sigma_{S_j}\).
+On each fibre \(F_\eta:=\{\sigma:\sigma_{S_j}=\eta\}\) it is a
+stochastic matrix with all entries positive (each site of
+\(V\setminus S_j\) is resampled once and can take either value with
+positive probability), and it preserves
+\(\mu(\cdot\mid\sigma_{S_j}=\eta)\): for \(x\notin S_j\), \(\Pi_x\) is
+reversible for \(\mu\) and maps \(F_\eta\) into itself, so
+\(\sum_{\sigma\in F_\eta}\mu(\sigma)\Pi_x(\sigma,\sigma')=\mu(\sigma')\mathbf 1_{F_\eta}(\sigma')\).
+By the Perron--Frobenius theorem
+\(K_j^N(\sigma,\cdot)\to\mu(\cdot\mid\sigma_{S_j})=\Pi_{S_j}(\sigma,\cdot)\)
+for every \(\sigma\). Matrix products are continuous, and \(\preceq\) is
+preserved under limits on the finite set \(\Omega\), so (11.1) gives
+\(\delta_+R_1\cdots R_k\succeq\delta_+R_1\Pi_{S_1}\cdots R_k\Pi_{S_k}\).
+Finally \(\lambda R_j\Pi_{S_j}=\lambda\Pi_{S_j}\) for every law
+\(\lambda\), because \(R_j\) does not change \(\sigma_{S_j}\) and
+\(\Pi_{S_j}(\sigma,\cdot)\) depends on \(\sigma\) only through
+\(\sigma_{S_j}\). Hence, given the clocks,
+\({\rm Law}(X_{ks})\succeq\delta_+\Pi_{S_1}\cdots\Pi_{S_k}\).
+\emph{Averaging over the clocks.} Since the clocks of different sites
+are independent Poisson processes and the intervals are disjoint, the
+events \(\{x\in S_j\}\) are independent over \((j,x)\), each of
+probability \(e^{-s}=p\). Averaging the domination over the clocks (both
+sides are linear in the law) gives
+\(\delta_+H_{ks}\succeq\mathbb E\,\delta_+\Pi_{S_1}\cdots\Pi_{S_k}=\delta_+Q^k\).
+The proof for general \(\nu\) with increasing density is identical.
+\(\square\)
+
+For \(f:\Omega\to\mathbb R\) and \(x\in V\) let
+\(\nabla_xf(\sigma):=f(\sigma^{x+})-f(\sigma^{x-})\) and
+\[\ell(f):=\tfrac12\max_{x,\sigma}|\nabla_xf(\sigma)|,\qquad\text{so }\ell(M)=1 .\]
+Changing the coordinates of a configuration one at a time shows
+\(|f(\sigma)-f(\sigma')|\le2\ell(f)\,|\{y:\sigma_y\ne\sigma'_y\}|\).
+
+\textbf{Lemma 11.3 (monotonicity, Lipschitz contraction, uniform
+variance).} (a) \(Q\) is self-adjoint on \(L^2(\mu)\) with spectrum in
+\([0,1]\), \(\mu Q=\mu\), and \(Q\) maps increasing functions to
+increasing functions. In particular \(Q^kM\) is increasing for every
+\(k\ge0\). (b) For all \(S\), \(x\), \(\sigma\):
+\(|\nabla_x\Pi_Sf(\sigma)|\le2\chi\,\ell(f)\,\mathbf 1\{x\in S\}\).
+Hence \(\ell(Qf)\le p\chi\,\ell(f)=\frac12\ell(f)\). (c) For every
+\(\sigma\):
+\({\rm Var}_{Q(\sigma,\cdot)}(f)\le(n\chi+4np\chi^2)\,\ell(f)^2=3n\chi\,\ell(f)^2\).
+(d) For every \(\sigma\) and \(k\ge0\):
+\({\rm Var}\big(M(Y_k)\mid Y_0=\sigma\big)\le4n\chi\).
+
+\emph{Proof.} (a) Each \(\Pi_S\) is a conditional expectation, i.e.~an
+orthogonal projection in \(L^2(\mu)\) preserving \(\mu\); \(Q\) is a
+convex combination of them. If \(f\) is increasing and
+\(\sigma\le\sigma'\), then
+\(\Pi_S(\sigma,\cdot)=\langle\cdot\rangle_{S,\sigma_S,0}\preceq\langle\cdot\rangle_{S,\sigma'_S,0}=\Pi_S(\sigma',\cdot)\)
+by (H2) (the infinite fields are ordered), so
+\(\Pi_Sf(\sigma)\le\Pi_Sf(\sigma')\); average over \(S\). (b) \(\Pi_Sf\)
+depends on \(\sigma\) only through \(\sigma_S\), so \(\nabla_x\Pi_Sf=0\)
+if \(x\notin S\). Let \(x\in S\). The laws
+\(\Pi_S(\sigma^{x\pm},\cdot)\) are ordered by (H2); by (H3) take a
+coupling \(X^-\le X^+\) with \(X^\pm\sim\Pi_S(\sigma^{x\pm},\cdot)\).
+Then
+\(|\nabla_x\Pi_Sf(\sigma)|=|\mathbb E[f(X^+)-f(X^-)]|\le2\ell(f)\sum_y\mathbb P(X^+_y\ne X^-_y)\).
+For \(y=x\) the probability is \(1=\Sigma_{xx}\); for
+\(y\in S\setminus\{x\}\) it is \(0\); for \(y\notin S\) it is
+\(\frac12\mathbb E[X^+_y-X^-_y]\le\Sigma_{xy}\) by Lemma 10.1(a) (with
+\(A=S\), \(H=0\)). The sum is at most \(\sum_y\Sigma_{xy}=\chi\).
+Averaging,
+\(|\nabla_xQf(\sigma)|\le\mathbb E_S|\nabla_x\Pi_Sf(\sigma)|\le2p\chi\ell(f)\).
+(c) By the law of total variance for the mixture
+\(Q(\sigma,\cdot)=\mathbb E_S\Pi_S(\sigma,\cdot)\),
+\[{\rm Var}_{Q(\sigma,\cdot)}(f)=\mathbb E_S\big[{\rm Var}_{\Pi_S(\sigma,\cdot)}(f)\big]+{\rm Var}_S\big(\Pi_Sf(\sigma)\big).\]
+\emph{First term.} \(\ell(f)M\pm f\) are increasing (their \(\nabla_x\)
+is \(2\ell(f)\pm\nabla_xf\ge0\)). By (H1) for \(\Pi_S(\sigma,\cdot)\),
+\(0\le{\rm Cov}(\ell M+f,\ell M-f)=\ell^2{\rm Var}(M)-{\rm Var}(f)\), so
+\({\rm Var}_{\Pi_S(\sigma,\cdot)}(f)\le\ell(f)^2{\rm Var}_{\Pi_S(\sigma,\cdot)}(M)\le n\chi\,\ell(f)^2\)
+by Lemma 10.1(b). \emph{Second term.} \(G(S):=\Pi_Sf(\sigma)\) is a
+function of the independent indicators \(\mathbf 1\{x\in S\}\). For
+\(x\in V\) and \(T\subset V\setminus\{x\}\), the tower property gives
+\(\Pi_Tf(\sigma)=r\,\Pi_{T\cup\{x\}}f(\sigma^{x+})+(1-r)\,\Pi_{T\cup\{x\}}f(\sigma^{x-})\)
+with \(r=\mu(\sigma_x=1\mid\sigma_T)\), while
+\(\Pi_{T\cup\{x\}}f(\sigma)\) is one of the two values
+\(\Pi_{T\cup\{x\}}f(\sigma^{x\pm})\). Hence
+\(|G(T\cup\{x\})-G(T)|\le|\nabla_x\Pi_{T\cup\{x\}}f(\sigma)|\le2\chi\ell(f)\)
+by (b). By (ES),
+\({\rm Var}_S\,G\le\sum_xp(1-p)(2\chi\ell(f))^2\le4np\chi^2\ell(f)^2=2n\chi\ell(f)^2\).
+(d) Fix \(Y_0=\sigma\). By the Markov property
+\(\mathbb E[M(Y_k)\mid Y_0,\dots,Y_j]=(Q^{k-j}M)(Y_j)\), so
+\(M(Y_k)-(Q^kM)(\sigma)=\sum_{j=1}^kD_j\) with martingale differences
+\(D_j=(Q^{k-j}M)(Y_j)-(Q^{k-j+1}M)(Y_{j-1})\) and
+\(\mathbb E[D_j^2\mid Y_{j-1}]={\rm Var}_{Q(Y_{j-1},\cdot)}(Q^{k-j}M)\).
+By (c) and \(k-j\) applications of (b), this is at most
+\(3n\chi\,\ell(Q^{k-j}M)^2\le3n\chi\,4^{-(k-j)}\). Orthogonality of
+martingale differences gives
+\({\rm Var}(M(Y_k))\le3n\chi\sum_{i\ge0}4^{-i}=4n\chi\). \(\square\)
+
+\textbf{Lemma 11.4 (linear response at zero field).}
+\(\langle M,QM\rangle_\mu\ge n\chi\cdot\dfrac{p\chi}{1-p+p\chi}\ge\dfrac{n\chi}3\),
+and for every integer \(k\ge0\):
+\(\langle M,Q^kM\rangle_\mu\ge n\chi\,3^{-k}\).
+
+\emph{Proof.}
+\(\langle M,QM\rangle=\mathbb E_S\langle M,\Pi_SM\rangle=\mathbb E_S\|\Pi_SM\|_2^2\).
+Let \(Z_S:=\sum_{x\in S}\sigma_x\), a function of \(\sigma_S\), so
+\(\langle\Pi_SM,Z_S\rangle=\langle M,Z_S\rangle\). For any deterministic
+\(\alpha\in\mathbb R\), \(0\le\|\Pi_SM-\alpha Z_S\|^2\) gives
+\(\|\Pi_SM\|^2\ge2\alpha\langle M,Z_S\rangle-\alpha^2\|Z_S\|^2\). By
+(9.1), \(\langle M,Z_S\rangle=|S|\chi\) and
+\(\|Z_S\|^2=\sum_{x,x'\in S}\Sigma_{xx'}\); hence
+\[\mathbb E_S\langle M,Z_S\rangle=pn\chi,\qquad\mathbb E_S\|Z_S\|^2=pn+p^2(n\chi-n)=n\big(p(1-p)+p^2\chi\big).\]
+Taking \(\alpha=\chi/(1-p+p\chi)\):
+\(\langle M,QM\rangle\ge2\alpha pn\chi-\alpha^2np(1-p+p\chi)=\dfrac{pn\chi^2}{1-p+p\chi}\).
+With \(p\chi=\frac12\) and \(1-p+p\chi\le\frac32\) this is
+\(\ge n\chi/3\). For \(k\ge1\) apply (SJ) to \(T=Q\) (Lemma 11.3(a)) and
+\(f=M\), \(\|M\|^2=n\chi\); for \(k=0\) there is equality. \(\square\)
+
+\section{12. The layered sampler}\label{the-layered-sampler}
+
+To bound the curvature of the mean of the \(Q\)-chain in an external
+field, we represent \(Q^k\) as a sequential sampler. The sampler draws
+one bit at a time, each from an explicit conditional probability, its
+kernel. This section sets up the sampler and bounds the first and second
+differences of its kernels by quantities that do not depend on the
+masks.
+
+Fix \(k\ge1\) and \(y\in V\), and fix once and for all a total order
+\(\prec\) on \(V\) (independent of the masks). For \(h\in\mathbb R\) let
+\(\mu_h(\sigma)\propto\mu(\sigma)e^{hM(\sigma)}\), and for masks
+\(\mathbf S=(S_1,\dots,S_k)\) put
+\[\Phi_y^{\mathbf S}(h):=\mu_h\big(\Pi_{S_1}\Pi_{S_2}\cdots\Pi_{S_k}\sigma_y\big),\qquad\Phi_y(h):=\mu_h(Q^k\sigma_y)=\mathbb E_{\mathbf S}\,\Phi_y^{\mathbf S}(h),\]
+the masks being i.i.d. Bernoulli-\(p\) subsets.
+
+\textbf{12.1 Labels.} The \emph{bit labels} are the pairs
+\((t,x)\in\{1,\dots,k\}\times V\) and the \emph{output label}
+\(o:=(k+1,y)\); the \emph{scalar labels} are \(h_1,h_2\). Labels are
+ordered by \(\lhd\): \((t,x)\lhd(t',x')\) iff \(t<t'\), or \(t=t'\) and
+\(x\prec x'\); \(h_1\lhd h_2\), and scalar labels precede all bit
+labels. The \emph{potential inputs} of a label are: * of \((1,x)\): the
+labels \((1,u)\) with \(u\prec x\), and \(h_1,h_2\); * of \((t,x)\),
+\(2\le t\le k\): the labels \((t-1,u)\), \(u\in V\), and \((t,u)\),
+\(u\prec x\); * of \(o\): the labels \((k,u)\), \(u\in V\).
+
+Every potential input of a label \(v\) is \(\lhd\)-smaller than \(v\).
+For a bit label \(v\) with site \(x\) (i.e.~\(v=(t,x)\), or \(v=o\) and
+\(x=y\)), potential inputs \(a,b\) of \(v\) and vertices \(w,z\in V\)
+define the \emph{mask-independent majorants}
+\[\bar a(v\to(t',u)):=\Sigma_{xu},\qquad\bar a((1,x)\to h_r):=\tfrac\chi2,\]
+\[d_{(t',u)}(w):=2\beta\,\mathbf 1\{w\sim u\},\quad d_{h_r}(w):=1,\quad\bar d_a(z):=\sum_{w\in V}\Sigma_{zw}d_a(w),\quad\bar B_v(a,b):=2\sum_{z\in V}\Sigma_{xz}\,\bar d_a(z)\,\bar d_b(z).\]
+
+\textbf{12.2 Nodes, inputs, kernels.} Given \(\mathbf S\), the
+\emph{nodes} are the bit labels \((t,x)\) with \(x\in S_t\), and \(o\).
+A node \(v=(t,x)\) (or \(v=o\), with \(t=k+1\), \(x=y\)) is a \emph{copy
+node} if \(t\ge2\) and \(x\in S_{t-1}\); its only input is \((t-1,x)\).
+Otherwise \(v\) is \emph{ordinary}, with \emph{pinned set}
+\[A_v:=\{u\in S_1:u\prec x\}\ (t=1),\qquad A_v:=S_{t-1}\cup\{u\in S_t\setminus S_{t-1}:u\prec x\}\ (2\le t\le k),\qquad A_o:=S_k ,\]
+and its bit inputs are \(\pi_v(u)\), \(u\in A_v\), where
+\(\pi_v(u):=(t-1,u)\) if \(t\ge2\) and \(u\in S_{t-1}\), and
+\(\pi_v(u):=(t,u)\) otherwise (previous-layer pins have priority); if
+\(t=1\), also \(h_1,h_2\) are inputs. Every input is a node or scalar
+label and a potential input of \(v\); \(u\mapsto\pi_v(u)\) is injective,
+so distinct bit inputs of \(v\) have distinct sites; and \(x\notin A_v\)
+for ordinary \(v\). Each node \(w\) carries a bit \(b_w\in\{0,1\}\)
+(spin \(2b_w-1\)). The \emph{kernel} of \(v\) is the function \(q_v\) of
+the inputs of \(v\) given by: for a copy node, \(q_v:=b_{(t-1,x)}\); for
+an ordinary node,
+\[q_v:=\tfrac12\Big(1+\langle\sigma_x\rangle_{A_v,\,\xi,\,\kappa_v\mathbf 1}\Big),\qquad\xi_u:=2b_{\pi_v(u)}-1\ (u\in A_v),\qquad\kappa_v:=\begin{cases}h+h_1+h_2,&t=1,\\0,&t\ge2,\end{cases}\]
+where \(\kappa_v\mathbf 1\) is the constant field on \(V\setminus A_v\).
+These formulas define \(q_v\in[0,1]\) for all values of the input bits,
+consistent or not. The \emph{sampler} draws the bits in \(\lhd\)-order,
+\(b_v=1\) with probability \(q_v\) given the bits already drawn, and
+outputs \(2b_o-1\).
+
+\textbf{Proposition 12.1.} (a) For all \(h,h_1,h_2\), the expected
+output of the sampler equals \(\Phi_y^{\mathbf S}(h+h_1+h_2)\). (b) For
+every node \(v\) and every input \(i\) of \(v\),
+\(\alpha_{vi}:=\sup|\Delta_iq_v|\le\bar a(v\to i)\); for distinct inputs
+\(i,j\) of \(v\),
+\(B_{v,ij}:=\sup|\Delta_i\Delta_jq_v|\le\bar B_v(i,j)\). Here
+\(\Delta_i\) is the difference \(q|_{b_i=1}-q|_{b_i=0}\) for a bit input
+and \(\partial/\partial h_r\) for \(i=h_r\), and the suprema are over
+all input values (bits in \(\{0,1\}\), \(h_1,h_2\in\mathbb R\); \(h\)
+fixed). (c) For every bit label \(v\) (including \(o\)):
+\(\displaystyle\sum_{(a,b)}\bar B_v(a,b)\le8(1+2\beta\Delta)^2\chi^3\),
+the sum running over all ordered pairs of potential inputs of \(v\).
+
+\emph{Proof.} (a) Let \(Y_0\sim\mu_{h'}\) (\(h'=h+h_1+h_2\)) and
+\(Y_t\sim\Pi_{S_t}(Y_{t-1},\cdot)\) given the past, so that
+\(\Phi^{\mathbf S}_y(h')=\mathbb E\,\sigma_y(Y_k)\). Put
+\(\zeta_t:=Y_{t-1}|_{S_t}\), \(t=1,\dots,k\). Then: (i) \(\zeta_1\) has
+the law of \(\sigma_{S_1}\) under \(\mu_{h'}\); (ii) for
+\(2\le t\le k\), given \((\zeta_1,\dots,\zeta_{t-1})\), \(\zeta_t\) has
+the law of \(\sigma_{S_t}\) under
+\(\mu(\cdot\mid\sigma_{S_{t-1}}=\zeta_{t-1})\); (iii)
+\(\mathbb E[\sigma_y(Y_k)\mid\zeta_1,\dots,\zeta_k]=\mu[\sigma_y\mid\sigma_{S_k}=\zeta_k]\).
+Indeed, given \((Y_0,\dots,Y_{t-2})\) the law of \(Y_{t-1}\) is
+\(\Pi_{S_{t-1}}(Y_{t-2},\cdot)=\mu(\cdot\mid\sigma_{S_{t-1}}=\zeta_{t-1})\),
+which depends on the past only through \(\zeta_{t-1}\), a function of
+\((\zeta_1,\dots,\zeta_{t-1})\), which are functions of
+\((Y_0,\dots,Y_{t-2})\); the tower property gives (ii), and likewise
+(iii). Now sample \(\zeta_t\) coordinate by coordinate in
+\(\prec\)-order (chain rule). For \(x\in S_t\cap S_{t-1}\) the
+coordinate is a copy of \(\zeta_{t-1}(x)\). For
+\(x\in S_t\setminus S_{t-1}\), its conditional probability of \(+1\)
+given \(\zeta_{t-1}\) and \(\{\zeta_t(u):u\in S_t,u\prec x\}\) equals
+\(\mu(\sigma_x=1\mid\sigma_{S_{t-1}}=\zeta_{t-1},\ \sigma_u=\zeta_t(u)\ (u\in S_t\setminus S_{t-1},u\prec x))\),
+because for \(u\in S_t\cap S_{t-1}\) the value
+\(\zeta_t(u)=\zeta_{t-1}(u)\) is already conditioned on; this is
+\(q_{(t,x)}\). In layer 1,
+\(\mu_{h'}(\cdot\mid\sigma_A=\xi)=\langle\cdot\rangle_{A,\xi,h'\mathbf 1}\)
+(the tilt \(e^{h'M}\) is the field \(h'\) at every site), which gives
+\(q_{(1,x)}\); and (iii) gives \(q_o\). So the spins \(2b_w-1\) of the
+sampler have the joint law of \((\zeta_1,\dots,\zeta_k,\sigma_y(Y_k))\).
+(b) \emph{Copy node:} \(q_v=b_{(t-1,x)}\), so
+\(\alpha_{v,(t-1,x)}=1=\Sigma_{xx}\) and all mixed differences vanish.
+\emph{Ordinary node} \(v\) with site \(x\): write \(A=A_v\),
+\(U=V\setminus A\ni x\). For a bit input \(i=\pi_v(u)\),
+\(\Delta_iq_v=\frac12(\langle\sigma_x\rangle_{A,\xi^{u,+},\kappa\mathbf 1}-\langle\sigma_x\rangle_{A,\xi^{u,-},\kappa\mathbf 1})\in[0,\Sigma_{ux}]\)
+by Lemma 10.1(a). For \(i=h_r\) (\(t=1\)),
+\(\partial_{h_r}q_v=\frac12\sum_{w\in U}{\rm Cov}(\sigma_x,\sigma_w)\in[0,\chi/2]\)
+by Lemma 10.1(b). For the mixed differences, by Lemma 10.1(c) (as in the
+paragraph after Lemma 10.2) the restriction to \(U\) of
+\(\langle\cdot\rangle_{A,\xi,\kappa\mathbf 1}\) is \(\nu_{U,\tilde K}\)
+with
+\[\tilde K_w=\kappa+\beta\sum_{u\in A,\,u\sim w}\xi_u\qquad(w\in U),\]
+so \(q_v=q_x(\tilde K)\) in the notation of Lemma 10.2, and \(\tilde K\)
+is affine in the inputs: changing the bit of \(\pi_v(u)\) from 0 to 1
+adds \(d_{\pi_v(u)}|_U=2\beta\mathbf 1_{N(u)\cap U}\), and \(h_r\)
+enters through \(d_{h_r}|_U=\mathbf 1_U\). For distinct bit inputs
+\(a,b\), with \(\tilde K^{00}\) the field when both bits are \(0\),
+\[\Delta_a\Delta_bq_v=\int_0^1\!\!\int_0^1\frac{\partial^2}{\partial\theta\,\partial\theta'}\,q_x\big(\tilde K^{00}+\theta\,d_a|_U+\theta'd_b|_U\big)\,d\theta\,d\theta'=\int_0^1\!\!\int_0^1\sum_{i,j\in U}d_a(i)d_b(j)\,\partial_i\partial_jq_x\,d\theta\,d\theta',\]
+and every intermediate field is finite, so Lemma 10.2(c) applies along
+the whole square:
+\[|\Delta_a\Delta_bq_v|\le\sum_{i,j\in U}d_a(i)d_b(j)\,2\sum_z\Sigma_{xz}\Sigma_{zi}\Sigma_{zj}\le\sum_{i,j\in V}d_a(i)d_b(j)\,2\sum_z\Sigma_{xz}\Sigma_{zi}\Sigma_{zj}=2\sum_z\Sigma_{xz}\bar d_a(z)\bar d_b(z)=\bar B_v(a,b),\]
+the middle step enlarging a sum of non-negative terms. For a bit input
+and a scalar input (one integral) and for two scalar inputs (no
+integral) the computation is the same. (c) For every \(w\in V\),
+\(\sum_ad_a(w)\) over the potential inputs \(a\) of \(v\) is at most
+\(2\beta\Delta+2\) if \(v\) is in layer 1 (one layer of bit labels, each
+\(w\) has \(\Delta\) neighbours, plus \(h_1,h_2\)), at most
+\(4\beta\Delta\) if \(2\le t\le k\) (two layers), and at most
+\(2\beta\Delta\) for \(o\); in all cases \(\le2(1+2\beta\Delta)\). Hence
+\(\sum_a\bar d_a(z)\le2(1+2\beta\Delta)\sum_w\Sigma_{zw}=2(1+2\beta\Delta)\chi\),
+and summing \(\bar B_v(a,b)\) over all ordered pairs \((a,b)\), those
+with \(a=b\) included,
+\[\sum_{a,b}\bar B_v(a,b)\le2\sum_z\Sigma_{xz}\Big(\sum_a\bar d_a(z)\Big)^2\le2\chi\cdot4(1+2\beta\Delta)^2\chi^2=8(1+2\beta\Delta)^2\chi^3.\qquad\square\]
+
+\section{13. The curvature bound}\label{the-curvature-bound}
+
+This section proves that the second derivative in the field of the mean
+of the \(Q\)-chain is bounded uniformly in \(n\) and in the field. We
+eliminate the bits of the layered sampler one at a time, expand the
+resulting bounds over forked histories, average over the masks, and
+count paths.
+
+\textbf{Proposition 13.1.} For every integer \(k\ge1\), every \(y\in V\)
+and every \(h\in\mathbb R\):
+\[|\Phi_y''(h)|\ \le\ L_k:=32\,k^2(k+1)\,(1+2\beta\Delta)^2\chi^5 .\]
+
+The proof occupies the rest of this section. Fix \(\mathbf S\) and let
+\(v_1\lhd v_2\lhd\dots\lhd v_N=o\) be its nodes in sampling order. Put
+\(I_m:=\{v_1,\dots,v_m\}\cup\{h_1,h_2\}\). Define \(f_N:=2b_{v_N}-1\)
+and, for \(m=N,\dots,1\),
+\[f_{m-1}:=(1-q_{v_m})\,f_m|_{b_{v_m}=0}+q_{v_m}\,f_m|_{b_{v_m}=1},\] a
+function of the bits of \(v_1,\dots,v_{m-1}\) and of \(h_1,h_2\) (the
+inputs of \(v_m\) lie in \(I_{m-1}\)). By backward induction \(f_{m-1}\)
+is the conditional expectation of the output given the first \(m-1\)
+bits, so \(f_0(h_1,h_2)=\Phi^{\mathbf S}_y(h+h_1+h_2)\) by Proposition
+12.1(a), and
+\[\big(\Phi^{\mathbf S}_y\big)''(h)=\partial_{h_1}\partial_{h_2}f_0(0,0).\tag{13.1}\]
+For \(f=f_m\) and \(i\in I_m\) let \(\Delta_if\) be as in Proposition
+12.1(b); for distinct \(i,j\in I_m\), \(\Delta_i\Delta_jf\) (these
+commute). Let \(D_i(f):=\sup|\Delta_if|\) and
+\(D_{ij}(f):=\sup|\Delta_i\Delta_jf|\), over all bit values and all
+\((h_1,h_2)\in\mathbb R^2\). Set \(\alpha_{vi}:=0\) if \(i\) is not an
+input of \(v\), and \(B_{v,ij}:=0\) unless \(i,j\) are both inputs of
+\(v\).
+
+\textbf{Lemma 13.2 (elimination rules).} Let \(v=v_m\), \(f=f_m\),
+\(\tilde f=f_{m-1}\). For \(i\in I_{m-1}\) and distinct
+\(i,j\in I_{m-1}\):
+\[D_i(\tilde f)\le D_i(f)+\alpha_{vi}D_v(f),\tag{13.2}\]
+\[D_{ij}(\tilde f)\le D_{ij}(f)+\alpha_{vi}D_{vj}(f)+\alpha_{vj}D_{vi}(f)+B_{v,ij}D_v(f).\tag{13.3}\]
+Initially \(D_{v_N}(f_N)=2\), \(D_i(f_N)=0\) for \(i\ne v_N\), and
+\(D_{ij}(f_N)=0\) for all \(i\ne j\).
+
+\emph{Proof.} Write \(f^\theta:=f|_{b_v=\theta}\),
+\(g:=f^1-f^0=\Delta_vf\) and \(q:=q_v\), so \(\tilde f=f^0+qg\). For
+bits \(i,j\) and a function \(\varphi\), write \(\varphi^{ab}\) for its
+value at \(b_i=a\), \(b_j=b\) (other arguments fixed), and
+\(\varphi^{(ia)}\) when only \(b_i\) is fixed. The discrete Leibniz
+rules
+\[\Delta_i(qg)=q^{(i0)}\Delta_ig+(\Delta_iq)\,g^{(i1)},\tag{13.4}\]
+\[\Delta_i\Delta_j(qg)=q^{00}\Delta_i\Delta_jg+(\Delta_iq)^{(j0)}(\Delta_jg)^{(i1)}+(\Delta_jq)^{(i0)}(\Delta_ig)^{(j1)}+(\Delta_i\Delta_jq)\,g^{11}\tag{13.5}\]
+hold: (13.4) is \(q^1g^1-q^0g^0=q^0(g^1-g^0)+(q^1-q^0)g^1\); for (13.5),
+expanding the right side as
+\(q^{00}(g^{11}-g^{10}-g^{01}+g^{00})+(q^{10}-q^{00})(g^{11}-g^{10})+(q^{01}-q^{00})(g^{11}-g^{01})+(q^{11}-q^{10}-q^{01}+q^{00})g^{11}\),
+all terms cancel except
+\(q^{11}g^{11}-q^{10}g^{10}-q^{01}g^{01}+q^{00}g^{00}=\Delta_i\Delta_j(qg)\).
+If \(i\) (or \(j\)) is a scalar label, the same identities hold with
+\(\Delta\) the partial derivative and the superscript for that index
+dropped (ordinary product rule; for one bit \(i\) and one scalar \(j\):
+\(\Delta_i\partial_j(qg)=q^{(i0)}\Delta_i\partial_jg+(\Delta_iq)(\partial_jg)^{(i1)}+(\partial_jq)^{(i0)}\Delta_ig+(\Delta_i\partial_jq)g^{(i1)}\),
+obtained by applying (13.4) to \((\partial_jq)g\) and to
+\(q\,\partial_jg\)). By (13.4),
+\(\Delta_i\tilde f=(1-q^{(i0)})\Delta_if^0+q^{(i0)}\Delta_if^1+(\Delta_iq)g^{(i1)}\).
+Since \(q\in[0,1]\), \(|\Delta_if^\theta|\le D_i(f)\),
+\(|\Delta_iq|\le\alpha_{vi}\) and \(|g|\le D_v(f)\), (13.2) follows. By
+(13.5),
+\(\Delta_i\Delta_j\tilde f=(1-q^{00})\Delta_i\Delta_jf^0+q^{00}\Delta_i\Delta_jf^1+(\Delta_iq)^{(j0)}(\Delta_j\Delta_vf)^{(i1)}+(\Delta_jq)^{(i0)}(\Delta_i\Delta_vf)^{(j1)}+(\Delta_i\Delta_jq)(\Delta_vf)^{11}\);
+here \(v\ne i,j\), so the four factors are bounded by \(D_{ij}(f)\),
+\(D_{vj}(f)\), \(D_{vi}(f)\), \(D_v(f)\), and (13.3) follows. The
+initial values are clear. \(\square\)
+
+Note that (13.3) only involves pairs of distinct indices, and
+\(v_m\notin I_{m-1}\).
+
+\textbf{Histories.} A \emph{chain} is a sequence
+\(c=(c_0,c_1,\dots,c_l)\), \(l\ge0\), of nodes or scalar labels such
+that \(c_{s+1}\) is an input of \(c_s\); its weight is
+\(\alpha(c):=\prod_{s<l}\alpha_{c_sc_{s+1}}\). Chains are strictly
+\(\lhd\)-decreasing. For \(0\le m\le N\) and \(i\in I_m\) let
+\(\Gamma_m(i)\) be the set of chains from \(v_N\) to \(i\) all of whose
+elements except the last lie in \(\{v_{m+1},\dots,v_N\}\). A
+\emph{forked history} is \(\Upsilon=(c;\,i_0,j_0;\,d,e)\) where
+\(c=(v_N=c_0,\dots,c_l=z)\) is a chain (the \emph{trunk}, \(z\) the
+\emph{split node}), \((i_0,j_0)\) is an ordered pair of distinct inputs
+of \(z\), and \(d=(i_0=d_0,\dots,d_a)\), \(e=(j_0=e_0,\dots,e_b)\) are
+chains (the \emph{branches}); its \emph{endpoints} are \((d_a,e_b)\) and
+its weight is
+\(w(\Upsilon):=\alpha(c)\,B_{z,i_0j_0}\,\alpha(d)\,\alpha(e)\). Define
+sets \(\mathcal H_m(i,j)\) of forked histories, for distinct
+\(i,j\in I_m\), by \(\mathcal H_N(i,j):=\emptyset\) and
+\[\mathcal H_{m-1}(i,j):=\mathcal H_m(i,j)\ \cup\ \{\Upsilon\oplus_1i:\Upsilon\in\mathcal H_m(v_m,j)\}\ \cup\ \{\Upsilon\oplus_2j:\Upsilon\in\mathcal H_m(i,v_m)\}\ \cup\ \{(c;i,j;(i),(j)):c\in\Gamma_m(v_m)\},\tag{13.6}\]
+where \(\oplus_r\) appends a label to branch \(r\), and only those terms
+are included for which the appended label (resp. \(i,j\) in the last
+set) is an input of \(v_m\).
+
+\textbf{Lemma 13.3 (structure of histories).} For every \(m\), every
+distinct \(i,j\in I_m\) and every \(\Upsilon\in\mathcal H_m(i,j)\): (P1)
+the labels occurring along the trunk and the two branches of
+\(\Upsilon\), i.e.~\(c_0,\dots,c_l,d_0,\dots,d_a,e_0,\dots,e_b\), are
+pairwise distinct; (P2) all of them except the endpoints \(i,j\) lie in
+\(\{v_{m+1},\dots,v_N\}\); (P3) the endpoints of \(\Upsilon\) are
+\((i,j)\). Moreover the four sets on the right of (13.6) are pairwise
+disjoint.
+
+\emph{Proof.} Induction on \(N-m\); the case \(m=N\) is empty. Let
+\(\Upsilon'\in\mathcal H_{m-1}(i,j)\). \emph{First set:}
+\(\Upsilon'\in\mathcal H_m(i,j)\); (P1), (P3) are inherited and (P2) at
+stage \(m\) implies (P2) at stage \(m-1\). \emph{Second set:}
+\(\Upsilon'=\Upsilon\oplus_1i\) with \(\Upsilon\in\mathcal H_m(v_m,j)\)
+and \(i\) an input of \(v_m\). By (P2) for \(\Upsilon\), its labels
+other than \(v_m,j\) lie in \(\{v_{m+1},\dots,v_N\}\), so all its labels
+other than \(j\) lie in \(\{v_m,\dots,v_N\}\). The new label \(i\) is in
+\(I_{m-1}\), hence not in \(\{v_m,\dots,v_N\}\), and \(i\ne j\). So
+\(i\) is distinct from every label of \(\Upsilon\) (P1), (P2) holds at
+stage \(m-1\), and the endpoints are \((i,j)\). \emph{Third set:}
+symmetric. \emph{Fourth set:} \(c\in\Gamma_m(v_m)\) is strictly
+decreasing, so its labels are distinct and lie in \(\{v_m,\dots,v_N\}\);
+\(i\ne j\) are inputs of \(v_m\), hence in \(I_{m-1}\), hence not on
+\(c\). \emph{Disjointness:} by (P1)--(P2), \(v_m\) does not occur in
+members of the first set (\(i,j\ne v_m\)); it is the second-to-last
+element of branch 1 in the second set, of branch 2 in the third set, and
+the split node in the fourth set. By (P1) it occurs only once, so these
+roles exclude each other. \(\square\)
+
+\textbf{Lemma 13.4 (expansion).}
+\(D_i(f_m)\le2\sum_{c\in\Gamma_m(i)}\alpha(c)\) and
+\(D_{ij}(f_m)\le2\sum_{\Upsilon\in\mathcal H_m(i,j)}w(\Upsilon)\). In
+particular
+\[\big|(\Phi^{\mathbf S}_y)''(h)\big|\le D_{h_1h_2}(f_0)\le2\sum_{\Upsilon\in\mathcal H_0(h_1,h_2)}w(\Upsilon).\]
+
+\emph{Proof.} Downward induction on \(m\). At \(m=N\): \(\Gamma_N(i)\)
+contains only the one-element chain \((v_N)\) if \(i=v_N\), and is empty
+otherwise; \(\mathcal H_N=\emptyset\); this matches the initial values
+in Lemma 13.2. Step \(m\to m-1\): a chain in \(\Gamma_{m-1}(i)\) either
+has no element \(v_m\) before its end (then it is in \(\Gamma_m(i)\)),
+or, being strictly decreasing and \(v_m\) being the \(\lhd\)-smallest
+element of \(\{v_m,\dots,v_N\}\), has \(v_m\) as its second-to-last
+element (then it is \(c\oplus i\) with \(c\in\Gamma_m(v_m)\), possible
+only if \(i\) is an input of \(v_m\)). Thus
+\(\sum_{\Gamma_{m-1}(i)}\alpha=\sum_{\Gamma_m(i)}\alpha+\alpha_{v_mi}\sum_{\Gamma_m(v_m)}\alpha\),
+and (13.2) gives the first claim. By Lemma 13.3 the union (13.6) is
+disjoint, so
+\(\sum_{\mathcal H_{m-1}(i,j)}w=\sum_{\mathcal H_m(i,j)}w+\alpha_{v_mi}\sum_{\mathcal H_m(v_m,j)}w+\alpha_{v_mj}\sum_{\mathcal H_m(i,v_m)}w+B_{v_m,ij}\sum_{\Gamma_m(v_m)}\alpha\),
+and (13.3) with the induction hypotheses gives the second claim. The
+last display is (13.1) and the definition of \(D_{h_1h_2}\). \(\square\)
+
+\textbf{Mask averaging.} Every
+\(\Upsilon\in\mathcal H_0^{\mathbf S}(h_1,h_2)\) determines a
+\emph{potential forked history} \(\hat\Upsilon\), i.e.~a tuple
+consisting of a trunk starting at \(o\), a split label \(z\), an ordered
+pair of distinct potential inputs of \(z\), and two branches ending at
+\(h_1\) and \(h_2\), consecutive labels being in the potential-input
+relation. Distinct \(\Upsilon\) give distinct \(\hat\Upsilon\). By (P1)
+the bit labels of \(\hat\Upsilon\) are pairwise distinct, and all bit
+labels of \(\hat\Upsilon\) other than \(o\) are nodes, i.e.~belong to
+\(\{(t,x):x\in S_t\}\). By Proposition 12.1(b),
+\(w(\Upsilon)\le\bar w(\hat\Upsilon):=\bar a(\text{trunk})\,\bar B_z(i_0,j_0)\,\bar a(\text{branch }1)\,\bar a(\text{branch }2)\),
+a product of mask-independent majorants. Writing \(\mathcal P\) for the
+set of potential forked histories with pairwise distinct bit labels and
+\(m(\hat\Upsilon)\) for the number of bit labels of \(\hat\Upsilon\)
+other than \(o\),
+\[\mathbb E_{\mathbf S}\sum_{\Upsilon\in\mathcal H_0^{\mathbf S}(h_1,h_2)}w(\Upsilon)\ \le\ \sum_{\hat\Upsilon\in\mathcal P}\bar w(\hat\Upsilon)\,\mathbb P\big(x\in S_t\text{ for all bit labels }(t,x)\ne o\text{ of }\hat\Upsilon\big)=\sum_{\hat\Upsilon\in\mathcal P}\bar w(\hat\Upsilon)\,p^{m(\hat\Upsilon)},\tag{13.7}\]
+since the events \(\{x\in S_t\}\) for distinct labels \((t,x)\) are
+independent with probability \(p\).
+
+\textbf{Lemma 13.5 (path counting).} For a bit label \(c\) (or \(c=o\))
+in layer \(t\), let
+\(\mathcal S(c):=\sum\prod_{s=1}^{l}p\,\bar a(c_{s-1}\to c_s)\), the sum
+over all sequences \(c=c_0,c_1,\dots,c_l\) (\(l\ge0\)) of bit labels
+with \(c_s\) a potential input of \(c_{s-1}\). Then
+\(\mathcal S(c)\le2t\).
+
+\emph{Proof.} Each step \(c_{s-1}=(t',x')\to c_s\) is either a
+\emph{down-step} (\(c_s=(t'-1,u)\), any \(u\in V\)) or a
+\emph{within-step} (\(c_s=(t',u)\), \(u\prec x'\)); call the sequence of
+step types the \emph{word} of the chain. For a down-step,
+\(\sum_{u\in V}p\,\Sigma_{x'u}=p\chi=\frac12\); for a within-step,
+\(\sum_{u\prec x'}p\,\Sigma_{x'u}\le p(\chi-1)<\frac12\) (as \(u\ne x'\)
+and \(\Sigma_{x'x'}=1\)). Summing over \(c_l\), then over \(c_{l-1}\),
+and so on, the total weight of the chains from \(c\) with a prescribed
+word of length \(l\) is at most \(2^{-l}\). A chain starting in layer
+\(t\) has at most \(t-1\) down-steps. There are \(\binom ld\) words of
+length \(l\) with \(d\) down-steps, and
+\(\sum_{l\ge d}\binom ld2^{-l}=2^{-d}(1-\frac12)^{-(d+1)}=2\) (from
+\(\sum_{l\ge d}\binom ldx^l=x^d(1-x)^{-(d+1)}\)). Hence
+\(\mathcal S(c)\le\sum_{d=0}^{t-1}2=2t\). \(\square\)
+
+\emph{Proof of Proposition 13.1.} Bound the right side of (13.7) by
+dropping the requirement that bit labels be distinct and the charges
+\(p\le1\) of \(i_0\) and \(j_0\), keeping a factor \(p\) for every other
+bit label except \(o\). The sum then factorises as
+\[\sum_{\text{trunks }c\text{ from }o}\Big(\prod_{s=1}^lp\,\bar a(c_{s-1}\to c_s)\Big)\sum_{(i_0,j_0)}\bar B_{z}(i_0,j_0)\,\varpi_1(i_0)\,\varpi_2(j_0),\]
+where \(z\) is the end of the trunk, the inner sum is over ordered pairs
+of potential inputs of \(z\), and \(\varpi_r(i_0)\) is the total charged
+weight of the branches from \(i_0\) to \(h_r\). If \(i_0=h_r\),
+\(\varpi_r(i_0)=1\); if \(i_0\) is the other scalar label,
+\(\varpi_r(i_0)=0\). If \(i_0\) is a bit label, it lies in a layer
+\(t'\le k\), the branch is a sequence of bit labels as in Lemma 13.5
+followed by a final step to \(h_r\), which has weight
+\(\bar a(\cdot\to h_r)=\chi/2\) (and is only possible from layer 1); so
+\(\varpi_r(i_0)\le\frac\chi2\,\mathcal S(i_0)\le\frac\chi2\cdot2k=k\chi\).
+As \(k\chi\ge1\), \(\varpi_r\le k\chi\) in all cases. By Proposition
+12.1(c) the inner sum is at most \(8(1+2\beta\Delta)^2\chi^3(k\chi)^2\)
+for every \(z\), and by Lemma 13.5 the sum over trunks is
+\(\mathcal S(o)\le2(k+1)\). With Lemma 13.4 and (13.7),
+\[|\Phi_y''(h)|\le\mathbb E_{\mathbf S}\big|(\Phi^{\mathbf S}_y)''(h)\big|\le2\cdot2(k+1)\cdot8(1+2\beta\Delta)^2\chi^3\cdot k^2\chi^2=32k^2(k+1)(1+2\beta\Delta)^2\chi^5 .\]
+(The average over the finitely many masks commutes with \(d^2/dh^2\).)
+\(\square\)
+
+\section{\texorpdfstring{14. The mean of the \(Q\)-chain and the lower
+bound}{14. The mean of the Q-chain and the lower bound}}\label{the-mean-of-the-q-chain-and-the-lower-bound}
+
+We now combine linear response with the curvature bound to bound from
+below the mean magnetisation of the \(Q\)-chain started from all-plus
+(Proposition 14.1). Chebyshev's inequality and the comparison of Lemma
+11.2 then give the lower bounds on the mixing time, first for a single
+graph (Theorem 14.2) and then along sequences (Corollaries 14.3 and
+14.4).
+
+\textbf{Proposition 14.1.} For every integer \(k\ge1\),
+\[(Q^kM)(+)\ =\ \mathbb E\big[M(Y_k)\mid Y_0=+\big]\ \ge\ \frac{n}{64\cdot9^{k}\,k^2(k+1)\,(1+2\beta\Delta)^2\,\chi^3}.\]
+(For \(k=0\), \((Q^0M)(+)=n\).)
+
+\emph{Proof.} Let \(\Phi(h):=\mu_h(Q^kM)=\sum_y\Phi_y(h)\). Then
+\(\Phi(0)=\mu(Q^kM)=\mu(M)=0\) by Lemma 11.3(a) and (9.1). Since
+\(\frac{d}{dh}\mu_h(F)\big|_{h=0}={\rm Cov}_\mu(F,M)\), Lemma 11.4 gives
+\(\Phi'(0)=\langle M,Q^kM\rangle_\mu\ge n\,s_k\) with
+\(s_k:=\chi3^{-k}\). By Proposition 13.1, \(|\Phi''|\le nL_k\) on
+\(\mathbb R\). Taylor's formula with Lagrange remainder gives, for
+\(h\ge0\), \(\Phi(h)\ge hns_k-\frac12nL_kh^2\); at \(h=s_k/L_k\) this is
+\(ns_k^2/(2L_k)\). Since \(Q^kM\) is increasing (Lemma 11.3(a)), its
+maximum is attained at \(+\), so \((Q^kM)(+)\ge\mu_h(Q^kM)=\Phi(h)\).
+Finally
+\[\frac{ns_k^2}{2L_k}=\frac{n\,\chi^2\,9^{-k}}{64k^2(k+1)(1+2\beta\Delta)^2\chi^5}.\qquad\square\]
+
+\textbf{Theorem 14.2 (single graph, explicit).} Let \(G\) be a finite
+connected vertex-transitive graph of degree \(\Delta\) with \(n\ge2\)
+vertices, \(\beta\ge0\), \(\chi=\chi(G,\beta)\), and let \(k\ge1\) be an
+integer with
+\[2^{19}\cdot81^{k}\cdot k^{6}\cdot(1+2\beta\Delta)^{4}\cdot\chi^{7}\ \le\ n .\tag{14.1}\]
+Then \(d^{\rm c}\big(k\log(2\chi)\big)\ge\frac38\); in particular
+\(t^{\rm c}_{\rm mix}\ge k\log(2\chi)\).
+
+\emph{Proof.} Let \(t:=k\log(2\chi)=ks\) and \(a:=(Q^kM)(+)>0\). The
+event \(\mathcal A:=\{M\ge a/2\}\) is increasing, so by Lemma 11.2,
+\(P_+(X_t\in\mathcal A)\ge\mathbb P(Y_k\in\mathcal A\mid Y_0=+)\). By
+Lemma 11.3(d) and Chebyshev's inequality,
+\(\mathbb P(M(Y_k)<a/2\mid Y_0=+)\le\mathbb P(|M(Y_k)-a|>a/2)\le4\cdot4n\chi/a^2\).
+Under \(\mu\), \(M\) has mean \(0\) and variance \(n\chi\) by (9.1), so
+\(\mu(\mathcal A)\le\mu(|M|\ge a/2)\le4n\chi/a^2\). Hence
+\[d^{\rm c}(t)\ge P_+(X_t\in\mathcal A)-\mu(\mathcal A)\ge1-\frac{20n\chi}{a^2}.\]
+By Proposition 14.1 and \((k+1)^2\le4k^2\),
+\[\frac{20n\chi}{a^2}\le\frac{20\cdot64^2\cdot81^kk^4(k+1)^2(1+2\beta\Delta)^4\chi^7}{n}\le\frac{327680\cdot81^kk^6(1+2\beta\Delta)^4\chi^7}{n}\le\frac{327680}{2^{19}}=\frac58\]
+by (14.1). So \(d^{\rm c}(t)\ge\frac38>\frac14\); as \(d^{\rm c}\) is
+non-increasing, \(d^{\rm c}(t')>\frac14\) for all \(t'\le t\),
+i.e.~\(t^{\rm c}_{\rm mix}\ge t\). \(\square\)
+
+\textbf{Corollary 14.3 (asymptotic form).} Let \((G_j,\beta_j)\) be
+finite connected vertex-transitive graphs of degree \(\Delta_j\), with
+\(n_j\to\infty\), \(\chi_j=n_j^{o(1)}\) and
+\(1+\beta_j\Delta_j\le n_j^{o(1)}\) (e.g.~any sequence in
+\(\mathcal C(B)\) with \(\chi_j=n_j^{o(1)}\)). Then
+\[t^{\rm c}_{\rm mix}(G_j,\beta_j)\ \ge\ \Big(\frac1{\log81}-o(1)\Big)\log(2\chi_j)\,\log n_j\ =\ \Big(\frac12-o(1)\Big)\frac{\log(2\chi_j)}{\log 9}\,\log n_j .\]
+
+\emph{Proof.} Fix \(\varepsilon\in(0,1)\) and put
+\(k_j:=\lfloor(1-\varepsilon)\log n_j/\log81\rfloor\). For large \(j\),
+\(k_j\ge1\), \(k_j\le\log n_j\) and \(81^{k_j}\le n_j^{1-\varepsilon}\),
+so the left side of (14.1) is at most
+\(2^{19}n_j^{1-\varepsilon}(\log n_j)^6(1+2\beta_j\Delta_j)^4\chi_j^7\),
+which is \(\le n_j\) for large \(j\) because
+\((\log n_j)^6(1+2\beta_j\Delta_j)^4\chi_j^7=n_j^{o(1)}\). Theorem 14.2
+gives
+\(t^{\rm c}_{\rm mix}\ge k_j\log(2\chi_j)\ge\big((1-\varepsilon)\frac{\log n_j}{\log81}-1\big)\log(2\chi_j)\).
+Divide by \(\log(2\chi_j)\log n_j\), let \(j\to\infty\) and then
+\(\varepsilon\to0\); note \(\log81=2\log9\). \(\square\)
+
+\textbf{Corollary 14.4 (Lemma L).} For every \(B\ge0\) and every
+sequence in \(\mathcal C(B)\) with \(\chi_j\to\infty\), one has
+\(t^{\rm c}_{\rm mix}/\log n_j\to\infty\). Thus (L\(_{\rm c}\)) of
+Proposition 8.1 holds for every subclass of \(\mathcal C(B)\) (even
+without the hypothesis \(\chi_j=O(\log n_j)\)), and by Proposition 8.1
+so do (L\(_{\rm d}\)), (Q) and (F).
+
+\emph{Proof.} Let \((G_j,\beta_j)\in\mathcal C(B)\) with
+\(\chi_j\to\infty\); then \(n_j\ge\chi_j\to\infty\). Split the indices
+into \(J_1:=\{j:\chi_j\le(\log n_j)^2\}\) and its complement \(J_2\).
+Along \(J_1\) (if infinite), \(\chi_j=n_j^{o(1)}\) and
+\(\beta_j\Delta_j\le B\), so by Corollary 14.3,
+\(t^{\rm c}_{\rm mix}/\log n_j\ge(\frac12-o(1))\log(2\chi_j)/\log9\to\infty\).
+Along \(J_2\), Proposition 5.1 gives
+\(t^{\rm c}_{\rm mix}\ge\chi_j\log2>(\log n_j)^2\log2\), so again
+\(t^{\rm c}_{\rm mix}/\log n_j\to\infty\). The remaining assertions are
+Proposition 8.1. \(\square\)
+
+\textbf{Remarks 14.5.} (1) \emph{The factor \(1+2\beta\Delta\).} On
+\(\mathcal C(B)\) it is at most \(1+2B\). Without a class restriction,
+Proposition 7.1(1) gives \(\Delta\tanh\beta\le\chi-1\); if \(\beta\le1\)
+then, by concavity of \(\tanh\) on \([0,\infty)\),
+\(\beta\le\tanh\beta/\tanh1\), so
+\(1+2\beta\Delta\le1+2(\chi-1)/\tanh1\le3\chi\). Hence for \(\beta\le1\)
+the hypothesis \(1+\beta_j\Delta_j\le n_j^{o(1)}\) of Corollary 14.3
+follows from \(\chi_j=n_j^{o(1)}\). (2) \emph{The case \(k=0\).} Lemmas
+11.2, 11.3(d) and 11.4 hold for \(k=0\) trivially, and \((Q^0M)(+)=n\);
+Theorem 14.2 is stated for \(k\ge1\) because Proposition 13.1 is, and
+because (14.1) degenerates at \(k=0\) (the factor \(k^6\)), so that the
+Chebyshev step of its proof would need a separate condition there. (3)
+\emph{Where transitivity enters.} In the proofs of Theorem 14.2 and
+Corollary 14.3, only through (9.1): all row sums of \(\Sigma\) equal
+\(\chi\) and \({\rm Var}_\mu(M)=n\chi\) (for a non-regular graph
+satisfying (9.1), \(\Delta\) is to be read as the maximal degree).
+Corollary 14.4 also uses Proposition 5.1 along \(J_2\) (stated for
+transitive graphs; its bound \(t^{\rm c}_{\rm mix}\ge\chi\log2\) uses
+transitivity only through \(\lambda_{\max}(\Sigma)\ge\chi\)), and its
+final deduction uses Proposition 8.1, which is stated for subclasses of
+\(\mathcal C(B)\).
+
+\section{15. Proofs of Theorems 1.1 and
+1.2}\label{proofs-of-theorems-1.1-and-1.2}
+
+The main theorems follow by combining Part I, through Theorem 1.4 and
+Proposition 8.1, with Part II, through Corollaries 14.3 and 14.4 and
+Theorem 14.2.
+
+\textbf{Proof of Theorem 1.1.} (iii)\(\Rightarrow\)(i) and
+(iii)\(\Rightarrow\)(ii) are Theorem 1.4(1),(2), and
+(i)\(\Rightarrow\)(iii) is Theorem 1.4(1); these hold without the
+restriction to \(\mathcal C(B)\), which is the last assertion (Theorem
+1.4 assumes \(n_j\ge2\); discarding the finitely many \(j\) with
+\(n_j=1\) does not affect (i)--(iii)). (ii)\(\Rightarrow\)(i): by
+Corollary 14.4, (L\(_{\rm c}\)) holds for \(\mathcal C(B)\), hence by
+Proposition 8.1 so does (Q), which is the implication
+(ii)\(\Rightarrow\)(i) along every sequence in \(\mathcal C(B)\) with
+\(n_j\to\infty\). \(\square\)
+
+\textbf{Proof of Theorem 1.2.} The continuous-time bound is Corollary
+14.3. For the discrete-time bound fix \(\varepsilon\in(0,1)\), let
+\(k_j\) be as in the proof of Corollary 14.3, and put
+\(t_j:=k_j\log(2\chi_j)\) and \(m_j:=\lfloor n_jt_j/2\rfloor\). For
+large \(j\), (14.1) holds with \(k=k_j\), so Theorem 14.2 gives
+\(d^{\rm c}(t_j)\ge\frac38\). Since \(2m_j/n_j\le t_j\) and
+\(d^{\rm c}\) is non-increasing, Proposition 6.2(1) gives
+\[d(m_j)\ \ge\ d^{\rm c}(2m_j/n_j)-(2/e)^{m_j}\ \ge\ \tfrac38-(2/e)^{m_j}.\]
+As \(t_j\ge\log2\) and \(n_j\to\infty\), \(m_j\ge7\) for large \(j\),
+and \((2/e)^7<\frac18\); hence \(d(m_j)>\frac14\) and
+\(t_{\rm mix}\ge m_j+1\ge n_jt_j/2\ge\frac{n_j}2\big((1-\varepsilon)\frac{\log n_j}{\log81}-1\big)\log(2\chi_j)\).
+Dividing by \(\frac{\log(2\chi_j)}{\log9}n_j\log n_j\) and using
+\(\log81=2\log9\), the ratio is at least \(\frac{1-\varepsilon}4-o(1)\);
+let \(\varepsilon\to0\). \(\square\)
+
+\section{16. Discussion}\label{discussion}
+
+We close with comments on where the method comes from, on its
+limitations, and on an alternative route to a weaker result.
+
+\emph{Sources of the method.} The upper bounds combine three known
+tools. The first is the log-Sobolev inequality of Bauerschmidt and
+Dagallier {[}BD{]}, which is uniform as long as the susceptibility and
+\(\beta\Delta\) are bounded. The second is hypercontractivity of
+reversible Markov semigroups {[}DSC{]}. The third is the fact that the
+heat-bath kernel is positive semidefinite; this makes
+\(t_{\rm rel}=n\,t^{\rm c}_{\rm rel}\) exact and transfers \(L^2\)
+bounds from continuous to discrete time. The additional ingredient on
+this side is Proposition 7.1: on connected transitive graphs, a bound on
+\(\chi\) forces \(\beta\deg(G)=O(1)\) as \(n\to\infty\). Hence no degree
+assumption is needed for the implication
+\(t_{\rm rel}=O(n)\Rightarrow t_{\rm mix}=O(n\log n)\).
+
+The lower bound rests on three ideas. The first is \emph{random
+pinning}. Over a time interval of length \(\log(2\chi)\) a site is
+untouched with probability \(1/(2\chi)\). By the censoring inequality
+{[}PW{]}, in the form of Lemma 11.1, resampling every touched site from
+the conditional measure given the untouched ones yields a chain \(Q\)
+whose law from all-plus is stochastically dominated by the true
+dynamics. The pinning density \(1/(2\chi)\) is exactly what makes \(Q\)
+a contraction for the Lipschitz seminorm (Lemma 11.3(b)), so that the
+variance of \(M\) stays of order \(n\chi\) along the \(Q\)-chain.
+
+The second idea is \emph{linear response}. At zero field the overlap
+\(\langle M,Q^kM\rangle\) decays only geometrically, like \(3^{-k}\)
+(Lemma 11.4). Tilting the initial law by \(e^{hM}\) turns this into a
+lower bound on the mean from all-plus, provided the curvature in \(h\)
+is controlled.
+
+The third idea, a \emph{cavity second-order bound}, supplies this
+control. The curvature bound (Proposition 13.1) is uniform in \(n\) and
+in the field for two reasons. First, the second derivatives of the
+single-site kernels are dominated by
+\(\sum_z\Sigma_{xz}\Sigma_{zi}\Sigma_{zj}\) (Lemma 10.2), via a cavity
+recursion and the correlation inequality of Ding, Song and Sun
+{[}DSS{]}. Second, the expansion over forked histories visits each node
+at most once, so that every visited node pays the pinning probability
+\(p\).
+
+\emph{Limitations.} We note four. First, Theorem 1.1 needs
+\(\beta\deg(G)\) bounded along the sequence, and Theorem 1.2 needs
+\(1+\beta\Delta\le n^{o(1)}\); by Remark 14.5(1), the latter is
+automatic when \(\beta\le1\) and \(\chi=n^{o(1)}\). Whether the converse
+implication holds without any restriction on \(\beta\deg(G)\) is not
+settled here.
+
+Second, the lower bound \(t^{\rm c}_{\rm mix}\gtrsim\log(2\chi)\log n\)
+is far from the upper bound of Theorem 1.3, which is exponential in
+\(\chi\). Neither the factor \(\log(2\chi)\) nor the constant
+\(\frac12/\log9\) is expected to be optimal. The polynomial losses in
+\(k\), \(\chi\) and \(1+2\beta\Delta\) in (14.1) are not optimised
+either.
+
+Third, transitivity is used only through (9.1) in Part II, and through
+Proposition 3.1(2) and Proposition 7.1 in Part I. For general graphs of
+bounded degree, Proposition 3.1(1) gives
+\(t^{\rm c}_{\rm rel}\ge\lambda_{\max}(\Sigma)\). Moreover, {[}BD,
+Remark 1.3{]} indicates that the upper bounds of §4 should hold with
+\(\chi\) replaced by \(\lambda_{\max}(\Sigma)\); we have not pursued
+this. The lower bound of Part II would need a substitute for (9.1).
+
+Fourth, we do not treat non-zero external fields, boundary conditions,
+other single-site dynamics such as Metropolis, or block dynamics.
+
+\emph{A partial result by a different route.} For some transitive
+graphs, Lemma L can be proved without the pinning chain. This applies to
+transitive graphs whose balls of radius \(K\log n\) have at most
+\(n^{1/2-\delta}\) vertices for every fixed \(K\), for instance tori of
+fixed dimension with arbitrary side lengths. For them, linear test
+functions on balls and finite speed of propagation suffice. That
+argument gives only \(t^{\rm c}_{\rm mix}/\log n\to\infty\) and is
+superseded by Theorem 1.2, so we do not include it.
+
+\section{Author contributions and use of AI
+tools}\label{author-contributions-and-use-of-ai-tools}
+
+Shuo Zhang directed this AI-assisted work: he selected the problem, set
+the research process and the acceptance standards, and made the
+strategic decisions during the work. Claude (Anthropic; Fable 5.2 and
+Opus 5.5) developed Part I and the reduction of the question to Lemma L,
+coordinated the work on Part II, and wrote this manuscript. The
+random-pinning chain and the argument of Part II (Sections 10--14),
+which settles the remaining window, originate with GPT (OpenAI; GPT-6.2
+Astra). Gemini (Google; Gemini 4 Neon) contributed an intermediate
+reduction, checked the external inputs against the literature, and
+refereed every part of the manuscript in blind reviews containing
+deliberately planted errors, all of which it detected. Every proof step
+was checked by a system from a vendor other than its author; the record
+of these checks is in the accompanying repository. The author takes
+responsibility for the content. This working paper has not been peer
+reviewed, and no Lean formalization has been carried out.
+
+\section{References}\label{references}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}BD{]}} R. Bauerschmidt, B. Dagallier, \emph{Log-Sobolev
+  inequality for near critical Ising models}, Comm. Pure Appl. Math. 77
+  (2024), no. 4, 2568--2576; doi:10.1002/cpa.22172; arXiv:2202.02301
+  (theorem, remark and equation numbers cited in the text refer to
+  arXiv:2202.02301v2).
+\item
+  \textbf{{[}DP{]}} J. Ding, Y. Peres, \emph{Mixing time for the Ising
+  model: a uniform lower bound for all graphs}, Ann. Inst. Henri
+  Poincaré Probab. Stat. 47 (2011), 1020--1028; doi:10.1214/10-AIHP402.
+\item
+  \textbf{{[}DSC{]}} P. Diaconis, L. Saloff-Coste, \emph{Logarithmic
+  Sobolev inequalities for finite Markov chains}, Ann. Appl. Probab. 6
+  (1996), no. 3, 695--750; doi:10.1214/aoap/1034968224.
+\item
+  \textbf{{[}DSS{]}} J. Ding, J. Song, R. Sun, \emph{A new correlation
+  inequality for Ising models with external fields}, Probab. Theory
+  Related Fields 186 (2023), no. 1--2, 477--492;
+  doi:10.1007/s00440-022-01132-1; arXiv:2107.09243.
+\item
+  \textbf{{[}Du{]}} R. Durrett, \emph{Probability: Theory and Examples},
+  5th ed., Cambridge Univ. Press, 2019, §3.5 (local limit theorems).
+\item
+  \textbf{{[}ES{]}} B. Efron, C. Stein, \emph{The jackknife estimate of
+  variance}, Ann. Statist. 9 (1981), 586--596;
+  doi:10.1214/aos/1176345462.
+\item
+  \textbf{{[}FKG{]}} C. M. Fortuin, P. W. Kasteleyn, J. Ginibre,
+  \emph{Correlation inequalities on some partially ordered sets}, Comm.
+  Math. Phys. 22 (1971), 89--103; doi:10.1007/BF01651330.
+\item
+  \textbf{{[}FV{]}} S. Friedli, Y. Velenik, \emph{Statistical Mechanics
+  of Lattice Systems: a Concrete Mathematical Introduction}, Cambridge
+  Univ. Press, 2017, Chapter 3.
+\item
+  \textbf{{[}HS{]}} T. P. Hayes, A. Sinclair, \emph{A general lower
+  bound for mixing of single-site dynamics on graphs}, Ann. Appl.
+  Probab. 17 (2007), no. 3, 931--952; doi:10.1214/105051607000000104.
+\item
+  \textbf{{[}Ho{]}} R. Holley, \emph{Remarks on the FKG inequalities},
+  Comm. Math. Phys. 36 (1974), 227--231; doi:10.1007/BF01645980.
+\item
+  \textbf{{[}KS{]}} D. G. Kelly, S. Sherman, \emph{General Griffiths'
+  inequalities on correlations in Ising ferromagnets}, J. Math. Phys. 9
+  (1968), 466--484; doi:10.1063/1.1664600.
+\item
+  \textbf{{[}LPW{]}} D. A. Levin, Y. Peres, \emph{Markov Chains and
+  Mixing Times}, 2nd ed., with contributions by E. L. Wilmer, Amer.
+  Math. Soc., Providence, RI, 2017.
+\item
+  \textbf{{[}Ma{]}} F. Martinelli, \emph{Lectures on Glauber dynamics
+  for discrete spin models}, in: Lectures on Probability Theory and
+  Statistics (Saint-Flour, 1997), Lecture Notes in Math. 1717, Springer,
+  1999, 93--191; doi:10.1007/978-3-540-48115-7\_2.
+\item
+  \textbf{{[}Pe{]}} V. V. Petrov, \emph{Sums of Independent Random
+  Variables}, Springer, 1975, Ch. VII.
+\item
+  \textbf{{[}PW{]}} Y. Peres, P. Winkler, \emph{Can extra updates delay
+  mixing?}, Comm. Math. Phys. 323 (2013), 1007--1016;
+  doi:10.1007/s00220-013-1776-0.
+\item
+  \textbf{{[}Str{]}} V. Strassen, \emph{The existence of probability
+  measures with given marginals}, Ann. Math. Statist. 36 (1965),
+  423--439; doi:10.1214/aoms/1177700153.
+\end{itemize}
+
+\end{document}

@@ -2,21 +2,21 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25030288.svg)](https://doi.org/10.5281/zenodo.25030288)
 
-**Affirmative answer to Question 4 of §26.1 in Levin, Peres and Wilmer, *Markov Chains and Mixing Times* (2nd ed.)**, for every class of connected vertex-transitive graphs on which β·deg(G) is bounded.
+**Affirmative answer to Question 4 of §26.1 in Levin, Peres and Wilmer, *Markov Chains and Mixing Times* (2nd ed.)**, for all finite connected vertex-transitive graphs, at arbitrary temperatures.
 
 The question asks whether, for the Ising model on transitive graphs, the relaxation time of Glauber dynamics is of order n if and only if the mixing time is of order n log n.
 
-Fix a bound B on β·deg(G). For a sequence of finite connected vertex-transitive graphs with n → ∞ and β·deg(G) ≤ B, the following three statements are equivalent:
+For any sequence of finite connected vertex-transitive graphs with n → ∞, with degrees and temperatures allowed to vary, the following three statements are equivalent:
 
 - t_rel = O(n);
 - t_mix = O(n log n);
 - the susceptibility χ stays bounded.
 
-The implication "t_rel = O(n) ⇒ t_mix = O(n log n)" holds with no restriction on β·deg(G).
-
 For the converse we prove a quantitative lower bound. If χ and 1 + βΔ are n^{o(1)}, then
 
 t^c_mix ≥ (½ − o(1)) · log(2χ) / log 9 · log n.
+
+Mixing in time O(n log n) forces both of these conditions: it gives χ = O(log n), and then 1 + βΔ = O((log n)²) (Proposition 15.1).
 
 ## Relation to earlier work
 
@@ -52,5 +52,6 @@ Every proof step was checked by a system from a vendor other than its author. Th
 
 ## Versions
 
+- **v1.2 (11 December 2026).** The main theorem now holds for all connected vertex-transitive graphs, without the earlier restriction that β·deg(G) be bounded. A short new argument (Proposition 15.1) shows that fast mixing already forces 1 + β·deg(G) = O((log n)²), which brings every such sequence within the range of the lower bound. Abstract, §1.2, §15 and the limitations in §16 were updated accordingly.
 - **v1.1 (11 December 2026, [DOI 10.5281/zenodo.25062195](https://doi.org/10.5281/zenodo.25062195)).** New §1.5 on the relation to the spectral independence literature, with four added references; revised abstract; acknowledgement. No change to the mathematics. We thank David Levin for pointing us to this literature.
 - **v1.0 (10 December 2026, [DOI 10.5281/zenodo.25030289](https://doi.org/10.5281/zenodo.25030289)).** First release.

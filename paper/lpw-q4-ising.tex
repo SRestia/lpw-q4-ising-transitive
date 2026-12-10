@@ -55,7 +55,7 @@
 vertex-transitive graphs}
 \author{Shuo
 Zhang\thanks{Independent researcher. ORCID 0009-0001-3612-7703.}}
-\date{10 December 2026; revised 11 December 2026 (v1.1)}
+\date{10 December 2026; revised 11 December 2026 (v1.2)}
 
 \begin{document}
 \maketitle
@@ -66,26 +66,26 @@ graphs, the relaxation time of Glauber dynamics is of order \(n\) if and
 only if its mixing time is of order \(n\log n\). We consider single-site
 heat-bath Glauber dynamics for the zero-field ferromagnetic Ising model
 on finite connected vertex-transitive graphs with \(n\) vertices. We
-answer the question affirmatively for every class of pairs \((G,\beta)\)
-in which \(\beta\cdot\deg(G)\) is bounded: along any sequence in such a
-class, \(t_{\rm rel}=O(n)\), \(t_{\rm mix}=O(n\log n)\) and boundedness
-of the susceptibility \(\chi\) are equivalent. The forward half of this
-equivalence is close to known results: on graphs of bounded degree,
-spectral independence, introduced by Anari, Liu and Oveis Gharan,
-combined with the entropy factorization method of Chen, Liu and Vigoda,
-gives fast mixing under further assumptions, for instance fast
+answer the question affirmatively: along any sequence of finite
+connected vertex-transitive graphs with \(n\to\infty\), at arbitrary
+temperatures, \(t_{\rm rel}=O(n)\), \(t_{\rm mix}=O(n\log n)\) and
+boundedness of the susceptibility \(\chi\) are equivalent. The forward
+half of this equivalence is close to known results: on graphs of bounded
+degree, spectral independence, introduced by Anari, Liu and Oveis
+Gharan, combined with the entropy factorization method of Chen, Liu and
+Vigoda, gives fast mixing under further assumptions, for instance fast
 relaxation of the dynamics under every pinning. The main new ingredient
 here is the converse direction. The implication
-``\(t_{\rm rel}=O(n)\Rightarrow t_{\rm mix}=O(n\log n)\)'' holds on all
-connected vertex-transitive graphs at all temperatures; it rests on the
+``\(t_{\rm rel}=O(n)\Rightarrow t_{\rm mix}=O(n\log n)\)'' rests on the
 log-Sobolev inequality of Bauerschmidt and Dagallier and on the fact
 that, on large connected transitive graphs, bounded susceptibility
 forces \(\beta\cdot\deg(G)\) to be bounded. For the converse we show
 that along any sequence on which \(\chi\) and \(1+\beta\cdot\deg(G)\)
 are \(n^{o(1)}\), the mixing time is eventually at least a constant
-multiple of \(\log(2\chi)\,n\log n\). Using the censoring inequality of
-Peres and Winkler, we compare the dynamics started from all plus spins
-with a simpler chain that keeps each spin independently with probability
+multiple of \(\log(2\chi)\,n\log n\); mixing in time \(O(n\log n)\)
+forces both conditions. Using the censoring inequality of Peres and
+Winkler, we compare the dynamics started from all plus spins with a
+simpler chain that keeps each spin independently with probability
 \(1/(2\chi)\) and resamples the others from the conditional Gibbs
 measure. Its mean magnetisation is controlled by linear response at zero
 field and a second-order bound, uniform in the system size, obtained
@@ -160,28 +160,27 @@ vertices, \(\beta\ge0\), and \(\beta\deg(G)\le B\). For example, fixed
 vertices and degree at most \(\Delta\) form a subclass of
 \(\mathcal C(\beta\Delta)\). The Curie--Weiss model, \(G=K_n\) with
 \(\beta=\beta_0/n\) and \(\beta_0\ge0\), lies in
-\(\mathcal C(\beta_0)\).
+\(\mathcal C(\beta_0)\). These classes are used in the reduction of §8
+and in Part II; the main theorem needs no such restriction.
 
-\textbf{Theorem 1.1 (main theorem).} Fix \(B\ge0\) and let
-\((G_j,\beta_j)\in\mathcal C(B)\) with \(n_j\to\infty\). The following
-are equivalent: (i) \(t_{\rm rel}(G_j,\beta_j)=O(n_j)\); (ii)
+\textbf{Theorem 1.1 (main theorem).} Let \((G_j,\beta_j)\) be finite
+connected vertex-transitive graphs with \(n_j\to\infty\) vertices and
+\(\beta_j\ge0\); the degrees and the temperatures may vary arbitrarily
+with \(j\). The following are equivalent: (i)
+\(t_{\rm rel}(G_j,\beta_j)=O(n_j)\); (ii)
 \(t_{\rm mix}(G_j,\beta_j)=O(n_j\log n_j)\); (iii)
-\(\sup_j\chi(G_j,\beta_j)<\infty\). Moreover,
-(i)\(\iff\)(iii)\(\Rightarrow\)(ii) holds for every sequence of finite
-connected vertex-transitive graphs with \(n_j\to\infty\) and every
-choice of \(\beta_j\ge0\), with no restriction on \(\beta_j\deg(G_j)\).
+\(\sup_j\chi(G_j,\beta_j)<\infty\).
 
-Thus Question 4 has a positive answer for every class \(\mathcal C(B)\).
-The forward implications (i)\(\iff\)(iii)\(\Rightarrow\)(ii) are close
-to known results, while the converse (ii)\(\Rightarrow\)(i) is new; see
-§1.5. This covers bounded-degree transitive graphs at any fixed
-temperature, and also temperatures that vary with \(n\), as long as
-\(\beta\deg(G)\) stays bounded. The theorem also singles out the
-susceptibility as the relevant parameter: within \(\mathcal C(B)\), each
-of the two notions of fast convergence holds exactly when \(\chi\) stays
-bounded. The second statement, which needs no restriction on
-\(\beta\deg(G)\), is part of Theorem 1.4 below. The converse direction
-rests on the following quantitative lower bound.
+Thus Question 4 has a positive answer on connected transitive graphs, at
+any temperatures, which may vary with \(n\). The forward implications
+(i)\(\iff\)(iii)\(\Rightarrow\)(ii) are close to known results, while
+the converse (ii)\(\Rightarrow\)(i) is new; see §1.5. The theorem also
+singles out the susceptibility as the relevant parameter: each of the
+two notions of fast convergence holds exactly when \(\chi\) stays
+bounded. The forward implications are part of Theorem 1.4 below. The
+converse rests on the following quantitative lower bound, together with
+the observation (Proposition 15.1) that mixing in time \(O(n\log n)\)
+forces \(\beta\deg(G)\) to grow at most like \((\log n)^2\).
 
 \textbf{Theorem 1.2 (lower bound on the mixing time).} Let
 \((G_j,\beta_j)\) be finite connected vertex-transitive graphs of degree
@@ -1332,13 +1331,13 @@ By Theorem 1.4, Question 4 restricted to \(\mathcal C\) is equivalent to
 
 \bigskip\begin{center}\large\bfseries Part II. The lower bound: a random-pinning chain\end{center}
 
-Part II proves Lemma L, and with it the converse half of Theorem 1.1 and
-the lower bounds of Theorem 1.2. The argument follows the outline in
-§1.4. Censoring reduces the lower bound for the dynamics from all-plus
-to a random-pinning chain (§11). The mean magnetisation of that chain is
-then controlled through linear response (§11) and a curvature bound
-(§§12--13), which §14 combines, with the single-site estimates of §10 as
-input.
+Part II proves Lemma L and the lower bounds of Theorem 1.2, which give
+the converse half of Theorem 1.1 (§15). The argument follows the outline
+in §1.4. Censoring reduces the lower bound for the dynamics from
+all-plus to a random-pinning chain (§11). The mean magnetisation of that
+chain is then controlled through linear response (§11) and a curvature
+bound (§§12--13), which §14 combines, with the single-site estimates of
+§10 as input.
 
 \section{9. Conventions and external inputs for Part
 II}\label{conventions-and-external-inputs-for-part-ii}
@@ -2268,20 +2267,33 @@ final deduction uses Proposition 8.1, which is stated for subclasses of
 \section{15. Proofs of Theorems 1.1 and
 1.2}\label{proofs-of-theorems-1.1-and-1.2}
 
-The main theorems follow by combining Part I, through Theorem 1.4 and
-Proposition 8.1, with Part II, through Corollaries 14.3 and 14.4 and
-Theorem 14.2.
+The lower bound of Theorem 1.2 follows from Theorem 14.2. For the
+converse half of Theorem 1.1 we combine it with Part I (Theorem 1.4) and
+with the following observation, which shows that fast mixing forces the
+hypotheses of Theorem 1.2.
 
-\textbf{Proof of Theorem 1.1.} (iii)\(\Rightarrow\)(i) and
-(iii)\(\Rightarrow\)(ii) are Theorem 1.4(1),(2), and
-(i)\(\Rightarrow\)(iii) is Theorem 1.4(1); these hold without the
-restriction to \(\mathcal C(B)\), which is the last assertion (Theorem
-1.4 assumes \(n_j\ge2\); discarding the finitely many \(j\) with
-\(n_j=1\) does not affect (i)--(iii)). (ii)\(\Rightarrow\)(i): by
-Corollary 14.4, (L\(_{\rm c}\)) holds for \(\mathcal C(B)\), hence by
-Proposition 8.1 so does (Q), which is the implication
-(ii)\(\Rightarrow\)(i) along every sequence in \(\mathcal C(B)\) with
-\(n_j\to\infty\). \(\square\)
+\textbf{Proposition 15.1.} Let \((G_j,\beta_j)\) be finite connected
+vertex-transitive graphs of degree \(\Delta_j\), with \(n_j\to\infty\)
+and \(\chi_j=\chi(G_j,\beta_j)\le C\log n_j\) for all large \(j\). Then
+\(1+\beta_j\Delta_j=O((\log n_j)^2)\); in particular
+\(1+\beta_j\Delta_j\le n_j^{o(1)}\).
+
+\emph{Proof.} Fix \(j\) and drop the index; let \(\tau:=\tanh\beta\). If
+\(\beta\le1\), Remark 14.5(1) gives \(1+2\beta\Delta\le3\chi\). Let
+\(\beta>1\). By Proposition 7.1(1), \(\Delta\le(\chi-1)/\tanh1\). Fix
+\(x\in V\). For \(y\ne x\) let \(G'=(V,E')\), where \(E'\) is the edge
+set of a geodesic from \(x\) to \(y\) in \(G\), which exists since \(G\)
+is connected. By (G2)(b) and (G3),
+\(\langle\sigma_x\sigma_y\rangle\ge\tau^{{\rm dist}(x,y)}\ge\tau^{n}\),
+because \({\rm dist}(x,y)\le n-1\) and \(0<\tau<1\); this also holds for
+\(y=x\). Summing over \(y\) and using Bernoulli's inequality and
+\(1-\tanh\beta=2/(e^{2\beta}+1)\le2e^{-2\beta}\),
+\[\chi\ \ge\ n\tau^{n}\ \ge\ n\big(1-n(1-\tau)\big)\ \ge\ n\big(1-2ne^{-2\beta}\big).\]
+If \(\beta\ge\log n\), this gives \(\chi\ge n-2\). Restoring the index,
+\(n_j-2>C\log n_j\) for large \(j\), so for all large \(j\) either
+\(\beta_j\le1\) and \(1+\beta_j\Delta_j\le3\chi_j=O(\log n_j)\), or
+\(1<\beta_j<\log n_j\) and \(\Delta_j=O(\log n_j)\), whence
+\(\beta_j\Delta_j=O((\log n_j)^2)\). \(\square\)
 
 \textbf{Proof of Theorem 1.2.} The continuous-time bound is Corollary
 14.3. For the discrete-time bound fix \(\varepsilon\in(0,1)\), let
@@ -2297,6 +2309,29 @@ and \((2/e)^7<\frac18\); hence \(d(m_j)>\frac14\) and
 Dividing by \(\frac{\log(2\chi_j)}{\log9}n_j\log n_j\) and using
 \(\log81=2\log9\), the ratio is at least \(\frac{1-\varepsilon}4-o(1)\);
 let \(\varepsilon\to0\). \(\square\)
+
+\textbf{Proof of Theorem 1.1.} (iii)\(\Rightarrow\)(i),
+(iii)\(\Rightarrow\)(ii) and (i)\(\Rightarrow\)(iii) are Theorem
+1.4(1),(2), which assume nothing on the degrees or the temperatures
+(Theorem 1.4 assumes \(n_j\ge2\); discarding the finitely many \(j\)
+with \(n_j=1\) does not affect (i)--(iii)).
+
+(ii)\(\Rightarrow\)(iii). Let
+\(t_{\rm mix}(G_j,\beta_j)\le Cn_j\log n_j\). By Theorem 1.4(3),
+\(\chi_j=O(\log n_j)\), and Proposition 15.1 gives
+\(1+\beta_j\Delta_j=O((\log n_j)^2)\). Suppose \(\chi_j\) is unbounded
+and pass to a subsequence along which \(\chi_j\to\infty\). Along it
+\(n_j\to\infty\), \(\chi_j=n_j^{o(1)}\) and
+\(1+\beta_j\Delta_j\le n_j^{o(1)}\), so the discrete-time bound of
+Theorem 1.2 gives
+\[\frac{t_{\rm mix}(G_j,\beta_j)}{n_j\log n_j}\ \ge\ \Big(\frac14-o(1)\Big)\frac{\log(2\chi_j)}{\log9}\ \longrightarrow\ \infty,\]
+contradicting \(t_{\rm mix}\le Cn_j\log n_j\). Hence
+\(\sup_j\chi_j<\infty\), which is (iii), and (i) follows by Theorem
+1.4(1). \(\square\)
+
+For sequences in a class \(\mathcal C(B)\), Proposition 15.1 is not
+needed: there the converse also follows from Corollary 14.4 and the
+reduction of Proposition 8.1.
 
 \section{16. Discussion}\label{discussion}
 
@@ -2347,12 +2382,11 @@ round, the weight summed over the next site is at most
 total weight of the histories is uniform in \(n\) and grows only
 polynomially in \(k\) (Lemma 13.5).
 
-\emph{Limitations.} We note four. First, Theorem 1.1 needs
-\(\beta\deg(G)\) bounded along the sequence, and Theorem 1.2 needs
-\(1+\beta\Delta\le n^{o(1)}\); by Remark 14.5(1), the latter is
-automatic when \(\beta\le1\) and \(\chi=n^{o(1)}\). Whether the converse
-implication holds without any restriction on \(\beta\deg(G)\) is not
-settled here.
+\emph{Limitations.} We note four. First, Theorem 1.2 needs
+\(\chi=n^{o(1)}\) and \(1+\beta\Delta\le n^{o(1)}\). For Theorem 1.1
+both follow from fast mixing (Theorem 1.4(3) and Proposition 15.1), but
+as a lower bound on the mixing time, Theorem 1.2 is not proved outside
+this range.
 
 Second, the lower bound \(t^{\rm c}_{\rm mix}\gtrsim\log(2\chi)\log n\)
 is far from the upper bound of Theorem 1.3, which is exponential in

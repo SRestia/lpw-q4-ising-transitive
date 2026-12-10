@@ -38,6 +38,11 @@ Before the whole-manuscript review, the key step of Part II was checked independ
 - A targeted search for earlier proofs of the converse direction (fast mixing at fixed ε ⇒ fast relaxation, or a lower bound of the form log χ · n log n) found none. The closest method is the censoring argument of Ding and Peres (2011), whose bound does not involve χ. This search did not cover Google Scholar citation lists.
 - The new §1.5 was refereed by Gemini 4 Neon against the sources. It found no fatal issue. We adopted its corrections on attribution (spectral independence is due to Anari, Liu and Oveis Gharan, now cited), on separating the two [CŠV] theorems, on the role of Proposition 7.1 (it removes the bound on β·deg(G), not on the degree), on the uniformity of the pinned-relaxation hypothesis, and on Proposition 3.1(1) being essentially [CŠV, Thm 1.7] for the zero-field Ising model. Two of its remarks did not match the sources and were not adopted: [CLV] numbers the theorem as Theorem 12 in arXiv v4, and the remark on ε-uniform mixing is in [CŠV, §1.3].
 
+### Revision v1.2 (11 December 2026)
+
+- The restriction to bounded β·deg(G) was removed from the main theorem by a new short argument (Proposition 15.1, written by Claude). Fast mixing gives χ = O(log n) by Theorem 1.4(3). For β ≤ 1, Remark 14.5(1) then bounds β·deg(G). For β > 1, Proposition 7.1(1) bounds the degree, and the GKS path bound gives χ ≥ n − 2 once β ≥ log n. So 1 + β·deg(G) = O((log n)²), and Theorem 1.2 applies.
+- GPT (GPT-6.2 Astra, high effort), a non-author of this step, refereed the argument against excerpts of every result it cites: Theorems 1.2 and 1.4, Propositions 3.1, 5.1, 6.2 and 7.1, the GKS consequences (G1)–(G3), and Section 14. It found no fatal issue and no gap. Its wording suggestions were adopted. This review contained no planted error.
+
 ## What has not been done
 
 - No Lean formalization.

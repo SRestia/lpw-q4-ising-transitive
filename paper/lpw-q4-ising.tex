@@ -327,18 +327,20 @@ steps, with \(k\) of order \(\log n\).
 
 \emph{Why the pinning density is \(1/(2\chi)\).} Flipping one pinned
 spin \(x\) from \(-1\) to \(+1\) raises the conditional mean of every
-spin \(y\) by at most \(2\Sigma_{xy}\), twice the correlation of \(x\)
-and \(y\) (Lemma 10.1(a)). Since spins take the values \(\pm1\), the
-expected number of spins that change under the monotone coupling is at
-most \(\sum_y\Sigma_{xy}=\chi\). A flip of an unpinned spin has no
-effect at all, because that spin is resampled, and each site is pinned
-with probability \(p\). So one step of \(Q\) multiplies the Lipschitz
-constant of a function by at most \(p\chi=\frac12\) (Lemma 11.3(b)).
-This contraction keeps the variance of \(M\) along the \(Q\)-chain from
-all-plus below \(4n\chi\) (§11), the same order as under \(\mu\). On the
-other hand, \(p\chi\) should not be small: the argument of Lemma 11.4
-bounds the overlap \(\langle M,QM\rangle_\mu\) from below by a quantity
-of order \(p\chi\cdot n\chi\) when \(p\chi\) is small, while for
+spin \(y\) by at most \(2\Sigma_{xy}\), where
+\(\Sigma_{xy}=\langle\sigma_x\sigma_y
+angle\) is the zero-field two-point function (Lemma 10.1(a)). Since
+spins take the values \(\pm1\), the expected number of spins that change
+under the monotone coupling is at most \(\sum_y\Sigma_{xy}=\chi\). A
+flip of an unpinned spin has no effect at all, because that spin is
+resampled, and each site is pinned with probability \(p\). So one step
+of \(Q\) multiplies the Lipschitz constant of a function by at most
+\(p\chi=\frac12\) (Lemma 11.3(b)). This contraction keeps the variance
+of \(M\) along the \(Q\)-chain from all-plus below \(4n\chi\) (§11), the
+same order as under \(\mu\). On the other hand, \(p\chi\) should not be
+small: the argument of Lemma 11.4 bounds the overlap
+\(\langle M,QM\rangle_\mu\) from below by a quantity of order
+\(p\chi\cdot n\chi\) when \(p\chi\) is small, while for
 \(p\chi=\frac12\) it is a fixed fraction of \({\rm Var}_\mu(M)=n\chi\).
 The choice \(p=1/(2\chi)\) meets both requirements, and each step of
 \(Q\) then accounts for a stretch of time \(s=\log(2\chi)\) of the
@@ -1871,7 +1873,7 @@ with \(a=b\) included,
 \section{13. The curvature bound}\label{the-curvature-bound}
 
 This section proves that the second derivative in the field of the
-single-spin mean \(\mu_h(Q^k\sigma_y)\), equivalently of the mean
+single-spin mean \(\mu_h(Q^k\sigma_y)\), and hence of the mean
 magnetisation per site, is bounded uniformly in \(n\) and in the field.
 We eliminate the bits of the layered sampler one at a time, expand the
 resulting bounds over forked histories, average over the masks, and
@@ -2252,7 +2254,7 @@ the mean from all-plus, provided the curvature in \(h\) is controlled.
 The third idea, a \emph{cavity second-order bound}, supplies this
 control. The curvature bound (Proposition 13.1) is uniform in \(n\) and
 in the field for two reasons. First, the second derivatives of the
-single-site kernels are dominated by
+single-site marginals are dominated by
 \(\sum_z\Sigma_{xz}\Sigma_{zi}\Sigma_{zj}\) (Lemma 10.2), via a cavity
 recursion and the correlation inequality of Ding, Song and Sun
 {[}DSS{]}. Second, after averaging over the masks, every step of a
@@ -2288,11 +2290,11 @@ other single-site dynamics such as Metropolis, or block dynamics.
 
 \emph{A partial result by a different route.} For some transitive
 graphs, Lemma L can be proved without the pinning chain. This applies to
-transitive graphs whose balls of radius \(K\log n\) have at most
-\(n^{1/2-\delta}\) vertices, for some \(\delta>0\), every fixed \(K\)
-and all large \(n\), for instance tori of fixed dimension with arbitrary
-side lengths. For them, linear test functions on balls and finite speed
-of propagation suffice. That argument gives only
+sequences of transitive graphs whose balls of radius \(K\log n\) have at
+most \(n^{1/2-\delta}\) vertices, for some \(\delta>0\), every fixed
+\(K\) and all large \(n\), for instance tori of fixed dimension with
+arbitrary side lengths. For them, linear test functions on balls and
+finite speed of propagation suffice. That argument gives only
 \(t^{\rm c}_{\rm mix}/\log n\to\infty\) and is superseded by Theorem
 1.2, so we do not include it.
 

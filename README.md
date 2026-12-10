@@ -1,6 +1,6 @@
 # Ising Glauber dynamics on transitive graphs: relaxation versus mixing
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25030289.svg)](https://doi.org/10.5281/zenodo.25030289)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25030288.svg)](https://doi.org/10.5281/zenodo.25030288)
 
 **Affirmative answer to Question 4 of §26.1 in Levin, Peres and Wilmer, *Markov Chains and Mixing Times* (2nd ed.)**, for every class of connected vertex-transitive graphs on which β·deg(G) is bounded.
 
@@ -33,7 +33,7 @@ This result is the joint work of three AI systems, directed by a human author.
 | **GPT** (OpenAI; GPT-6.2 Astra) | The random-pinning chain and the argument of Part II (Sections 10–14), which settles the remaining window |
 | **Gemini** (Google; Gemini 4 Neon) | An intermediate reduction, literature checks of the external inputs, and blind referee reports on every part of the manuscript, catching all planted errors |
 
-[Zenodo (DOI 10.5281/zenodo.25030289)](https://doi.org/10.5281/zenodo.25030289) · [Paper (PDF)](paper/lpw-q4-ising.pdf) · [LaTeX](paper/lpw-q4-ising.tex) · [How the proof was checked](verification/review.md) · [Build](BUILD.md)
+[Zenodo (DOI 10.5281/zenodo.25030288, all versions)](https://doi.org/10.5281/zenodo.25030288) · [Paper (PDF)](paper/lpw-q4-ising.pdf) · [LaTeX](paper/lpw-q4-ising.tex) · [How the proof was checked](verification/review.md) · [Build](BUILD.md)
 
 ## Method
 
@@ -52,5 +52,5 @@ Every proof step was checked by a system from a vendor other than its author. Th
 
 ## Versions
 
-- **v1.1 (11 December 2026).** New §1.5 on the relation to the spectral independence literature, with three added references; revised abstract; acknowledgement. No change to the mathematics. We thank David Levin for pointing us to this literature.
-- **v1.0 (10 December 2026).** First release.
+- **v1.1 (11 December 2026, [DOI 10.5281/zenodo.25062195](https://doi.org/10.5281/zenodo.25062195)).** New §1.5 on the relation to the spectral independence literature, with three added references; revised abstract; acknowledgement. No change to the mathematics. We thank David Levin for pointing us to this literature.
+- **v1.0 (10 December 2026, [DOI 10.5281/zenodo.25030289](https://doi.org/10.5281/zenodo.25030289)).** First release.

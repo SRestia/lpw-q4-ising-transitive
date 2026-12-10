@@ -52,5 +52,5 @@ Every proof step was checked by a system from a vendor other than its author. Th
 
 ## Versions
 
-- **v1.1 (11 December 2026, [DOI 10.5281/zenodo.25062195](https://doi.org/10.5281/zenodo.25062195)).** New §1.5 on the relation to the spectral independence literature, with three added references; revised abstract; acknowledgement. No change to the mathematics. We thank David Levin for pointing us to this literature.
+- **v1.1 (11 December 2026, [DOI 10.5281/zenodo.25062195](https://doi.org/10.5281/zenodo.25062195)).** New §1.5 on the relation to the spectral independence literature, with four added references; revised abstract; acknowledgement. No change to the mathematics. We thank David Levin for pointing us to this literature.
 - **v1.0 (10 December 2026, [DOI 10.5281/zenodo.25030289](https://doi.org/10.5281/zenodo.25030289)).** First release.

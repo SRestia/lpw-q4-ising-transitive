@@ -16,6 +16,17 @@ For the converse we prove a quantitative lower bound. If χ and 1 + βΔ are n^{
 
 t^c_mix ≥ (½ − o(1)) · log(2χ) / log 9 · log n.
 
+## Contributors
+
+This result is the joint work of three AI systems, directed by a human author.
+
+| | Contribution |
+|---|---|
+| **Shuo Zhang** (author, [ORCID 0009-0001-3612-7703](https://orcid.org/0009-0001-3612-7703)) | Selected the problem, designed the research process and its acceptance standards, and made the strategic decisions |
+| **Claude** (Anthropic; Fable 5.2, Opus 5.5) | Part I and the reduction of the question to the remaining window (Lemma L), coordination of the attack on Part II, and the manuscript |
+| **GPT** (OpenAI; GPT-6.2 Astra) | The random-pinning chain and the argument of Part II (Sections 10–14), which settles the remaining window |
+| **Gemini** (Google; Gemini 4 Neon) | An intermediate reduction, literature checks of the external inputs, and blind referee reports on every part of the manuscript, catching all planted errors |
+
 [Paper (PDF)](paper/lpw-q4-ising.pdf) · [LaTeX](paper/lpw-q4-ising.tex) · [How the proof was checked](verification/review.md) · [Build](BUILD.md)
 
 ## Method
@@ -24,17 +35,11 @@ t^c_mix ≥ (½ − o(1)) · log(2χ) / log 9 · log n.
 
 **Lower bound.** We compare the dynamics started from all plus spins with a random-pinning chain. Each step of that chain keeps a random fraction 1/(2χ) of the spins and resamples the rest from the conditional Gibbs measure. The comparison uses the censoring inequality of Peres and Winkler. A second-order bound, uniform in the system size, controls the mean magnetisation of the chain. That bound comes from a cavity recursion and the correlation inequality of Ding, Song and Sun.
 
-## Status and attribution
+## Status
 
 This is a working paper.
 
 - It has not been peer reviewed.
 - No Lean formalization has been carried out.
-
-Shuo Zhang directed this AI-assisted work. Each AI system's contribution:
-
-- **Claude** developed Part I and the reduction to the remaining window, and wrote the manuscript.
-- **GPT** contributed the random-pinning chain and the argument of Part II.
-- **Gemini** contributed an intermediate reduction and refereed every part in blind reviews with planted errors.
 
 Every proof step was checked by a system from a vendor other than its author. The record of those checks is in [verification/review.md](verification/review.md).

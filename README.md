@@ -55,3 +55,18 @@ Every proof step was checked by a system from a vendor other than its author. Th
 - **v1.2 (11 December 2026, [DOI 10.5281/zenodo.25063356](https://doi.org/10.5281/zenodo.25063356)).** The main theorem now holds for all connected vertex-transitive graphs, without the earlier restriction that β·deg(G) be bounded. A short new argument (Proposition 15.1) shows that fast mixing already forces 1 + β·deg(G) = O((log n)²), which brings every such sequence within the range of the lower bound. Abstract, §1.2, §15 and the limitations in §16 were updated accordingly.
 - **v1.1 (11 December 2026, [DOI 10.5281/zenodo.25062195](https://doi.org/10.5281/zenodo.25062195)).** New §1.5 on the relation to the spectral independence literature, with four added references; revised abstract; acknowledgement. No change to the mathematics. We thank David Levin for pointing us to this literature.
 - **v1.0 (10 December 2026, [DOI 10.5281/zenodo.25030289](https://doi.org/10.5281/zenodo.25030289)).** First release.
+
+## Difficulty in our project
+
+In our project this problem is rated **86/120, layer 5-low**.
+
+**How we score.** The score estimates how hard it is to solve the complete problem independently, starting from the public literature. It is subjective, with an error of about ±10. One AI model proposes the score and a model from another vendor challenges and adjusts it. The scale runs from 1 to 120 in six layers of 20 points, each split into low, medium and high thirds, with Millennium Prize problems at 120. Effort grows roughly by an order of magnitude per layer. Solved famous problems are placed by their difficulty before they were solved. Calibration points: Elizalde's Conjecture 6.2 ≈ 52 and Chen–Lin's Problem 6.2 ≈ 58.
+
+| Layer | Score | Typical effort | Reference examples |
+| --- | --- | --- | --- |
+| 1 | 1–20 | Textbook exercises | — |
+| 2 | 21–40 | Hours to days for a strong competitor | Hard olympiad problems |
+| 3 (low / medium / high) | 41–47 / 48–53 / 54–60 | Weeks to months for a strong PhD student or an expert | Problems posed at the end of papers; problem-column and Kourovka-type problems |
+| 4 (low / medium / high) | 61–67 / 68–73 / 74–80 | Months to years for experts, or large computations | R(4,5) = 25; nonexistence of a projective plane of order 10 |
+| 5 (low / medium / high) | 81–87 / 88–93 / 94–100 | Open for decades; breakthroughs by top teams | Sensitivity conjecture; four colour theorem; bounded prime gaps |
+| 6 (low / medium / high) | 101–107 / 108–113 / 114–120 | Central problems open for 50–100+ years up to Millennium level | Mordell conjecture; Fermat's Last Theorem; Poincaré conjecture |

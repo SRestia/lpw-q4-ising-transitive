@@ -1,8 +1,10 @@
-# Ising Glauber dynamics on transitive graphs: relaxation versus mixing
+# Ising Glauber dynamics on transitive graphs: relaxation versus mixing (Pure)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25030288.svg)](https://doi.org/10.5281/zenodo.25030288)
 
 > [Project difficulty · v2](https://github.com/SRestia/ai-for-math-research/blob/main/docs/scoring-v2.md)　 5-low ── **87.7** ── 5-medium　 ·　 Near the 88 boundary · filed under **5-low**
+
+We mark a solution **Pure** when our own original arguments resolve the central difficulty, the proof covers the full question, and our literature search found no earlier solution of the same scope.
 
 **Affirmative answer to Question 4 of §26.1 in Levin, Peres and Wilmer, *Markov Chains and Mixing Times* (2nd ed.)**, for all finite connected vertex-transitive graphs, at arbitrary temperatures.
 

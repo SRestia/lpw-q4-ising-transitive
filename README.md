@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25030288.svg)](https://doi.org/10.5281/zenodo.25030288)
 
+> [Project difficulty · v2](https://github.com/SRestia/ai-for-math-research/blob/main/docs/scoring-v2.md)　 5-low ── **87.7** ── 5-medium　 ·　 Near the 88 boundary · filed under **5-low**
+
 **Affirmative answer to Question 4 of §26.1 in Levin, Peres and Wilmer, *Markov Chains and Mixing Times* (2nd ed.)**, for all finite connected vertex-transitive graphs, at arbitrary temperatures.
 
 The question asks whether, for the Ising model on transitive graphs, the relaxation time of Glauber dynamics is of order n if and only if the mixing time is of order n log n.
@@ -57,6 +59,12 @@ Every proof step was checked by a system from a vendor other than its author. Th
 - **v1.0 (10 December 2026, [DOI 10.5281/zenodo.25030289](https://doi.org/10.5281/zenodo.25030289)).** First release.
 
 ## Difficulty in our project
+
+**[v2 · S12](https://github.com/SRestia/ai-for-math-research/blob/main/docs/scoring-v2.md#收藏册怎样读) · 2026-12-30**　**87.7 · 5-low** · Claude 88.4 · GPT 86.9. Within two points of the 88 boundary.
+
+The rating estimates the difficulty of the full original problem before a solution. It does not certify the proof or establish priority. Scores on the two scales are not directly comparable.
+
+### Original rating and scale (v1, historical)
 
 In our project this problem is rated **86/120, layer 5-low**.
 
